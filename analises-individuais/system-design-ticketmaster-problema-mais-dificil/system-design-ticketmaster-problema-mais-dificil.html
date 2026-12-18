@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design: Ticketmaster (O Problema Mais Difícil) — Documentação Completa</title>
+  <script>
+    (function () {
+      var THEME_KEY = "system_design_ticketmaster_problema_mais_dificil_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    pre {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.36rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-tint);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 2-col and 3-col grids */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .tag-warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.52rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Risk cards */
+    .risk-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .risk-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .risk-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .risk-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Critical Scenarios Explorer */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Interview Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* SVG Diagrams */
+    .diagram-block {
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .diagram-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0.55rem 0 0;
+    }
+
+    .svg-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 680px;
+      font-family: var(--font-sans);
+    }
+
+    /* Frames Gallery */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .frame-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+
+    .frame-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .frame-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: var(--surface);
+      cursor: zoom-in;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+
+    .frame-thumb-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .frame-thumb-btn:hover img {
+      transform: scale(1.02);
+    }
+
+    .frame-zoom-hint {
+      position: absolute;
+      right: 0.55rem;
+      bottom: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      pointer-events: none;
+    }
+
+    .frame-body {
+      padding: 0.85rem 0.95rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .frame-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .frame-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .frame-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .frame-actions {
+      margin-top: auto;
+      padding-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(6, 10, 20, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      max-width: 1060px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .lightbox-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .lightbox-counter {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-close {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      background: #060a14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      overflow: auto;
+      flex: 1;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .lightbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.8rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .layers-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.25rem;
+      }
+
+      .topbar-inner {
+        padding: 0.65rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">SD</span>
+        <span>Ticketmaster System Design</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/SOp3yEOQDN4" target="_blank" rel="noopener noreferrer">
+          <span>▶</span> Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Alternar tema">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="top">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <h2 class="sidebar-title">Sumário</h2>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral e Problema</a></li>
+        <li><a href="#v1-minima">2. V1: Arquitetura de 3 Peças</a></li>
+        <li><a href="#concorrencia">3. Concorrência &amp; Hold 5 min</a></li>
+        <li><a href="#transacoes">4. Múltiplos Assentos &amp; Locks</a></li>
+        <li><a href="#pagamentos">5. Pagamentos, Outbox &amp; Emissão</a></li>
+        <li><a href="#escala">6. Escala para 100k &amp; Hotspots</a></li>
+        <li><a href="#explorador">7. Explorador de Cenários Críticos</a></li>
+        <li><a href="#falhas-observabilidade">8. Failover &amp; Observabilidade</a></li>
+        <li><a href="#diagramas">9. Diagramas Arquiteturais (SVG)</a></li>
+        <li><a href="#galeria-frames">10. Capturas Reais do Vídeo</a></li>
+        <li><a href="#entrevista">11. Perguntas de Entrevista</a></li>
+        <li><a href="#checklist">12. Checklist de Estudo</a></li>
+        <li><a href="#analise-critica">13. Análise Crítica</a></li>
+        <li><a href="#referencias">14. Referências</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Checklist de Estudo</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <section class="hero" id="visao-geral">
+        <span class="eyebrow">System Design · Concorrência &amp; Escala</span>
+        <h1>System Design: O Problema Mais Difícil de Resolver (Ticketmaster)</h1>
+        <p class="hero-sub">
+          Documentação cronológica e técnica completa do vídeo de Lucas Albuquerque: como evoluir uma arquitetura simples de 3 componentes para um sistema capaz de atender <strong>100.000 compradores simultâneos</strong> sem jamais vender a mesma cadeira duas vezes.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque (Devs Mafia)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicado em</span>
+            <span class="meta-value">25/11/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">32m29s</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Escala-Alvo</span>
+            <span class="meta-value">40k lugares · 100k em 10s</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 1 & 2: PROBLEMA E V1 -->
+      <section class="card" id="v1-minima">
+        <div class="section-head">
+          <h2 class="section-title">1–2. O Problema, Regra de Ouro e Arquitetura V1</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=0" target="_blank" rel="noopener noreferrer">⏱ 00:00 – 03:32</a>
+        </div>
+        <p>
+          Falta apenas <strong>1 ingresso disponível</strong> (cadeira <code>A12</code>). <strong>Ana</strong> e <strong>Bruno</strong> abrem o site, veem a cadeira livre e clicam em reservar praticamente no mesmo segundo. Quem fica com o assento?
+        </p>
+
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-info">Escopo (4 Funções)</span>
+            <h4>O que o sistema faz</h4>
+            <p>1) Buscar eventos; 2) Exibir mapa de assentos; 3) Reservar 1+ cadeiras por alguns minutos; 4) Processar pagamento e emitir ingressos.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">Invariante Absoluta</span>
+            <h4>Regra de Ouro</h4>
+            <p>Uma cadeira só pode ser vendida <strong>uma única vez</strong> por evento. Mostrar disponibilidade pode ter atraso de segundos; confirmar venda dupla é inaceitável.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">Versão 1 (3 Peças)</span>
+            <h4>Ponto de Partida</h4>
+            <p><strong>Front-end</strong> (Web/App) → <strong>API</strong> (regras) → <strong>PostgreSQL</strong> (eventos, assentos, reservas e pedidos com persistência durável).</p>
+          </div>
+        </div>
+
+        <pre><code>[ Front-end ]  ──►  [ API ]  ──►  [ PostgreSQL (disponível | reservada | vendida) ]</code></pre>
+      </section>
+
+      <!-- SEÇÃO 3: CONCORRÊNCIA E HOLD -->
+      <section class="card" id="concorrencia">
+        <div class="section-head">
+          <h2 class="section-title">3. Race Condition, Atualização Atômica e Hold de 5 Minutos</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=212" target="_blank" rel="noopener noreferrer">⏱ 03:32 – 07:59</a>
+        </div>
+        <p>
+          Se a API primeiro fizer <code>SELECT</code> para checar se <code>A12</code> está livre e depois <code>UPDATE</code> para reservar, Ana e Bruno leem <code>disponível</code> antes da escrita um do outro — uma clássica <strong>race condition</strong> (<em>check-then-act</em>).
+        </p>
+
+        <h3>Solução 1: Atualização Condicional Atômica no PostgreSQL</h3>
+        <p>
+          Unificar verificação e atualização em uma única operação indivisível. O banco decide quem ganhou a corrida pelo número de linhas afetadas (<code>1</code> = sucesso; <code>0</code> = já ocupada).
+        </p>
+        <pre><code>UPDATE seats
+SET status = 'reservada',
+    reservation_id = :new_reservation_id,
+    reserved_until = NOW() + INTERVAL '5 minutes'
+WHERE event_id = :event_id
+  AND seat_id = 'A12'
+  AND (status = 'disponível' OR (status = 'reservada' AND reserved_until &lt; NOW()));</code></pre>
+
+        <h3>Solução 2: TTL de 5 Minutos sem Depender Só do Job de Limpeza</h3>
+        <div class="quote warn">
+          <strong>Atenção ao atraso do cleanup job:</strong> Um processo automático que libera reservas vencidas pode atrasar (ex.: 30 segundos). Por isso, a própria query atômica de reserva deve checar <code>reserved_until &lt; NOW()</code> e <strong>atualizar o <code>reservation_id</code></strong> ao assumir a cadeira — essencial para invalidar pagamentos atrasados da reserva anterior.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: MÚLTIPLOS ASSENTOS -->
+      <section class="card" id="transacoes">
+        <div class="section-head">
+          <h2 class="section-title">4. Múltiplos Assentos, Transações Curtas e Deadlocks</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=479" target="_blank" rel="noopener noreferrer">⏱ 07:59 – 09:47</a>
+        </div>
+        <p>
+          Se Ana quer 4 cadeiras (<code>A12, A13, A14, A15</code>) e Bruno pega a <code>A15</code> antes, ela não pode ficar com 3 lugares.
+        </p>
+        <div class="risk-list">
+          <div class="risk-item">
+            <strong>Transação Tudo ou Nada</strong>
+            <span>Agrupar os 4 assentos na mesma transação no PostgreSQL: ou reserva todos, ou executa <code>ROLLBACK</code> completo.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Ordem Fixa contra Deadlock</strong>
+            <span>Travar linhas sempre em ordem determinística (do menor <code>seat_id</code> para o maior) evita espera circular entre transações concorrentes.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Transações Curtas</strong>
+            <span>Nunca fazer chamadas HTTP externas (Stripe/gateway) dentro da transação do banco para não segurar row locks.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5: PAGAMENTOS, OUTBOX E EMISSÃO -->
+      <section class="card" id="pagamentos">
+        <div class="section-head">
+          <h2 class="section-title">5. Pagamentos em 2 Etapas, Outbox, Reconciliação e Emissão</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=587" target="_blank" rel="noopener noreferrer">⏱ 09:47 – 18:13</a>
+        </div>
+        <p>
+          PostgreSQL e Stripe são sistemas separados. Se o pagamento da Ana demorar, a reserva dela expirar e o Bruno pegar a <code>A12</code>, uma resposta atrasada olhando apenas para <code>seat_id</code> venderia a cadeira do Bruno!
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Etapas de Pagamento e Confiabilidade">
+          <button class="tab-btn" type="button" role="tab" data-tab="pay-auth" aria-selected="true">1. Auth &amp; Capture</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="pay-idemp" aria-selected="false">2. Idempotência</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="pay-outbox" aria-selected="false">3. Outbox &amp; Emissão</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="pay-recon" aria-selected="false">4. Reconciliação</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="pay-auth">
+          <h4>Fluxo em Duas Etapas + <code>reservation_id</code></h4>
+          <ul>
+            <li><strong>Server-side pricing:</strong> a API calcula o valor no servidor (nunca confia no front-end) e grava a tentativa vinculada ao <code>reservation_id</code>.</li>
+            <li><strong>Autorização (Worker):</strong> reserva o limite no cartão fora da transação do banco.</li>
+            <li><strong>Revalidação + Captura:</strong> antes de capturar, uma transação curta verifica se o <code>reservation_id</code> ainda pertence à Ana e não expirou. Se expirou, cancela/estorna a autorização.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-panel="pay-idemp">
+          <h4>Proteção contra Timeouts e Retries</h4>
+          <ul>
+            <li><strong>Timeout ≠ Falha:</strong> o provedor pode ter autorizado e a resposta se perdido na rede.</li>
+            <li><strong><code>Idempotency-Key</code> no Provedor:</strong> retries usam a mesma chave e parâmetros para recuperar o resultado original sem cobrar 2x.</li>
+            <li><strong>Idempotência na API:</strong> duplo clique com mesma chave + mesmos dados retorna a reserva anterior; mesma chave + dados diferentes retorna erro de conflito.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-panel="pay-outbox">
+          <h4>Transactional Outbox + Emissão Idempotente</h4>
+          <ul>
+            <li><strong>Por que Outbox:</strong> se a tarefa de captura ou emissão ficasse só em memória e o servidor reiniciasse após o commit, o pedido ficaria travado.</li>
+            <li><strong>Atomicidade:</strong> na mesma transação que muda o pedido para <code>aguardando captura</code> (ou <code>pago</code>), grava-se a tarefa na tabela <code>outbox</code> para os workers.</li>
+            <li><strong>Unique Constraint na Emissão:</strong> restrição <code>UNIQUE(order_id, seat_id)</code> garante que retries do worker nunca emitam dois ingressos para a mesma cadeira.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-panel="pay-recon">
+          <h4>Reconciliação quando a Resposta Nunca Chega</h4>
+          <p>
+            Se houver falha de rede após enviar a solicitação de <strong>captura</strong>, <strong>nunca libere a cadeira por suposição</strong> (o valor pode ter sido cobrado). Mantenha o pedido pendente e consulte ativamente o provedor (reconciliação) para confirmar se conclui o pedido ou libera os assentos.
+          </p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6: ESCALABILIDADE 100K -->
+      <section class="card" id="escala">
+        <div class="section-head">
+          <h2 class="section-title">6. Escalando para 100.000 Pessoas Simultâneas &amp; Hotspots</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1133" target="_blank" rel="noopener noreferrer">⏱ 18:53 – 26:39</a>
+        </div>
+        <p>
+          Cenário de pico: estádio de <strong>40.000 lugares</strong>, <strong>100.000 pessoas</strong> entrando em <strong>10 segundos</strong> ao meio-dia (média de <strong>10.000 chegadas/s</strong> + navegação).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Camada / Componente</th>
+                <th>Problema que Resolve</th>
+                <th>Regra / Cuidado Crítico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cache (Redis)</strong></td>
+                <td>Absorve leituras repetidas de eventos e mapas de assentos (10k+ req/s).</td>
+                <td>Pode ficar desatualizado por 1–2s. <strong>Não é fonte da verdade</strong> na hora da reserva.</td>
+              </tr>
+              <tr>
+                <td><strong>Load Balancer + N APIs</strong></td>
+                <td>Escalabilidade horizontal e tolerância à queda de instâncias.</td>
+                <td>APIs devem ser <strong>stateless</strong>; não resolve concorrência sozinha (todas batem no Postgres).</td>
+              </tr>
+              <tr>
+                <td><strong>Sala de Espera (Waiting Room)</strong></td>
+                <td>Limita quantos compradores chegam ao checkout pela capacidade real do banco/pagamento.</td>
+                <td>Token de sessão+evento deve ser <strong>validado no back-end</strong>. Não substitui locks do Postgres.</td>
+              </tr>
+              <tr>
+                <td><strong>Sharding por Evento</strong></td>
+                <td>Isola mega-shows (<em>hotspots</em>) para não derrubar eventos menores.</td>
+                <td>Cada conjunto de assentos tem <strong>um único líder</strong> de escrita; <strong>nunca usar contador global</strong> na transação.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 7: EXPLORADOR INTERATIVO -->
+      <section class="card" id="explorador">
+        <div class="section-head">
+          <h2 class="section-title">7. Explorador Interativo: Camadas &amp; Cenários Críticos</h2>
+          <span class="ts-badge">⚙ Arquitetura em Detalhe</span>
+        </div>
+        <p>
+          Selecione um dos quatro cenários críticos do Ticketmaster para inspecionar os trade-offs, fluxos e decisões de engenharia apresentados no vídeo:
+        </p>
+
+        <div class="layers-layout">
+          <div class="layer-nav" role="tablist" aria-label="Cenários Críticos do Ticketmaster">
+            <button class="layer-btn active" type="button" data-layer="1">
+              <span class="layer-num">1</span>
+              <span class="layer-btn-label">Concorrência &amp; Locks (Otimista vs. Pessimista vs. Distribuído)</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="2">
+              <span class="layer-num">2</span>
+              <span class="layer-btn-label">Ciclo de Vida da Reserva / Hold (TTL 5 min)</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="3">
+              <span class="layer-num">3</span>
+              <span class="layer-btn-label">Picos de Tráfego (100k em 10s &amp; Hotspots)</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="4">
+              <span class="layer-num">4</span>
+              <span class="layer-btn-label">Pagamento Atrasado, Outbox &amp; Compensação</span>
+            </button>
+          </div>
+
+          <div class="layer-detail">
+            <div class="layer-pane active" data-layer-pane="1">
+              <h3>1. Concorrência &amp; Locks: Otimista vs. Pessimista vs. Distribuído</h3>
+              <p>Como garantir que Ana e Bruno não comprem a mesma cadeira <code>A12</code> simultaneamente:</p>
+              <ul>
+                <li><strong>Atualização Condicional Atômica (CAS / Otimista no SQL):</strong> <code>UPDATE seats ... WHERE status = 'disponível'</code>. Excelente para 1 assento: zero lock explícito prolongado, o banco retorna <code>1</code> ou <code>0</code> linhas afetadas.</li>
+                <li><strong>Lock Pessimista (<code>SELECT ... FOR UPDATE</code> em Transação):</strong> ideal para reservar <strong>múltiplos assentos</strong> (<code>A12–A15</code>) com semântica <em>tudo ou nada</em>. Exige <strong>ordenação fixa dos IDs</strong> para prevenir deadlocks e transações ultracurtas.</li>
+                <li><strong>Lock Distribuído (ex.: Redis / Redlock):</strong> <em>não</em> foi escolhido como fonte da verdade no vídeo — o Redis fica para leitura rápida do mapa, enquanto a autoridade final permanece no PostgreSQL (evita divergência entre cache e inventário durável).</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="2">
+              <h3>2. Ciclo de Vida da Reserva / Hold (TTL de 5 Minutos)</h3>
+              <p>Uma cadeira passa por estados bem definidos para equilibrar conversão de compra e disponibilidade:</p>
+              <ul>
+                <li><strong><code>disponível</code> → <code>reservada</code>:</strong> grava <code>reserved_until = NOW() + 5 min</code> e um novo <code>reservation_id</code> único.</li>
+                <li><strong>Expiração Defensiva (Dupla):</strong> um job de limpeza varre reservas vencidas, mas se ele atrasar 30s, a própria query de nova reserva aceita <code>reserved_until &lt; NOW()</code> e sobrescreve o <code>reservation_id</code>.</li>
+                <li><strong><code>reservada</code> → <code>aguardando_captura</code> → <code>vendida</code>:</strong> após autorização do cartão e revalidação do prazo, o assento é protegido contra expiração enquanto a captura finaliza.</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="3">
+              <h3>3. Tratamento de Picos de Tráfego (100k em 10s)</h3>
+              <p>Estratégia em camadas para impedir que 10.000 req/s derrubem o banco transacional:</p>
+              <ul>
+                <li><strong>Camada 1 — Redis (Leitura):</strong> serve detalhes do evento e snapshots do mapa de assentos (tolerando 1–2s de atraso visual).</li>
+                <li><strong>Camada 2 — Load Balancer + APIs Stateless:</strong> escala horizontalmente o processamento HTTP sem guardar estado em memória.</li>
+                <li><strong>Camada 3 — Sala de Espera (Waiting Room):</strong> controla admissão no checkout via token temporário (sessão + evento) validado no back-end, além de limites por usuário contra bots.</li>
+                <li><strong>Camada 4 — Particionamento &amp; Paralelismo:</strong> sharding por evento + 1 linha por cadeira (sem contador global de ingressos na transação).</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="4">
+              <h3>4. Pagamento Atrasado, Outbox &amp; Compensação</h3>
+              <p>O que acontece quando a rede falha ou a resposta da Stripe chega após o TTL de 5 minutos:</p>
+              <ul>
+                <li><strong>Vínculo estrito por <code>reservation_id</code>:</strong> nunca atualizar assento apenas pelo <code>seat_id</code>. Se <code>R1</code> (Ana) expirou e Bruno criou <code>R2</code>, o retorno de <code>R1</code> é rejeitado.</li>
+                <li><strong>Compensação:</strong> se a autorização de Ana chegou tarde e a cadeira já é de Bruno, o sistema <strong>cancela/estorna a autorização</strong> automaticamente.</li>
+                <li><strong>Outbox + Reconciliação:</strong> tarefas de captura e emissão são salvas na tabela <code>outbox</code> na mesma transação do pedido; se a resposta da captura sumir por timeout, a reconciliação consulta o provedor antes de decidir entre emitir ou liberar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8: FALHAS E OBSERVABILIDADE -->
+      <section class="card" id="falhas-observabilidade">
+        <div class="section-head">
+          <h2 class="section-title">8. Failover Consistente e Observabilidade</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1599" target="_blank" rel="noopener noreferrer">⏱ 26:39 – 29:30</a>
+        </div>
+        <p>
+          <strong>Queda de API:</strong> zero perda de estado (tudo está no Postgres e na Outbox). <strong>Perda do banco primário:</strong> promover uma réplica com <em>replication lag</em> pode causar venda dupla. A decisão é priorizar <strong>Consistência (CP)</strong> — pausar brevemente novas reservas até garantir estado confiável e líder único.
+        </p>
+
+        <h3>Investigação de Incidentes &amp; 6 Métricas-Chave</h3>
+        <p>
+          Para investigar casos como <em>"cartão autorizado, mas sem ingresso"</em>, usa-se <strong>logs estruturados + <code>correlation_id</code></strong> ligando <code>order_id → reservation_id → seat_ids → payment_attempt → outbox → ticket</code>, acompanhados por 6 métricas:
+        </p>
+        <div class="risk-list">
+          <div class="risk-item"><strong>1. Latência de Reserva</strong><span>Tempo de processamento da operação atômica no banco.</span></div>
+          <div class="risk-item"><strong>2. Taxa de Expiração</strong><span>Quantas reservas vencem aos 5 min sem pagamento.</span></div>
+          <div class="risk-item"><strong>3. Conflitos de Assento</strong><span>Tentativas rejeitadas por cadeira já ocupada.</span></div>
+          <div class="risk-item"><strong>4. Pendentes de Reconciliação</strong><span>Pagamentos sem confirmação final aguardando checagem.</span></div>
+          <div class="risk-item"><strong>5. Tempo na Sala de Espera</strong><span>Vazão real e fila do Waiting Room.</span></div>
+          <div class="risk-item"><strong>6. Taxa de Sucesso Ponta a Ponta</strong><span>Compras concluídas com emissão válida sob carga.</span></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 9: DIAGRAMAS ARQUITETURAIS INLINE SVG -->
+      <section class="card" id="diagramas">
+        <div class="section-head">
+          <h2 class="section-title">9. Diagramas Arquiteturais (SVG Responsivos)</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1806" target="_blank" rel="noopener noreferrer">⏱ Fluxo &amp; Arquitetura</a>
+        </div>
+        <p>
+          Os dois diagramas abaixo sintetizam a arquitetura final para 100.000 usuários simultâneos e o fluxo transacional completo de reserva atômica com pagamento seguro em duas etapas.
+        </p>
+
+        <div class="diagram-block">
+          <h3>Diagrama 1 — Arquitetura Completa do Sistema (Estilo Ticketmaster)</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 960 605" width="100%" role="img" aria-labelledby="svgArchTitle svgArchDesc">
+              <title id="svgArchTitle">Arquitetura Completa Estilo Ticketmaster</title>
+              <desc id="svgArchDesc">Fluxo do Front-end pela Sala de Espera e Load Balancer até múltiplas APIs stateless, Redis Cache de leitura, PostgreSQL particionado por evento com réplica standby, Transactional Outbox, Workers, Stripe e emissão idempotente de ingressos.</desc>
+              <defs>
+                <marker id="arch-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+                <marker id="arch-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)" />
+                </marker>
+                <marker id="arch-arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)" />
+                </marker>
+                <marker id="arch-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+                </marker>
+              </defs>
+
+              <!-- Row 1: Front-end -> Sala de Espera -> Load Balancer -->
+              <rect x="40" y="22" width="210" height="64" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="145" y="48" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Front-end (Web / App)</text>
+              <text x="145" y="68" text-anchor="middle" fill="var(--muted)" font-size="11.5">100k acessos em 10s</text>
+
+              <line x1="250" y1="54" x2="338" y2="54" stroke="var(--warn)" stroke-width="2" marker-end="url(#arch-arrow-warn)" />
+              <text x="294" y="45" text-anchor="middle" fill="var(--warn)" font-size="11" font-weight="700">Pico</text>
+
+              <rect x="340" y="22" width="250" height="64" rx="10" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.6" />
+              <text x="465" y="48" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Sala de Espera (Waiting Room)</text>
+              <text x="465" y="68" text-anchor="middle" fill="var(--muted)" font-size="11.5">Fila virtual · Controle de vazão</text>
+
+              <line x1="590" y1="54" x2="683" y2="54" stroke="var(--accent)" stroke-width="2" marker-end="url(#arch-arrow-accent)" />
+              <text x="636" y="45" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">Token</text>
+
+              <rect x="685" y="22" width="235" height="64" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6" />
+              <text x="802" y="48" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Load Balancer</text>
+              <text x="802" y="68" text-anchor="middle" fill="var(--muted)" font-size="11.5">Distribui HTTP · Health checks</text>
+
+              <!-- Arrow LB -> APIs -->
+              <path d="M 802 86 L 802 108 L 480 108 L 480 130" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arch-arrow-accent)" />
+              <text x="640" y="102" text-anchor="middle" fill="var(--muted)" font-size="11">Valida token no back-end</text>
+
+              <!-- Observabilidade box left -->
+              <rect x="20" y="142" width="128" height="66" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 3" />
+              <text x="84" y="168" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Logs &amp; Métricas</text>
+              <text x="84" y="188" text-anchor="middle" fill="var(--muted)" font-size="10.5">correlation_id · 6 KPIs</text>
+
+              <line x1="170" y1="175" x2="150" y2="175" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arch-arrow-muted)" />
+
+              <!-- Row 2: Múltiplas APIs Stateless -->
+              <rect x="170" y="132" width="620" height="86" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="6 4" />
+              <text x="480" y="150" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">MÚLTIPLAS INSTÂNCIAS DE API (STATELESS)</text>
+
+              <rect x="195" y="158" width="165" height="48" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.4" />
+              <text x="277" y="180" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">API #1</text>
+              <text x="277" y="197" text-anchor="middle" fill="var(--muted)" font-size="10.5">Sem estado local</text>
+
+              <rect x="397" y="158" width="165" height="48" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.4" />
+              <text x="480" y="180" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">API #2</text>
+              <text x="480" y="197" text-anchor="middle" fill="var(--muted)" font-size="10.5">Idempotency-Key</text>
+
+              <rect x="600" y="158" width="165" height="48" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.4" />
+              <text x="682" y="180" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">API #N</text>
+              <text x="682" y="197" text-anchor="middle" fill="var(--muted)" font-size="10.5">Auto-scaling horizontal</text>
+
+              <!-- Arrows APIs -> Redis & Postgres -->
+              <path d="M 277 218 L 277 242 L 150 242 L 150 264" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arch-arrow-warn)" />
+              <text x="205" y="236" text-anchor="middle" fill="var(--warn)" font-size="11" font-weight="700">Leitura mapa (1–2s)</text>
+
+              <line x1="480" y1="218" x2="480" y2="262" stroke="var(--ok)" stroke-width="2.2" marker-start="url(#arch-arrow-ok)" marker-end="url(#arch-arrow-ok)" />
+              <text x="556" y="245" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">Escrita atômica</text>
+
+              <!-- Row 3: Redis + Postgres + Outbox -->
+              <rect x="40" y="266" width="220" height="78" rx="10" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.6" />
+              <text x="150" y="294" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Redis Cache</text>
+              <text x="150" y="313" text-anchor="middle" fill="var(--muted)" font-size="11.5">Apenas navegação e eventos</text>
+              <text x="150" y="330" text-anchor="middle" fill="var(--warn)" font-size="10.5" font-weight="600">Não é fonte da verdade</text>
+
+              <rect x="330" y="264" width="280" height="82" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="2" />
+              <text x="470" y="292" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">PostgreSQL (Por Evento)</text>
+              <text x="470" y="312" text-anchor="middle" fill="var(--muted)" font-size="11.5">Sharding anti-hotspot · Líder único</text>
+              <text x="470" y="329" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="600">Hold 5 min · Ordem fixa · Sem contador global</text>
+
+              <line x1="610" y1="305" x2="673" y2="305" stroke="var(--accent)" stroke-width="2" marker-end="url(#arch-arrow-accent)" />
+              <text x="641" y="296" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">Tx única</text>
+
+              <rect x="675" y="266" width="245" height="78" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6" />
+              <text x="797" y="294" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Transactional Outbox</text>
+              <text x="797" y="313" text-anchor="middle" fill="var(--muted)" font-size="11.5">Tarefas duráveis no mesmo commit</text>
+              <text x="797" y="330" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="600">capture_payment · issue_ticket</text>
+
+              <!-- Row 4: Replica & Workers -->
+              <path d="M 470 346 L 470 429 L 262 429" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arch-arrow-muted)" />
+              <text x="372" y="420" text-anchor="middle" fill="var(--muted)" font-size="11">Replicação (Failover CP)</text>
+
+              <rect x="40" y="396" width="220" height="66" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="150" y="424" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">Réplica Standby</text>
+              <text x="150" y="443" text-anchor="middle" fill="var(--muted)" font-size="11">Pausa reservas se houver lag</text>
+
+              <line x1="797" y1="344" x2="797" y2="394" stroke="var(--accent)" stroke-width="2" marker-end="url(#arch-arrow-accent)" />
+              <text x="842" y="374" text-anchor="middle" fill="var(--muted)" font-size="11">Consome</text>
+
+              <rect x="675" y="396" width="245" height="66" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6" />
+              <text x="797" y="424" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">Workers em 2º Plano</text>
+              <text x="797" y="443" text-anchor="middle" fill="var(--muted)" font-size="11">Retentativa segura · Reconciliação</text>
+
+              <!-- Row 5: Stripe & Emissão -->
+              <path d="M 730 462 L 730 546 L 612 546" fill="none" stroke="var(--accent)" stroke-width="2" marker-start="url(#arch-arrow-accent)" marker-end="url(#arch-arrow-accent)" />
+              <text x="668" y="497" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">Auth / Capture</text>
+              <text x="668" y="536" text-anchor="middle" fill="var(--muted)" font-size="10.5">Idempotency-Key</text>
+
+              <rect x="340" y="512" width="270" height="68" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="475" y="540" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">Stripe / Provedor Pagamento</text>
+              <text x="475" y="560" text-anchor="middle" fill="var(--muted)" font-size="11">Autoriza, Captura, Estorna ou Reconcilia</text>
+
+              <line x1="840" y1="462" x2="840" y2="510" stroke="var(--ok)" stroke-width="2" marker-end="url(#arch-arrow-ok)" />
+              <text x="895" y="490" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="700">Emissão</text>
+
+              <rect x="675" y="512" width="245" height="68" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.8" />
+              <text x="797" y="540" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">Emissão de Ingresso</text>
+              <text x="797" y="560" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="600">UNIQUE(order_id, seat_id)</text>
+            </svg>
+          </div>
+          <p class="diagram-caption">
+            Cada componente resolve um gargalo concreto: Redis absorve leitura, Sala de Espera limita entrada no checkout, PostgreSQL particionado garante atomicidade e Outbox + Workers asseguram pagamento e emissão sem perda de estado.
+          </p>
+        </div>
+
+        <div class="diagram-block">
+          <h3>Diagrama 2 — Sequência e Estados da Reserva + Pagamento Seguro</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 960 635" width="100%" role="img" aria-labelledby="svgSeqTitle svgSeqDesc">
+              <title id="svgSeqTitle">Diagrama de Sequência da Reserva e Pagamento Seguro</title>
+              <desc id="svgSeqDesc">Sequência desde a atualização condicional atômica no PostgreSQL com hold de 5 minutos, autorização de pagamento no Stripe pelo Worker, revalidação pré-captura e caminhos de captura via Outbox ou estorno por expiração.</desc>
+              <defs>
+                <marker id="seq-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+                <marker id="seq-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)" />
+                </marker>
+                <marker id="seq-arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)" />
+                </marker>
+                <marker id="seq-arrow-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger)" />
+                </marker>
+              </defs>
+
+              <!-- Lifelines -->
+              <line x1="95" y1="64" x2="95" y2="612" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <line x1="290" y1="64" x2="290" y2="612" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <line x1="505" y1="64" x2="505" y2="612" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <line x1="705" y1="64" x2="705" y2="612" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4" />
+              <line x1="875" y1="64" x2="875" y2="612" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4" />
+
+              <!-- Actor Headers -->
+              <rect x="25" y="20" width="140" height="44" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="95" y="47" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Ana (Front-end)</text>
+
+              <rect x="215" y="20" width="150" height="44" rx="8" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.5" />
+              <text x="290" y="47" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">API Stateless</text>
+
+              <rect x="420" y="20" width="170" height="44" rx="8" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5" />
+              <text x="505" y="47" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">PostgreSQL + Outbox</text>
+
+              <rect x="630" y="20" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+              <text x="705" y="47" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Worker (2º Plano)</text>
+
+              <rect x="805" y="20" width="140" height="44" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="875" y="47" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Stripe / Gateway</text>
+
+              <!-- 1. POST /reservas -->
+              <line x1="95" y1="98" x2="287" y2="98" stroke="var(--accent)" stroke-width="2" marker-end="url(#seq-arrow-accent)" />
+              <text x="191" y="90" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">1. POST /reservas (A12)</text>
+
+              <!-- 2. UPDATE atômico -->
+              <line x1="290" y1="134" x2="502" y2="134" stroke="var(--accent)" stroke-width="2" marker-end="url(#seq-arrow-accent)" />
+              <text x="397" y="125" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">2. UPDATE WHERE livre OR expirada</text>
+
+              <!-- 3. Hold R1 -->
+              <line x1="505" y1="170" x2="293" y2="170" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#seq-arrow-ok)" />
+              <text x="399" y="161" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">3. 1 linha afetada → Hold R1 (TTL 5m)</text>
+
+              <!-- 4. 201 Criada -->
+              <line x1="290" y1="204" x2="98" y2="204" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#seq-arrow-ok)" />
+              <text x="194" y="195" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="700">4. 201 Reserva R1 criada</text>
+
+              <!-- 5. POST /pagamentos -->
+              <line x1="95" y1="244" x2="287" y2="244" stroke="var(--accent)" stroke-width="2" marker-end="url(#seq-arrow-accent)" />
+              <text x="191" y="235" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">5. Pagar R1 (Idempotency-Key)</text>
+
+              <!-- 6. Enfileira para Worker -->
+              <line x1="290" y1="278" x2="702" y2="278" stroke="var(--accent)" stroke-width="2" marker-end="url(#seq-arrow-accent)" />
+              <text x="496" y="269" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">6. Calcula preço no servidor e dispara Worker (R1)</text>
+
+              <!-- 7. Authorize -->
+              <line x1="705" y1="312" x2="872" y2="312" stroke="var(--warn)" stroke-width="2" marker-end="url(#seq-arrow-warn)" />
+              <text x="790" y="303" text-anchor="middle" fill="var(--warn)" font-size="11" font-weight="700">7. Authorize (Idempotency-Key)</text>
+
+              <!-- 8. Autorizado -->
+              <line x1="875" y1="346" x2="708" y2="346" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#seq-arrow-warn)" />
+              <text x="791" y="337" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="600">8. Autorizado (limite retido)</text>
+
+              <!-- 9. Revalidação pré-captura -->
+              <line x1="705" y1="382" x2="508" y2="382" stroke="var(--accent)" stroke-width="2" marker-end="url(#seq-arrow-accent)" />
+              <text x="606" y="373" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">9. Revalida R1 válido e no prazo</text>
+
+              <!-- Alt A: R1 válido -->
+              <rect x="465" y="400" width="465" height="122" rx="8" fill="var(--ok-tint)" fill-opacity="0.45" stroke="var(--ok)" stroke-width="1.3" stroke-dasharray="5 3" />
+              <text x="477" y="418" fill="var(--ok)" font-size="11" font-weight="800">[SE R1 VÁLIDO] Commit atômico + Captura via Outbox</text>
+
+              <line x1="505" y1="442" x2="702" y2="442" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#seq-arrow-ok)" />
+              <text x="603" y="433" text-anchor="middle" fill="var(--text)" font-size="10.8" font-weight="600">10a. aguardando_captura + INSERT Outbox</text>
+
+              <line x1="705" y1="476" x2="872" y2="476" stroke="var(--ok)" stroke-width="2" marker-end="url(#seq-arrow-ok)" />
+              <text x="790" y="467" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">11a. Capture (Idempotency-Key)</text>
+
+              <line x1="875" y1="508" x2="508" y2="508" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#seq-arrow-ok)" />
+              <text x="691" y="499" text-anchor="middle" fill="var(--text)" font-size="10.8" font-weight="600">12a. Pago → Outbox (issue_ticket) · Timeout → Reconciliação</text>
+
+              <!-- Alt B: R1 expirado -->
+              <rect x="465" y="532" width="465" height="72" rx="8" fill="var(--danger-tint)" fill-opacity="0.55" stroke="var(--danger)" stroke-width="1.3" stroke-dasharray="5 3" />
+              <text x="477" y="549" fill="var(--danger)" font-size="11" font-weight="800">[SE R1 EXPIROU] Bruno assumiu A12 (R2) — Compensação segura</text>
+
+              <line x1="505" y1="569" x2="702" y2="569" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#seq-arrow-danger)" />
+              <text x="603" y="561" text-anchor="middle" fill="var(--danger)" font-size="10.8" font-weight="600">10b. R1 expirado / inválido</text>
+
+              <line x1="705" y1="594" x2="872" y2="594" stroke="var(--danger)" stroke-width="2" marker-end="url(#seq-arrow-danger)" />
+              <text x="790" y="587" text-anchor="middle" fill="var(--danger)" font-size="10.8" font-weight="700">11b. Cancelar / Estornar Auth</text>
+            </svg>
+          </div>
+          <p class="diagram-caption">
+            Vincular o pagamento ao <code>reservation_id</code> e separar Autorização de Captura garante que um pagamento atrasado jamais sobrescreva a nova reserva (<code>R2</code>) de outro comprador.
+          </p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 10: GALERIA DE CAPTURAS REAIS DO VÍDEO -->
+      <section class="card" id="galeria-frames">
+        <div class="section-head">
+          <h2 class="section-title">10. Galeria de Capturas Reais do Vídeo</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4" target="_blank" rel="noopener noreferrer">🎬 9 Frames Extraídos</a>
+        </div>
+        <p>
+          Frames reais extraídos da apresentação original para acompanhar a evolução passo a passo no quadro. Clique em qualquer captura para ampliar no visualizador ou use o badge de timestamp para ir direto ao momento exato no YouTube.
+        </p>
+
+        <div class="frames-grid">
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="0" aria-label="Ampliar Frame 1: Versão 1: Front-end, API e Postgres">
+              <img src="frames/01-versao-1-tres-pecas.png" alt="Versão 1: Front-end, API e Postgres — regra 1 cadeira = 1 venda" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 01 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=126" target="_blank" rel="noopener noreferrer">⏱ 02:06</a>
+              </div>
+              <h3 class="frame-title">Versão 1: Front-end, API e Postgres</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="0">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="1" aria-label="Ampliar Frame 2: Concorrência: Atualização condicional atômica — o banco decide">
+              <img src="frames/02-concorrencia-banco-decide.png" alt="Concorrência: Atualização condicional atômica — o banco decide" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 02 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=290" target="_blank" rel="noopener noreferrer">⏱ 04:50</a>
+              </div>
+              <h3 class="frame-title">Concorrência: Atualização condicional atômica — o banco decide</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="1">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="2" aria-label="Ampliar Frame 3: Reservas temporárias com expiração de 5 minutos">
+              <img src="frames/03-reserva-temporaria-5min.png" alt="Reservas temporárias com expiração de 5 minutos" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 03 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=405" target="_blank" rel="noopener noreferrer">⏱ 06:45</a>
+              </div>
+              <h3 class="frame-title">Reservas temporárias com expiração de 5 minutos</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="2">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="3" aria-label="Ampliar Frame 4: Pagamento: Autorizar e capturar com segurança">
+              <img src="frames/04-pagamento-autorizar-capturar.png" alt="Pagamento: Autorizar e capturar com segurança" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 04 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=675" target="_blank" rel="noopener noreferrer">⏱ 11:15</a>
+              </div>
+              <h3 class="frame-title">Pagamento: Autorizar e capturar com segurança</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="3">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="4" aria-label="Ampliar Frame 5: Transactional Outbox + Worker + Idempotência">
+              <img src="frames/05-transactional-outbox-worker.png" alt="Transactional Outbox + Worker + Idempotência" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 05 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=902" target="_blank" rel="noopener noreferrer">⏱ 15:02</a>
+              </div>
+              <h3 class="frame-title">Transactional Outbox + Worker + Idempotência</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="4">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="5" aria-label="Ampliar Frame 6: Escala: Cache Redis apenas para navegação">
+              <img src="frames/06-escala-cache-redis.png" alt="Escala: Cache Redis apenas para navegação" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 06 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1206" target="_blank" rel="noopener noreferrer">⏱ 20:06</a>
+              </div>
+              <h3 class="frame-title">Escala: Cache Redis apenas para navegação</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="5">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="6" aria-label="Ampliar Frame 7: Escala: Sala de espera (Waiting Room) e múltiplas APIs">
+              <img src="frames/07-escala-sala-de-espera.png" alt="Escala: Sala de espera (Waiting Room) e múltiplas APIs" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 07 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1386" target="_blank" rel="noopener noreferrer">⏱ 23:06</a>
+              </div>
+              <h3 class="frame-title">Escala: Sala de espera (Waiting Room) e múltiplas APIs</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="6">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="7" aria-label="Ampliar Frame 8: Escala: Particionamento por evento contra hotspot">
+              <img src="frames/08-escala-particionar-evento.png" alt="Escala: Particionamento por evento contra hotspot" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 08 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1506" target="_blank" rel="noopener noreferrer">⏱ 25:06</a>
+              </div>
+              <h3 class="frame-title">Escala: Particionamento por evento contra hotspot</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="7">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="8" aria-label="Ampliar Frame 9: Arquitetura final consolidada do Ticketmaster">
+              <img src="frames/09-arquitetura-final-completa.png" alt="Arquitetura final consolidada do Ticketmaster" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-index">FRAME 09 / 09</span>
+                <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1806" target="_blank" rel="noopener noreferrer">⏱ 30:06</a>
+              </div>
+              <h3 class="frame-title">Arquitetura final consolidada do Ticketmaster</h3>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="8">Ver em tela cheia</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 11: PERGUNTAS DE ENTREVISTA -->
+      <section class="card" id="entrevista">
+        <div class="section-head">
+          <h2 class="section-title">11. Perguntas Clássicas de Entrevista (Acordeão)</h2>
+          <a class="ts-badge" href="https://youtu.be/SOp3yEOQDN4?t=1770" target="_blank" rel="noopener noreferrer">⏱ 29:30 – 32:29</a>
+        </div>
+        <p>Clique nas perguntas para revisar as respostas técnicas alinhadas à arquitetura do vídeo:</p>
+
+        <div class="diag-grid">
+          <details class="diag">
+            <summary>Por que não usar apenas Redis para controlar as reservas?</summary>
+            <p>Nesta arquitetura, o Redis acelera a <strong>leitura</strong> do mapa de assentos (aceitando 1–2s de defasagem). A decisão de venda exige durabilidade transacional, restrições de unicidade e coordenação com Outbox/pedidos no PostgreSQL — evitando divergência entre cache e banco.</p>
+          </details>
+          <details class="diag">
+            <summary>Como evitar deadlock ao reservar 4 cadeiras juntas?</summary>
+            <p>Adquirindo os locks de linha sempre em uma <strong>ordem canônica fixa</strong> (do menor <code>seat_id</code> para o maior) dentro de uma transação curta, sem chamadas externas durante o lock.</p>
+          </details>
+          <details class="diag">
+            <summary>E se o job de expiração atrasar 30 segundos?</summary>
+            <p>A própria query atômica de reserva no PostgreSQL valida <code>reserved_until &lt; NOW()</code>, permitindo assumir a cadeira imediatamente e gerando um novo <code>reservation_id</code>.</p>
+          </details>
+          <details class="diag">
+            <summary>Como lidar com pagamento atrasado após a expiração?</summary>
+            <p>Separando em <strong>Autorização + Captura</strong> e vinculando tudo ao <code>reservation_id</code>. Antes de capturar, revalidamos a posse da reserva; se expirou e outro usuário assumiu, cancelamos/estornamos a autorização.</p>
+          </details>
+          <details class="diag">
+            <summary>Por que não atualizar um contador global de ingressos na transação?</summary>
+            <p>Porque todas as compras concorrentes precisariam travar e atualizar a mesma linha global, criando um gargalo artificial (<em>contention</em>). O contador exibido pode ser aproximado/assíncrono; a verdade está nas linhas dos assentos.</p>
+          </details>
+          <details class="diag">
+            <summary>No failover de região do banco, priorizar CP ou AP?</summary>
+            <p><strong>Consistência (CP):</strong> pausar brevemente novas reservas até garantir que não há <em>replication lag</em> nem dois líderes aceitando escritas. É melhor esperar alguns segundos do que vender o mesmo ingresso duas vezes.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 12: CHECKLIST PERSISTENTE -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">12. Checklist Prático de Estudo e Entrevista</h2>
+          <span class="ts-badge">✓ Salvo no navegador</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 8 itens concluídos (0%)</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-scope" />
+              <span>
+                <span class="check-title">Separar leitura eventual de escrita consistente</span>
+                <span class="check-desc">Explicar logo no início que mapa desatualizado por segundos é aceitável, mas venda dupla é inaceitável.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-atomic" />
+              <span>
+                <span class="check-title">Eliminar check-then-act com UPDATE condicional atômico</span>
+                <span class="check-desc">Deixar o PostgreSQL decidir quem ganhou a cadeira em 1 operação indivisível.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-ttl" />
+              <span>
+                <span class="check-title">Implementar Hold de 5 min + novo reservation_id</span>
+                <span class="check-desc">Validar expiração na própria query de reserva (não depender só do job de limpeza).</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-deadlock" />
+              <span>
+                <span class="check-title">Garantir transações curtas e ordem fixa de locks</span>
+                <span class="check-desc">Reservar múltiplos assentos em transação tudo-ou-nada, ordenados por ID, sem chamadas HTTP dentro.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-payment" />
+              <span>
+                <span class="check-title">Desacoplar Autorização, Captura e Idempotência</span>
+                <span class="check-desc">Calcular preço no servidor, usar Idempotency-Key e revalidar reservation_id antes de capturar.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-outbox" />
+              <span>
+                <span class="check-title">Aplicar Transactional Outbox, Reconciliação e UNIQUE na emissão</span>
+                <span class="check-desc">Persistir tarefas de captura/emissão junto com o pedido e evitar ingressos duplicados.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-scale" />
+              <span>
+                <span class="check-title">Escalar para 100k com Redis, LB e Waiting Room no back-end</span>
+                <span class="check-desc">Controlar admissão no checkout, particionar por evento e evitar contador global na transação.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-obs" />
+              <span>
+                <span class="check-title">Cobrir failover consistente (CP) e observabilidade</span>
+                <span class="check-desc">Correlation IDs ponta a ponta e monitoramento das 6 métricas de reserva, reconciliação e fila.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 13: ANÁLISE CRÍTICA -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">13. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Didática evolutiva exemplar:</strong> começa com 3 peças e justifica cada componente novo por um problema concreto.</li>
+              <li><strong>Foco em edge cases reais:</strong> cobre pagamento atrasado pós-TTL, Outbox, reconciliação e <em>replication lag</em> no failover.</li>
+              <li><strong>Clareza em Leitura vs. Escrita:</strong> mostra exatamente onde cache (Redis) ajuda e onde não substitui o banco.</li>
+            </ul>
+          </div>
+
+          <div class="crit-box cons">
+            <h3>Lacunas &amp; Trade-offs</h3>
+            <ul>
+              <li><strong>Waiting Room abstrata:</strong> explica o contrato do token no back-end, mas não detalha a implementação interna da fila (ex.: Redis Sorted Sets / CDN edge).</li>
+              <li><strong>Sem DDL/SQL completo:</strong> os conceitos são explicados nos diagramas, sem o schema literal das tabelas e índices.</li>
+              <li><strong>Apenas assentos marcados:</strong> eventos de pista/entrada geral mudam o padrão de lock por linha para contadores particionados (<em>sharded counters</em>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>Veredito:</strong> Aula completa e muito bem estruturada para entrevistas sênior/staff de System Design, indo muito além de "colocar cache e load balancer" ao tratar consistência, pagamentos e falhas parciais com rigor.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 14: REFERÊNCIAS -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">14. Referências</h2>
+          <span class="ts-badge">📚 Fonte</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/SOp3yEOQDN4" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>System Design: O Problema Mais Difícil de Resolver — Lucas Albuquerque (32m29s)</span>
+          </a>
+          <a class="ref-card" href="system-design-ticketmaster-problema-mais-dificil.md">
+            <strong>Documentação em Markdown</strong>
+            <span>Versão completa em texto estruturado com diagramas ASCII e SQL conceitual</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação gerada a partir da transcrição e análise visual dos slides do vídeo.</span>
+    <span>Arquivo complementar: <code>system-design-ticketmaster-problema-mais-dificil.md</code></span>
+  </footer>
+
+  <!-- Lightbox Modal for Video Frames -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-counter" id="lightboxCounter">1 / 9</span>
+          <h3 class="lightbox-title" id="lightboxTitle">Frame</h3>
+        </div>
+        <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Fechar visualizador">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <a class="ts-badge" id="lightboxYtLink" href="https://youtu.be/SOp3yEOQDN4" target="_blank" rel="noopener noreferrer">⏱ Abrir no YouTube</a>
+        <div class="lightbox-nav">
+          <button class="btn-ghost" type="button" id="lightboxPrev">← Anterior</button>
+          <button class="btn-ghost" type="button" id="lightboxNext">Próximo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "system_design_ticketmaster_problema_mais_dificil_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Payment Interactive Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", String(b.dataset.tab === target));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.panel === target);
+          });
+        });
+      });
+
+      // 5. Ticketmaster Critical Scenarios Explorer
+      var layerBtns = document.querySelectorAll(".layer-btn");
+      var layerPanes = document.querySelectorAll(".layer-pane");
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.layer;
+          layerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.layer === id);
+          });
+          layerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.layerPane === id);
+          });
+        });
+      });
+
+      // 6. Persistent Checklists
+      var CHECK_KEY = "system_design_ticketmaster_problema_mais_dificil_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+
+      // 7. Frames Gallery Lightbox Modal
+      var FRAMES = [
+        {
+          src: "frames/01-versao-1-tres-pecas.png",
+          title: "Versão 1: Front-end, API e Postgres",
+          ts: "02:06",
+          url: "https://youtu.be/SOp3yEOQDN4?t=126"
+        },
+        {
+          src: "frames/02-concorrencia-banco-decide.png",
+          title: "Concorrência: Atualização condicional atômica — o banco decide",
+          ts: "04:50",
+          url: "https://youtu.be/SOp3yEOQDN4?t=290"
+        },
+        {
+          src: "frames/03-reserva-temporaria-5min.png",
+          title: "Reservas temporárias com expiração de 5 minutos",
+          ts: "06:45",
+          url: "https://youtu.be/SOp3yEOQDN4?t=405"
+        },
+        {
+          src: "frames/04-pagamento-autorizar-capturar.png",
+          title: "Pagamento: Autorizar e capturar com segurança",
+          ts: "11:15",
+          url: "https://youtu.be/SOp3yEOQDN4?t=675"
+        },
+        {
+          src: "frames/05-transactional-outbox-worker.png",
+          title: "Transactional Outbox + Worker + Idempotência",
+          ts: "15:02",
+          url: "https://youtu.be/SOp3yEOQDN4?t=902"
+        },
+        {
+          src: "frames/06-escala-cache-redis.png",
+          title: "Escala: Cache Redis apenas para navegação",
+          ts: "20:06",
+          url: "https://youtu.be/SOp3yEOQDN4?t=1206"
+        },
+        {
+          src: "frames/07-escala-sala-de-espera.png",
+          title: "Escala: Sala de espera (Waiting Room) e múltiplas APIs",
+          ts: "23:06",
+          url: "https://youtu.be/SOp3yEOQDN4?t=1386"
+        },
+        {
+          src: "frames/08-escala-particionar-evento.png",
+          title: "Escala: Particionamento por evento contra hotspot",
+          ts: "25:06",
+          url: "https://youtu.be/SOp3yEOQDN4?t=1506"
+        },
+        {
+          src: "frames/09-arquitetura-final-completa.png",
+          title: "Arquitetura final consolidada do Ticketmaster",
+          ts: "30:06",
+          url: "https://youtu.be/SOp3yEOQDN4?t=1806"
+        }
+      ];
+
+      var modal = document.getElementById("lightboxModal");
+      var modalImg = document.getElementById("lightboxImg");
+      var modalTitle = document.getElementById("lightboxTitle");
+      var modalCounter = document.getElementById("lightboxCounter");
+      var modalYt = document.getElementById("lightboxYtLink");
+      var modalClose = document.getElementById("lightboxClose");
+      var modalPrev = document.getElementById("lightboxPrev");
+      var modalNext = document.getElementById("lightboxNext");
+      var frameTriggers = document.querySelectorAll("[data-frame-index]");
+      var currentFrameIdx = 0;
+      var lastFocusedTrigger = null;
+
+      function renderLightbox(idx) {
+        currentFrameIdx = (idx + FRAMES.length) % FRAMES.length;
+        var item = FRAMES[currentFrameIdx];
+        modalImg.src = item.src;
+        modalImg.alt = item.title;
+        modalTitle.textContent = item.title;
+        modalCounter.textContent = (currentFrameIdx + 1) + " / " + FRAMES.length;
+        modalYt.href = item.url;
+        modalYt.textContent = "⏱ Ir para " + item.ts + " no YouTube";
+      }
+
+      function openLightbox(idx, triggerEl) {
+        if (!modal) return;
+        lastFocusedTrigger = triggerEl || document.activeElement;
+        renderLightbox(idx);
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (modalClose) modalClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!modal || !modal.classList.contains("open")) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+          lastFocusedTrigger.focus();
+        }
+      }
+
+      frameTriggers.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.dataset.frameIndex, 10);
+          if (!isNaN(idx)) openLightbox(idx, btn);
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener("click", closeLightbox);
+      if (modalPrev) modalPrev.addEventListener("click", function () { renderLightbox(currentFrameIdx - 1); });
+      if (modalNext) modalNext.addEventListener("click", function () { renderLightbox(currentFrameIdx + 1); });
+
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeLightbox();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (!modal || !modal.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          renderLightbox(currentFrameIdx - 1);
+        } else if (e.key === "ArrowRight") {
+          renderLightbox(currentFrameIdx + 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Decisões que Separam um Dev Pleno de um Sênior — Documentação Completa</title>
+  <script>
+    (function () {
+      var THEME_KEY = "5_decisoes_que_separam_pleno_de_senior_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.38rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote-cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Grids */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .tag-warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Risk / Trade-off cards */
+    .risk-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .risk-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .risk-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .risk-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Explorer (5 Decisions) */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Diagnostic Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .layers-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">5D</span>
+        <span>5 Decisões: Pleno vs. Sênior</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/xmQDaBI4X-s" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <div class="sidebar-title">Sumário</div>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral &amp; Matriz</a></li>
+        <li><a href="#decisao-1">2. Síncrono vs. Assíncrono</a></li>
+        <li><a href="#decisao-2">3. SQL vs. NoSQL</a></li>
+        <li><a href="#decisao-3">4. Monolito vs. Microsserviços</a></li>
+        <li><a href="#decisao-4">5. Quando Usar Cache</a></li>
+        <li><a href="#decisao-5">6. IA vs. Código Determinístico</a></li>
+        <li><a href="#carreira">7. Carreira &amp; Conclusão</a></li>
+        <li><a href="#checklist">8. Checklist Prático</a></li>
+        <li><a href="#analise-critica">9. Análise Crítica</a></li>
+        <li><a href="#referencias">10. Referências</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Checklist de Decisões</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <header class="hero">
+        <div class="eyebrow">System Design &amp; Arquitetura · Documentação Completa</div>
+        <h1>5 Decisões que Separam um Dev Pleno de um Sênior</h1>
+        <p class="hero-sub">
+          Síntese técnica e interativa do vídeo de <strong>Lucas Albuquerque</strong> sobre os cinco trade-offs arquiteturais que todo engenheiro sênior precisa saber defender em produção e em entrevistas: síncrono vs. assíncrono, SQL vs. NoSQL, monolito vs. microsserviços, cache e IA vs. código determinístico.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicação</span>
+            <span class="meta-value">08/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">09m27s (567s)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Foco Central</span>
+            <span class="meta-value">Trade-offs &amp; Custo Real</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO 1: VISÃO GERAL & EXPLORADOR -->
+      <section class="card" id="visao-geral">
+        <div class="section-head">
+          <h2 class="section-title">1. Visão Geral e Explorador de Trade-offs</h2>
+          <a class="ts-badge" href="https://youtu.be/xmQDaBI4X-s?t=0" target="_blank" rel="noopener noreferrer">⏱ 00:00 – 09:27</a>
+        </div>
+
+        <p>
+          <strong>Tese central do vídeo:</strong> <em>não existe arquitetura gratuita.</em> Toda escolha técnica resolve um conjunto de problemas e introduz novos custos operacionais. O desenvolvedor sênior se diferencia por entender o domínio, isolar o caminho crítico, considerar o momento da empresa e assumir conscientemente os custos da decisão.
+        </p>
+
+        <div class="layers-layout" id="decisionExplorer">
+          <div class="layer-nav" role="tablist" aria-label="Explorador das 5 Decisões">
+            <button class="layer-btn active" type="button" data-explorer="d1">
+              <span class="layer-num">01</span>
+              <span class="layer-btn-label">Síncrono vs. Assíncrono</span>
+            </button>
+            <button class="layer-btn" type="button" data-explorer="d2">
+              <span class="layer-num">02</span>
+              <span class="layer-btn-label">SQL vs. NoSQL</span>
+            </button>
+            <button class="layer-btn" type="button" data-explorer="d3">
+              <span class="layer-num">03</span>
+              <span class="layer-btn-label">Monolito vs. Microsserviços</span>
+            </button>
+            <button class="layer-btn" type="button" data-explorer="d4">
+              <span class="layer-num">04</span>
+              <span class="layer-btn-label">Quando Usar Cache</span>
+            </button>
+            <button class="layer-btn" type="button" data-explorer="d5">
+              <span class="layer-num">05</span>
+              <span class="layer-btn-label">IA vs. Código Determinístico</span>
+            </button>
+          </div>
+
+          <div class="layer-detail">
+            <div class="layer-pane active" data-explorer-pane="d1">
+              <h3>01 · Síncrono vs. Assíncrono</h3>
+              <p><strong>Cenário:</strong> Endpoint de checkout após uma compra (registrar pedido, enviar e-mail, atualizar CRM, gerar relatório).</p>
+              <p><strong>Erro comum:</strong> Executar tudo de forma síncrona dentro do endpoint de checkout.</p>
+              <p><strong>Postura Sênior:</strong> Separar o caminho crítico (pedido + evento durável via <em>transactional outbox</em>) e delegar operações secundárias para workers assíncronos.</p>
+              <p><strong>Custo introduzido:</strong> Retries, mensagens duplicadas, idempotência, monitoramento e consistência eventual.</p>
+            </div>
+
+            <div class="layer-pane" data-explorer-pane="d2">
+              <h3>02 · SQL vs. NoSQL</h3>
+              <p><strong>Cenário:</strong> Escolher banco para plataforma de pagamentos ou sistema de alto volume.</p>
+              <p><strong>Erro comum:</strong> Responder <em>“NoSQL porque escala mais”</em> sem saber explicar se é escrita, leitura, volume ou conexões.</p>
+              <p><strong>Postura Sênior:</strong> Avaliar domínio, relacionamentos, padrões de acesso e garantias de consistência. Usar PostgreSQL para transações; combinar bancos por problema (PostgreSQL + Redis + ClickHouse).</p>
+              <p><strong>Custo introduzido:</strong> Cada tecnologia adicional aumenta a complexidade operacional.</p>
+            </div>
+
+            <div class="layer-pane" data-explorer-pane="d3">
+              <h3>03 · Monolito vs. Microsserviços</h3>
+              <p><strong>Cenário:</strong> Founding engineer em uma startup com 3 desenvolvedores e 50 clientes.</p>
+              <p><strong>Erro comum:</strong> Começar com microsserviços cedo demais (ou fazer overengineering para parecer sofisticado).</p>
+              <p><strong>Postura Sênior:</strong> Iniciar com <strong>monolito modular</strong> bem delimitado e baixo acoplamento; extrair serviços apenas quando houver necessidade real de escala ou deploy independente.</p>
+              <p><strong>Custo introduzido (se prematuro):</strong> Comunicação via rede, falha distribuída, contratos entre serviços, observabilidade distribuída e múltiplas pipelines.</p>
+            </div>
+
+            <div class="layer-pane" data-explorer-pane="d4">
+              <h3>04 · Quando Usar Cache</h3>
+              <p><strong>Cenário:</strong> Endpoint lento em produção.</p>
+              <p><strong>Erro comum:</strong> Instalar o Redis imediatamente sem diagnosticar a causa raiz da lentidão.</p>
+              <p><strong>Postura Sênior:</strong> Investigar índices, <em>full table scan</em>, N+1 e chamadas externas antes; avaliar tolerância a dados desatualizados e política de invalidação.</p>
+              <p><strong>Custo introduzido:</strong> Invalidação de cache, tratamento de indisponibilidade e risco de <em>cache stampede</em>.</p>
+            </div>
+
+            <div class="layer-pane" data-explorer-pane="d5">
+              <h3>05 · IA vs. Código Determinístico</h3>
+              <p><strong>Cenário:</strong> Definir o que vai para um agente/LLM vs. código tradicional.</p>
+              <p><strong>Erro comum:</strong> Colocar tudo em IA, inclusive regras simples de <code>if</code> (ex.: cálculo de comissão).</p>
+              <p><strong>Postura Sênior:</strong> Arquitetura híbrida: IA interpreta informações, identifica intenções e propõe ações; software tradicional valida, controla permissões e executa operações críticas.</p>
+              <p><strong>Custo introduzido (IA):</strong> Custo, latência, imprevisibilidade, além da necessidade de observabilidade, qualidade e fallback.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: DECISÃO 01 -->
+      <section class="card" id="decisao-1">
+        <div class="section-head">
+          <h2 class="section-title">2. Decisão 01: Arquitetura Síncrona vs. Assíncrona</h2>
+          <a class="ts-badge" href="https://youtu.be/xmQDaBI4X-s?t=0" target="_blank" rel="noopener noreferrer">⏱ 00:00 – 01:09</a>
+        </div>
+
+        <p>
+          O exemplo usado é um <strong>fluxo de compra (checkout)</strong> onde quatro ações acontecem após o pagamento: registrar o pedido, enviar e-mail, atualizar o CRM e gerar um relatório.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Comparação Síncrono vs Assíncrono">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab-group="sync" data-tab="sync-naive">Tudo no Checkout (Síncrono)</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="sync" data-tab="sync-senior">Caminho Crítico + Outbox (Assíncrono)</button>
+        </div>
+
+        <div class="tab-panel active" data-panel-group="sync" data-panel="sync-naive">
+          <p><strong>Como funciona:</strong> o desenvolvedor menos experiente coloca todas as quatro operações dentro do endpoint de checkout.</p>
+          <ul>
+            <li><strong>Funciona?</strong> Sim, no caminho feliz.</li>
+            <li><strong>Risco 1:</strong> e se o serviço de e-mail estiver indisponível?</li>
+            <li><strong>Risco 2:</strong> e se o CRM demorar <strong>10 segundos</strong> para responder?</li>
+            <li><strong>Pergunta-chave:</strong> <em>“Por que o meu cliente precisa esperar uma operação que não é necessária para confirmar a compra?”</em></li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-panel-group="sync" data-panel="sync-senior">
+          <p><strong>Como funciona:</strong> separar o que pertence ao <strong>caminho crítico</strong> do que pode ocorrer posteriormente.</p>
+          <ol>
+            <li><strong>Caminho crítico:</strong> registrar o pedido e o evento correspondente de maneira durável (possivelmente usando o padrão <strong>Transactional Outbox</strong>).</li>
+            <li><strong>Processamento secundário:</strong> <strong>workers</strong> processam e-mail, CRM e relatório de forma assíncrona.</li>
+          </ol>
+        </div>
+
+        <h3>O Custo / Trade-off Introduzido</h3>
+        <div class="risk-list">
+          <div class="risk-item">
+            <strong>Retries</strong>
+            <span>Necessidade de políticas de retentativa para falhas temporárias nos workers.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Mensagens Duplicadas</strong>
+            <span>Entrega "at-least-once" pode disparar o mesmo evento mais de uma vez.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Idempotência</strong>
+            <span>Obrigatório garantir que reprocessar o evento não duplique efeitos colaterais.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Monitoramento</strong>
+            <span>Acompanhar filas, atrasos (lag) e mensagens mortas/falhas silenciosas.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Consistência Eventual</strong>
+            <span>CRM e relatórios não refletem a compra no mesmo milissegundo do checkout.</span>
+          </div>
+        </div>
+
+        <div class="quote">
+          “Não existe arquitetura gratuita. Toda decisão resolve determinados problemas e introduz outros.”
+          <span class="quote-cite">— Lucas Albuquerque (01:01)</span>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: DECISÃO 02 -->
+      <section class="card" id="decisao-2">
+        <div class="section-head">
+          <h2 class="section-title">3. Decisão 02: SQL vs. NoSQL</h2>
+          <a class="ts-badge" href="https://youtu.be/xmQDaBI4X-s?t=69" target="_blank" rel="noopener noreferrer">⏱ 01:09 – 02:51</a>
+        </div>
+
+        <div class="quote warn">
+          <strong>A pior resposta de entrevista:</strong> responder em um cenário de plataforma de pagamentos que usaria <em>“NoSQL porque ele escala mais”</em> — sem saber responder <em>“Escala o quê? Escrita, leitura, volume de dados ou número de conexões?”</em>.
+        </div>
+
+        <h3>Os 4 Critérios Antes de Escolher o Banco</h3>
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-info">Critério 1 &amp; 2</span>
+            <h4>Domínio e Relacionamentos</h4>
+            <p>Entender o domínio do produto e como as entidades de dados se relacionam entre si.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">Critério 3 &amp; 4</span>
+            <h4>Acesso e Consistência</h4>
+            <p>Mapear padrões de acesso (leitura/escrita) e as garantias de consistência exigidas.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">Regra Prática</span>
+            <h4>Problema Real, Não Hype</h4>
+            <p>Não escolher banco por estrelas no GitHub, mas pelo problema real que ele resolve.</p>
+          </div>
+        </div>
+
+        <h3>Cada Caso, um Banco (Stack Real da Hubble)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tecnologia</th>
+                <th>Papel na Arquitetura</th>
+                <th>Por que faz sentido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PostgreSQL</strong></td>
+                <td>Dados transacionais / financeiros</td>
+                <td>Transações ACID, integridade referencial e garantias sobre operações críticas.</td>
+              </tr>
+              <tr>
+                <td><strong>Redis</strong></td>
+                <td>Camada de cache</td>
+                <td>Baixa latência para leituras frequentes (quando diagnosticado e bem invalidado).</td>
+              </tr>
+              <tr>
+                <td><strong>ClickHouse</strong></td>
+                <td>Analytics</td>
+                <td>Volume enorme de eventos e consultas analíticas com padrões previsíveis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Trade-off explícito:</strong> nada impede uma aplicação de combinar vários bancos (como a própria <strong>Hubble</strong>, startup onde Lucas é CTO), mas <strong>cada tecnologia adicionada aumenta a complexidade operacional</strong>.
+        </p>
+      </section>
+
+      <!-- SEÇÃO 4: DECISÃO 03 -->
+      <section class="card" id="decisao-3">
+        <div class="section-head">
+          <h2 class="section-title">4. Decisão 03: Monolito vs. Microsserviços</h2>
+          <a class="ts-badge" href="https://youtu.be/xmQDaBI4X-s?t=171" target="_blank" rel="noopener noreferrer">⏱ 02:51 – 05:14</a>
+        </div>
+
+        <p>
+          <strong>Cenário proposto:</strong> você entrou como <em>founding engineer</em> em uma startup com <strong>3 desenvolvedores e 50 clientes</strong>. Faz sentido começar com microsserviços? <strong>Não</strong> — a menos que seja um caso muito específico.
+        </p>
+
+        <h3>Problemas que Microsserviços Criam Prematuramente</h3>
+        <ul>
+          <li><strong>Comunicação via rede</strong> (latência e serialização onde antes havia chamada em memória);</li>
+          <li><strong>Falha distribuída</strong> (parciais, timeouts, indisponibilidade entre nós);</li>
+          <li><strong>Contratos entre serviços</strong> (versionamento e quebra de compatibilidade);</li>
+          <li><strong>Observabilidade distribuída</strong> (correlação de logs e traces entre serviços);</li>
+          <li><strong>Múltiplas pipelines de deployment</strong> (custo de CI/CD e coordenação de releases).</li>
+        </ul>
+
+        <div class="quote source">
+          <strong>Caso real — Hubble (US$ 4 milhões captados):</strong> mesmo após captar US$ 4 milhões e ganhar tração relevante, a empresa segue com um <strong>monolito modular</strong> (menciona <strong>NestJS</strong> como favorito da comunidade para isolar módulos com fronteiras definidas e baixo acoplamento). Extrair um serviço só faz sentido quando um módulo precisa <strong>escalar independentemente</strong> ou tem <strong>requisitos distintos de disponibilidade e deployment</strong>.
+        </div>
+
+        <p>
+          <strong>Fatores não-técnicos obrigatórios:</strong> a arquitetura precisa considerar <strong>tamanho do time</strong>, <strong>orçamento</strong> e <strong>momento da empresa</strong>. Construir arquitetura sofisticada para um problema simples não faz de você um engenheiro melhor (nos slides: <em>“É incompetência técnica vs. Mostra o que você sabe”</em> — saber separar o que é vitrine de currículo do que vai para produção).
+        </p>
+      </section>
+
+      <!-- SEÇÃO 5: DECISÃO 04 -->
+      <section class="card" id="decisao-4">
+        <div class="section-head">
+          <h2 class="section-title">5. Decisão 04: Quando Adicionar Cache</h2>
+          <a class="ts-badge" href="https://youtu.be/xmQDaBI4X-s?t=314" target="_blank" rel="noopener noreferrer">⏱ 05:14 – 06:47</a>
+        </div>
+
+        <p>
+          Considerada pelo autor uma das decisões mais difíceis de responder bem. O reflexo imediato de muitos devs ao ver um endpoint lento é <strong>instalar o Redis</strong> — sem antes investigar a causa raiz.
+        </p>
+
+        <h3>Passo 1: Diagnosticar Por que o Endpoint Está Lento</h3>
+        <div class="diag-grid">
+          <details class="diag" open>
+            <summary>1. Problema de indexação?</summary>
+            <p>A tabela pode estar sem o índice adequado para a cláusula de filtro ou ordenação da consulta.</p>
+          </details>
+          <details class="diag">
+            <summary>2. Query fazendo Full Table Scan?</summary>
+            <p>A consulta está varrendo a tabela inteira por falta de índice ou filtro seletivo.</p>
+          </details>
+          <details class="diag">
+            <summary>3. Problema de N+1?</summary>
+            <p>O código está disparando dezenas ou centenas de queries individuais dentro de um loop em vez de um join/batch.</p>
+          </details>
+          <details class="diag">
+            <summary>4. Chamada externa lenta?</summary>
+            <p>O gargalo pode estar em uma API de terceiros, e não no banco de dados local.</p>
+          </details>
+        </div>
+
+        <h3>Passo 2: Tolerância a Dados Desatualizados (por Domínio)</h3>
+        <p>Se houver ganho real em adicionar cache, defina <strong>por quanto tempo o dado pode ficar desatualizado</strong>:</p>
+        <div class="risk-list">
+          <div class="risk-item">
+            <strong>Preço de um produto</strong>
+            <span>Tolerância média/baixa — divergência impacta conversão ou margem.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Saldo de conta bancária</strong>
+            <span>Tolerância zero ou mínima — exige consistência rígida.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Artigos de um blog</strong>
+            <span>Tolerância alta — pode ficar em cache por minutos ou horas sem impacto.</span>
+          </div>
+          <div class="risk-item">
+            <strong>Regras do seu negócio</strong>
+            <span>Cada domínio define seu SLA de frescor; isso é engenharia de software.</span>
+          </div>
+        </div>
+
+        <h3>Passo 3: O Custo de Manter Cache em Produção</h3>
+        <ul>
+          <li><strong>Estratégia de invalidação:</strong> como e quando expirar ou atualizar chaves antigas?</li>
+          <li><strong>Indisponibilidade do cache:</strong> o que acontece com a aplicação se o Redis cair?</li>
+          <li><strong>Cache Stampede:</strong> como evitar que milhares de requisições simultâneas atinjam o banco no exato instante em que o cache expira?</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 6: DECISÃO 05 -->
+      <section class="card" id="decisao-5">
+        <div class="section-head">
+          <h2 class="section-title">6. Decisão 05: Quando Usar IA vs. Código Determinístico</h2>
+          <a class="ts-badge" href="https://youtu.be/xmQDaBI4X-s?t=407" target="_blank" rel="noopener noreferrer">⏱ 06:47 – 08:55</a>
+        </div>
+
+        <p>
+          Contra a tendência de transformar tudo em agente de IA (inclusive coisas que um <code>if</code> resolveria), o sênior sabe traçar a fronteira entre <strong>software determinístico</strong> e <strong>modelos probabilísticos</strong>.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Código Determinístico vs IA vs Híbrido">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab-group="ai" data-tab="ai-det">Código Determinístico</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="ai" data-tab="ai-prob">Inteligência Artificial</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-group="ai" data-tab="ai-hybrid">Arquitetura Híbrida (Ideal)</button>
+        </div>
+
+        <div class="tab-panel active" data-panel-group="ai" data-panel="ai-det">
+          <p><strong>Exemplo do vídeo:</strong> calcular a <strong>comissão de um vendedor</strong>.</p>
+          <p>Possui regras determinísticas exatas. Colocar um LLM aqui apenas adiciona <strong>custo</strong>, <strong>latência</strong> e <strong>imprevisibilidade</strong> a algo resolvido em poucas linhas de código.</p>
+        </div>
+
+        <div class="tab-panel" data-panel-group="ai" data-panel="ai-prob">
+          <p><strong>Exemplo do vídeo:</strong> analisar <strong>milhares de documentos não estruturados</strong> e identificar informações relevantes.</p>
+          <p>Extremamente complexo ou inviável apenas com regras tradicionais — aqui a IA gera valor real.</p>
+        </div>
+
+        <div class="tab-panel" data-panel-group="ai" data-panel="ai-hybrid">
+          <p><strong>Os dois juntos:</strong></p>
+          <ul>
+            <li><strong>IA (probabilística):</strong> interpreta informações, identifica intenções e propõe ações.</li>
+            <li><strong>Software tradicional (determinístico):</strong> valida, controla permissões e executa operações críticas.</li>
+          </ul>
+          <p><em>Nota do vídeo:</em> em <em>code challenges</em> internacionais (como o citado de São Francisco), avaliadores inserem de propósito cenários mistos (<em>“parte pro código, parte pro agente”</em>) para testar se o candidato sabe onde traçar essa fronteira.</p>
+        </div>
+
+        <h3>5 Requisitos Obrigatórios ao Usar IA em Produção</h3>
+        <div class="risk-list">
+          <div class="risk-item"><strong>1. Observabilidade</strong><span>Rastrear prompts, respostas, chamadas de ferramentas e falhas.</span></div>
+          <div class="risk-item"><strong>2. Qualidade</strong><span>Avaliar precisão e aderência das saídas probabilísticas.</span></div>
+          <div class="risk-item"><strong>3. Latência</strong><span>Controlar tempo de resposta em fluxos interativos.</span></div>
+          <div class="risk-item"><strong>4. Custo</strong><span>Monitorar consumo de tokens e chamadas de modelo.</span></div>
+          <div class="risk-item"><strong>5. Mecanismo de Fallback</strong><span>Plano de contingência quando o modelo falhar ou alucinar.</span></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 7: CARREIRA -->
+      <section class="card" id="carreira">
+        <div class="section-head">
+          <h2 class="section-title">7. Direcionamento de Carreira e Conclusão</h2>
+          <a class="ts-badge" href="https://youtu.be/xmQDaBI4X-s?t=535" target="_blank" rel="noopener noreferrer">⏱ 08:55 – 09:27</a>
+        </div>
+
+        <div class="split-grid">
+          <div class="mini-card">
+            <span class="tag tag-info">Para quem está começando</span>
+            <h4>Estude até AI Engineer</h4>
+            <p>Construa a base de engenharia de software do zero e avance até AI Engineering, onde o autor aponta forte concentração de vagas.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">Para quem já atua no mercado</span>
+            <h4>Atualize-se em AI Engineering</h4>
+            <p>Engenheiros de software experientes que dominam arquitetura tradicional e adicionam AI Engineering ampliam sua atratividade para recrutadores.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8: CHECKLIST PERSISTENTE -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">8. Checklist Prático de Decisão Arquitetural</h2>
+          <span class="ts-badge">🛠 Guia de Entrevista &amp; Produção</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 10 itens concluídos</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist" data-group="decisions">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-1-critical" />
+              <span>
+                <span class="check-title">1. Separei o caminho crítico da requisição?</span>
+                <span class="check-desc">Identifiquei o que precisa confirmar ao usuário agora vs. o que pode ir para workers assíncronos.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-1-async-cost" />
+              <span>
+                <span class="check-title">2. Tratei os custos do fluxo assíncrono?</span>
+                <span class="check-desc">Previ transactional outbox, retries, mensagens duplicadas, idempotência e monitoramento.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-2-domain" />
+              <span>
+                <span class="check-title">3. Justifiquei o banco pelo domínio e consistência?</span>
+                <span class="check-desc">Avaliei relacionamentos, padrões de acesso e transações (sem usar “escala mais” como muleta).</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-2-polyglot" />
+              <span>
+                <span class="check-title">4. Pesei a complexidade operacional de múltiplos bancos?</span>
+                <span class="check-desc">Cada tecnologia extra (PostgreSQL, Redis, ClickHouse) tem justificativa clara e capacidade de operação.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-3-monolith" />
+              <span>
+                <span class="check-title">5. Comecei pelo monolito modular bem estruturado?</span>
+                <span class="check-desc">Fronteiras claras e baixo acoplamento antes de extrair qualquer serviço distribuído.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-3-context" />
+              <span>
+                <span class="check-title">6. Alinhei a arquitetura ao estágio da empresa?</span>
+                <span class="check-desc">Considerei tamanho do time, orçamento e momento do produto antes de adotar microsserviços.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-4-rootcause" />
+              <span>
+                <span class="check-title">7. Investiguei a causa raiz antes de adicionar cache?</span>
+                <span class="check-desc">Verifiquei indexação, full table scan, N+1 e chamadas externas antes de subir um Redis.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-4-policy" />
+              <span>
+                <span class="check-title">8. Defini staleness, invalidação e anti-stampede?</span>
+                <span class="check-desc">Documentei tolerância a dado desatualizado, fallback se o cache cair e proteção contra cache stampede.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-5-boundary" />
+              <span>
+                <span class="check-title">9. Separei IA (probabilística) de código determinístico?</span>
+                <span class="check-desc">Regras exatas, validações, permissões e operações críticas ficam no código tradicional.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="dec-5-ops" />
+              <span>
+                <span class="check-title">10. Garanti os 5 pilares de IA em produção?</span>
+                <span class="check-desc">Observabilidade, qualidade, latência, custo e mecanismo de fallback desenhados desde o início.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 9: ANÁLISE CRÍTICA -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">9. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Foco em critérios e trade-offs:</strong> ensina a pensar como sênior (o custo de cada decisão), não apenas a citar nomes de ferramentas.</li>
+              <li><strong>Exemplos reais e memoráveis:</strong> checkout com CRM lento, “escala o quê?” em pagamentos, Hubble (US$ 4M em monolito modular) e comissão vs. documentos.</li>
+              <li><strong>Combate ao hype:</strong> critica tanto o overengineering clássico quanto o modismo atual de resolver tudo com agentes de IA.</li>
+              <li><strong>Pragmatismo organizacional:</strong> conecta arquitetura a tamanho do time, orçamento e estágio da empresa.</li>
+            </ul>
+          </div>
+
+          <div class="crit-box cons">
+            <h3>Lacunas, Viés e Trade-offs</h3>
+            <ul>
+              <li><strong>Visão introdutória (~9 min):</strong> padrões como <em>transactional outbox</em>, <em>cache stampede</em> e estratégias de invalidação são citados, mas não detalhados tecnicamente.</li>
+              <li><strong>Viés de startup early-stage:</strong> a defesa do monolito é ótima para times enxutos, mas empresas maiores com múltiplas squads independentes têm gargalos organizacionais diferentes.</li>
+              <li><strong>Tom comercial e hipérbole final:</strong> inserções recorrentes da mentoria paga e a afirmação de que “só tem vaga de AI Engineer” exageram o mercado fora da bolha AI-native.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>Veredito:</strong> Excelente mapa mental para entrevistas de System Design e decisões de arquitetura no dia a dia. Para dominar a execução, o próximo passo é aprofundar cada padrão citado (outbox, idempotência, indexação, cache stampede e observabilidade de IA) em código real.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 10: REFERÊNCIAS -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">10. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/xmQDaBI4X-s" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>5 decisões que separam um dev pleno de um sênior — Lucas Albuquerque</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=xmQDaBI4X-s" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria (Devs Mafia)</strong>
+            <span>devsmafia.com/mentoria — citada pelo autor na descrição e no vídeo</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram (@lucasadvice)</strong>
+            <span>Perfil do autor listado na descrição do vídeo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição e análise visual dos slides do vídeo.</span>
+    <span>Arquivo complementar: <code>5-decisoes-que-separam-pleno-de-senior.md</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "5_decisoes_que_separam_pleno_de_senior_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Interactive Decision Explorer (5 Decisions)
+      var explorerBtns = document.querySelectorAll("[data-explorer]");
+      var explorerPanes = document.querySelectorAll("[data-explorer-pane]");
+      explorerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.explorer;
+          explorerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.explorer === id);
+          });
+          explorerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.explorerPane === id);
+          });
+        });
+      });
+
+      // 5. Grouped Interactive Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var group = btn.dataset.tabGroup;
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            if (b.dataset.tabGroup === group) {
+              b.setAttribute("aria-selected", String(b.dataset.tab === target));
+            }
+          });
+          tabPanels.forEach(function (p) {
+            if (p.dataset.panelGroup === group) {
+              p.classList.toggle("active", p.dataset.panel === target);
+            }
+          });
+        });
+      });
+
+      // 6. Persistent Checklists
+      var CHECK_KEY = "5_decisoes_que_separam_pleno_de_senior_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

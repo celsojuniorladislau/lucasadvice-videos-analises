@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia AI Engineer: Do Zero ao Primeiro Emprego</title>
+  <script>
+    (function () {
+      var THEME_KEY = "guia_ai_engineer_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --header-bg: rgba(248, 249, 251, 0.96);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.98);
+      --header-shadow: 0 1px 8px rgba(15, 23, 42, 0.05);
+      --control-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Disciplina estrita de 3 tamanhos de texto no corpo abaixo do H1 */
+      --fs-heading: 1.5rem;
+      --fs-body: 1rem;
+      --fs-sm: 0.875rem;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1120px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #283548;
+      --border-strong: #3b4c66;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+      --control-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #1e293b;
+        --border: #283548;
+        --border-strong: #3b4c66;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-tint: rgba(59, 130, 246, 0.14);
+        --accent-hover: #93c5fd;
+        --btn-bg: #2563eb;
+        --btn-bg-hover: #1d4ed8;
+        --btn-text: #ffffff;
+        --ok: #34d399;
+        --ok-tint: rgba(16, 185, 129, 0.14);
+        --warn: #fbbf24;
+        --warn-tint: rgba(245, 158, 11, 0.14);
+        --header-bg: rgba(11, 17, 32, 0.88);
+        --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+        --header-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+        --control-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        --code-bg: #060a14;
+        --code-text: #e2e8f0;
+        --code-border: var(--border);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 180ms var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Header compacto em linha unica */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .site-header.scrolled {
+      background-color: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-wordmark {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .brand-wordmark:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+    }
+
+    .main-nav a {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .main-nav a:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-progress {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-switcher input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .theme-switcher label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .theme-switcher label:hover {
+      color: var(--text);
+    }
+
+    .theme-switcher input[type="radio"]:checked + label {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--control-shadow);
+    }
+
+    .theme-switcher input[type="radio"]:focus-visible + label,
+    .segmented-control input[type="radio"]:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .theme-switcher svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .mini-meter {
+      width: 64px;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 220ms var(--ease);
+    }
+
+    /* Container principal */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+
+    /* Abertura direta no conteudo */
+    .masthead {
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .masthead h1 {
+      font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      max-width: 18ch;
+      margin-bottom: 18px;
+    }
+
+    .masthead-sub {
+      max-width: 62ch;
+      font-size: var(--fs-body);
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .masthead-meta {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-bottom: 28px;
+    }
+
+    /* Fluxo do Pipeline (responsivo, sem caixas aninhadas) */
+    .pipeline-stage {
+      margin-top: 8px;
+    }
+
+    .pipeline-caption {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .pipeline-flow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      list-style: none;
+    }
+
+    .pipeline-node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 12px 14px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pipeline-node.is-focus {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .pipeline-node.is-outcome {
+      background: var(--ok-tint);
+      border-color: var(--ok);
+    }
+
+    .node-step {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pipeline-node.is-outcome .node-step {
+      color: var(--ok);
+    }
+
+    .node-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .node-sub {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Secoes editoriais assimetricas */
+    .guide-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 68px;
+    }
+
+    .guide-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .section-aside {
+      position: sticky;
+      top: 84px;
+      min-width: 0;
+    }
+
+    .section-aside h2 {
+      font-size: var(--fs-heading);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .section-meta {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .aside-note {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-body {
+      max-width: 65ch;
+      min-width: 0;
+    }
+
+    .section-body h3 {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--text);
+      margin: 26px 0 8px;
+    }
+
+    .section-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .section-body p {
+      font-size: var(--fs-body);
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .section-body ul,
+    .section-body ol {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-body li {
+      font-size: var(--fs-body);
+      margin-bottom: 8px;
+    }
+
+    /* Blocos limpos com tint ou hairline (sem caixas aninhadas) */
+    .callout {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--accent-tint);
+      border-left: 3px solid var(--accent);
+      margin: 18px 0;
+    }
+
+    .callout.warn {
+      background: var(--warn-tint);
+      border-left-color: var(--warn);
+    }
+
+    .callout.ok {
+      background: var(--ok-tint);
+      border-left-color: var(--ok);
+    }
+
+    .callout p {
+      margin-bottom: 0;
+      font-size: var(--fs-body);
+    }
+
+    /* Distribuicao de conexoes diarias */
+    .split-list {
+      border-top: 1px solid var(--border);
+      margin: 16px 0 20px;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .split-metric {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: var(--fs-body);
+    }
+
+    .split-desc {
+      font-size: var(--fs-body);
+      color: var(--text);
+    }
+
+    .split-desc span {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Framework de 3 passos */
+    .framework-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0 28px;
+    }
+
+    .fw-step h4 {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .fw-step p {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Controle segmentado conectado (nao-botao) */
+    .segmented-control {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    .segmented-control input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented-control label {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .segmented-control input[type="radio"]:checked + label {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--control-shadow);
+    }
+
+    /* Estudo interativo das 23 perguntas */
+    .questions-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .q-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-item[hidden] {
+      display: none;
+    }
+
+    .q-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 4px;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: color 160ms var(--ease);
+    }
+
+    .q-trigger:hover {
+      color: var(--accent);
+    }
+
+    .q-index {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .q-item.is-priority .q-index {
+      color: var(--accent);
+    }
+
+    .q-text {
+      font-size: var(--fs-body);
+      font-weight: 500;
+    }
+
+    .q-item.is-priority .q-text {
+      font-weight: 600;
+    }
+
+    .q-status {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    .q-item.has-draft .q-status {
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .q-drawer {
+      padding: 0 0 18px 48px;
+      display: none;
+    }
+
+    .q-item.open .q-drawer {
+      display: block;
+    }
+
+    .q-hint {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .q-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+      transition: border-color 160ms var(--ease);
+    }
+
+    .q-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Roadmap switcher */
+    .roadmap-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .roadmap-panel.active {
+      display: block;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      margin: 14px 0 18px;
+    }
+
+    .topic-group h4 {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .topic-group p {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .primary-link-btn {
+      display: inline-block;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .primary-link-btn:hover {
+      background: var(--btn-bg-hover);
+      color: var(--btn-text);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    /* Code block para AI Agent */
+    pre.code-spec {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      line-height: 1.6;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      padding: 18px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Projetos */
+    .project-list {
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    .project-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-row h3 {
+      margin: 0 0 6px;
+    }
+
+    .project-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--fs-body);
+    }
+
+    /* Tabela critica */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    td {
+      font-size: var(--fs-body);
+      color: var(--text);
+    }
+
+    /* Checklist interativo */
+    .checklist-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .checklist-summary {
+      font-size: var(--fs-body);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .reset-link {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      transition: color 160ms var(--ease);
+    }
+
+    .reset-link:hover {
+      color: var(--text);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-top: 1px solid var(--border);
+    }
+
+    .checklist li {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0 !important;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 4px;
+      transition: opacity 160ms var(--ease);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist label {
+      font-size: var(--fs-body);
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .checklist li.done label {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px 48px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 980px) {
+      .pipeline-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pipeline-node:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .section-aside {
+        position: static;
+      }
+      .framework-row,
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .pipeline-flow {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        padding: 12px 16px;
+        gap: 12px;
+      }
+      .main-nav {
+        display: none;
+      }
+      .theme-label-text {
+        display: none;
+      }
+      .theme-switcher label {
+        padding: 5px 7px;
+      }
+      .mini-meter {
+        width: 44px;
+      }
+      .container {
+        padding: 0 16px 64px;
+      }
+      .masthead {
+        padding: 28px 0 24px;
+      }
+      .guide-section {
+        padding: 36px 0;
+      }
+      .split-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .q-trigger {
+        grid-template-columns: 28px 1fr;
+      }
+      .q-status {
+        grid-column: 2;
+      }
+      .q-drawer {
+        padding-left: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#topo" class="brand-wordmark">Guia AI Engineer</a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#base">Base e Rede</a>
+        <a href="#entrevistas">23 Perguntas</a>
+        <a href="#roadmap">Trilha Técnica</a>
+        <a href="#projetos">Agente e Projetos</a>
+        <a href="#analise">Análise Crítica</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+      <div class="header-actions">
+        <div class="header-progress" aria-live="polite">
+          <div class="mini-meter" aria-hidden="true">
+            <div class="mini-meter-fill" id="header-meter-fill"></div>
+          </div>
+          <span id="header-progress-text">0/11</span>
+        </div>
+        <div class="theme-switcher" role="radiogroup" aria-label="Tema da interface">
+          <input type="radio" name="theme-mode" id="theme-auto" value="auto" />
+          <label for="theme-auto" title="Seguir tema do sistema (automático)" aria-label="Tema automático (sistema)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <path d="M8 21h8M12 17v4"></path>
+            </svg>
+            <span class="theme-label-text">Auto</span>
+          </label>
+          <input type="radio" name="theme-mode" id="theme-light" value="light" />
+          <label for="theme-light" title="Usar tema claro" aria-label="Tema claro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="theme-label-text">Claro</span>
+          </label>
+          <input type="radio" name="theme-mode" id="theme-dark" value="dark" />
+          <label for="theme-dark" title="Usar tema escuro" aria-label="Tema escuro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="theme-label-text">Escuro</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="topo">
+    <section class="masthead">
+      <h1>Do zero ao primeiro emprego como AI Engineer</h1>
+      <p class="masthead-sub">
+        Roteiro completo extraído do vídeo de Lucas Albuquerque (CTO da Hubble), unindo aquisição no LinkedIn,
+        preparo para entrevistas e engenharia de IA em produção.
+      </p>
+      <div class="masthead-meta">
+        <span>Fonte: Ele nunca tinha trabalhado como dev. Foi assim que conseguiu a vaga (13m06s)</span>
+        <a href="https://youtu.be/EkuyBm-KQ6Y" target="_blank" rel="noopener">Assistir ao vídeo no YouTube</a>
+      </div>
+
+      <div class="pipeline-stage">
+        <div class="pipeline-caption">Fluxo completo do plano até a contratação</div>
+        <ol class="pipeline-flow">
+          <li class="pipeline-node">
+            <span class="node-step">1. Base</span>
+            <span class="node-title">LinkedIn e currículo PDF</span>
+            <span class="node-sub">Estrutura inicial obrigatória</span>
+          </li>
+          <li class="pipeline-node">
+            <span class="node-step">2. Rede</span>
+            <span class="node-title">20 convites por dia</span>
+            <span class="node-sub">Acesso a vagas ocultas</span>
+          </li>
+          <li class="pipeline-node">
+            <span class="node-step">3. Conteúdo</span>
+            <span class="node-title">3 a 4 posts por semana</span>
+            <span class="node-sub">Relevância nas buscas</span>
+          </li>
+          <li class="pipeline-node is-focus">
+            <span class="node-step">4. Entrevista</span>
+            <span class="node-title">Treino das 23 perguntas</span>
+            <span class="node-sub">Contexto, problema e solução</span>
+          </li>
+          <li class="pipeline-node is-focus">
+            <span class="node-step">5. Trilha</span>
+            <span class="node-title">Backend e AI Engineer</span>
+            <span class="node-sub">Estudo guiado no roadmap.sh</span>
+          </li>
+          <li class="pipeline-node">
+            <span class="node-step">6. Agente</span>
+            <span class="node-title">AI Agent de vagas</span>
+            <span class="node-sub">Busca e triagem diária</span>
+          </li>
+          <li class="pipeline-node is-outcome">
+            <span class="node-step">7. Portfólio</span>
+            <span class="node-title">3 projetos de IA</span>
+            <span class="node-sub">Em produção no currículo</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PASSOS 1, 2 e 3: BASE, REDE E CONTEUDO -->
+    <section class="guide-section" id="base">
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2>Construa sua distribuição antes de aplicar</h2>
+          <p class="section-meta">Passos 1 a 3 do vídeo (01:30 a 06:04)</p>
+          <p class="aside-note">
+            Apenas criar perfil e currículo não gera entrevistas. O LinkedIn precisa ver atividade consistente e rede qualificada para posicionar você nas buscas.
+          </p>
+        </div>
+
+        <div class="section-body">
+          <h3>Passo 1: LinkedIn e currículo em PDF</h3>
+          <p>
+            Mesmo que você não goste do LinkedIn, não há como fugir dele. Tenha um perfil bem preenchido e um currículo em PDF alinhado antes de iniciar sua rotina de contatos.
+          </p>
+
+          <h3>Passo 2: Acesse vagas ocultas crescendo sua rede</h3>
+          <p>
+            Diferente de um empresário que vende um serviço, você vende a si mesmo. Quem leva seu perfil para as entrevistas é o recrutador. Muitas vagas nem sequer aparecem na aba Jobs do LinkedIn: o founder entrega a demanda para uma consultoria de recrutamento, que busca candidatos diretamente para não expor o cliente à concorrência.
+          </p>
+
+          <div class="split-list">
+            <div class="split-row">
+              <div class="split-metric">10 por dia</div>
+              <div class="split-desc">
+                Recrutadores e Tech Recruiters
+                <span>Abertura direta de entrevistas e acesso a vagas ocultas.</span>
+              </div>
+            </div>
+            <div class="split-row">
+              <div class="split-metric">5 por dia</div>
+              <div class="split-desc">
+                Desenvolvedores
+                <span>Público técnico que lê, comenta e gera tração no seu conteúdo.</span>
+              </div>
+            </div>
+            <div class="split-row">
+              <div class="split-metric">5 por dia</div>
+              <div class="split-desc">
+                CEOs e CTOs (alternando, ex.: 3 CEOs e 2 CTOs)
+                <span>Tomadores de decisão em startups e times enxutos.</span>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Adicionar cerca de 20 pessoas por dia mantém a conta segura e leva você gradualmente para 1.000, 2.000 ou 3.000 conexões.
+          </p>
+
+          <h3>Passo 3: Publique 3 a 4 vezes por semana</h3>
+          <p>
+            O objetivo não é virar influenciador, mas sinalizar movimento para o algoritmo. Transforme o que você está estudando (arquitetura, RAG, agentes, erros resolvidos) e sua rotina diária em conteúdo.
+          </p>
+
+          <div class="callout ok">
+            <p>
+              <strong>Sem curtidas no começo? Continue postando.</strong> Segundo a experiência relatada no vídeo, o ranqueamento de busca do LinkedIn e ferramentas de recrutamento favorecem perfis ativos, aumentando abordagens diretas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO 4: ENTREVISTAS E AS 23 PERGUNTAS -->
+    <section class="guide-section" id="entrevistas">
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2>Domine a apresentação e as 23 perguntas</h2>
+          <p class="section-meta">Passo 4 do vídeo (06:04 a 08:11)</p>
+          <p class="aside-note">
+            Clique em qualquer pergunta da lista para abrir o espaço de rascunho. Suas respostas ficam salvas neste navegador para você treinar em voz alta.
+          </p>
+        </div>
+
+        <div class="section-body">
+          <p>
+            Saber se apresentar vem antes da prova técnica. A parte técnica sozinha não garante a vaga se você não consegue explicar quem você é, como resolve problemas e como pensa arquitetura de IA.
+          </p>
+
+          <div class="framework-row">
+            <div class="fw-step">
+              <h4>1. Contexto</h4>
+              <p>Onde você estava, qual era o cenário e como chegou até ali.</p>
+            </div>
+            <div class="fw-step">
+              <h4>2. Problema</h4>
+              <p>Qual gargalo, dor ou requisito técnico precisava ser resolvido.</p>
+            </div>
+            <div class="fw-step">
+              <h4>3. Solução</h4>
+              <p>O que você construiu na prática e qual resultado entregou.</p>
+            </div>
+          </div>
+
+          <div class="segmented-control" role="radiogroup" aria-label="Filtrar perguntas de entrevista">
+            <input type="radio" name="qfilter" id="qf-all" value="all" checked />
+            <label for="qf-all">Todas (23)</label>
+
+            <input type="radio" name="qfilter" id="qf-company" value="company" />
+            <label for="qf-company">Você e a empresa (12)</label>
+
+            <input type="radio" name="qfilter" id="qf-ai" value="ai" />
+            <label for="qf-ai">AI Engineering (11)</label>
+          </div>
+
+          <div class="questions-list" id="questions-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO 5: TRILHA TECNICA -->
+    <section class="guide-section" id="roadmap">
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2>Siga a trilha Backend e AI Engineer</h2>
+          <p class="section-meta">Passo 5 do vídeo (08:11 a 10:40)</p>
+          <p class="aside-note">
+            A tese do vídeo é direta: AI Engineering devolve desenvolvedores para o mercado, tanto iniciantes quanto profissionais experientes em recolocação.
+          </p>
+        </div>
+
+        <div class="section-body">
+          <p>
+            Para estudar gratuitamente com ordem clara de prioridades, use o portal <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a> na sequência abaixo (alternativamente, você pode usar a trilha Full Stack no lugar de Backend).
+          </p>
+
+          <div class="segmented-control" role="radiogroup" aria-label="Alternar fase da trilha técnica">
+            <input type="radio" name="rm-tab" id="rm-backend" value="backend" checked />
+            <label for="rm-backend">1. Backend Developer</label>
+
+            <input type="radio" name="rm-tab" id="rm-ai" value="ai" />
+            <label for="rm-ai">2. AI Engineer</label>
+          </div>
+
+          <div class="roadmap-panel active" id="panel-backend">
+            <h3>Base obrigatória de engenharia de software</h3>
+            <div class="topic-grid">
+              <div class="topic-group">
+                <h4>Linguagem e versionamento</h4>
+                <p>Python ou TypeScript/Node.js, Git, GitHub e boas práticas de repositório.</p>
+              </div>
+              <div class="topic-group">
+                <h4>Bancos de dados</h4>
+                <p>PostgreSQL, SQLite, migrations, modelagem relacional e prevenção de problema N+1.</p>
+              </div>
+              <div class="topic-group">
+                <h4>APIs e autenticação</h4>
+                <p>REST, GraphQL, gRPC, OpenAPI, JWT, OAuth e sessões com cookies.</p>
+              </div>
+              <div class="topic-group">
+                <h4>Caching e operação</h4>
+                <p>Redis, Memcached, servidores web, segurança básica e deploy em produção.</p>
+              </div>
+            </div>
+            <a class="primary-link-btn" href="https://roadmap.sh/backend" target="_blank" rel="noopener">Abrir roadmap Backend no roadmap.sh</a>
+          </div>
+
+          <div class="roadmap-panel" id="panel-ai">
+            <h3>Engenharia aplicada de sistemas com LLMs</h3>
+            <div class="topic-grid">
+              <div class="topic-group">
+                <h4>LLMs e Prompt Engineering</h4>
+                <p>APIs de modelos, saídas estruturadas (JSON schemas), escolha entre prompt, RAG e fine-tuning.</p>
+              </div>
+              <div class="topic-group">
+                <h4>RAG e busca vetorial</h4>
+                <p>Chunking, embeddings, bancos vetoriais (como pgvector/Supabase) e mitigação de alucinações.</p>
+              </div>
+              <div class="topic-group">
+                <h4>AI Agents e MCP</h4>
+                <p>Tool/function calling, fluxos multi-agentes, memória, SDKs de agentes e Model Context Protocol.</p>
+              </div>
+              <div class="topic-group">
+                <h4>Confiabilidade em produção</h4>
+                <p>Pipelines de eval, observabilidade, tratamento de não-determinismo, controle de custo e latência.</p>
+              </div>
+            </div>
+            <a class="primary-link-btn" href="https://roadmap.sh/ai-engineer" target="_blank" rel="noopener">Abrir roadmap AI Engineer no roadmap.sh</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSOS 6 e 7: AGENTE E 3 PROJETOS -->
+    <section class="guide-section" id="projetos">
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2>Automatize vagas e prove valor em produção</h2>
+          <p class="section-meta">Passos 6 e 7 do vídeo (10:40 a 12:30)</p>
+          <p class="aside-note">
+            Empresas ignoram clones genéricos de tutorial. Estruture seus projetos como produtos reais em funcionamento.
+          </p>
+        </div>
+
+        <div class="section-body">
+          <h3>Passo 6: Crie um AI Agent para trabalhar por você</h3>
+          <p>
+            Aplique o conhecimento adquirido para construir um agente pessoal que busca vagas compatíveis todos os dias com base no seu contexto e currículo.
+          </p>
+          <pre class="code-spec">contexto = carregar_perfil(stack, experiencia, preferencias)
+vagas = search_jobs(contexto, frequencia="diaria")
+apply(vagas, curriculo_pdf)  # atua como seu vendedor diario</pre>
+
+          <h3>Passo 7: Desenvolva 3 projetos de AI Engineering</h3>
+          <p>
+            Se você ainda não trabalhou na área, está desempregado ou atua em uma empresa que não usa IA, a recomendação do vídeo é criar uma iniciativa/empresa própria e colocar 3 projetos de AI Engineering no currículo.
+          </p>
+
+          <div class="project-list">
+            <div class="project-row">
+              <h3>Projeto 1: Sistema RAG em produção</h3>
+              <p>Ingestão de documentos, chunking, embeddings, busca híbrida, citações rastreáveis para conter alucinações e suíte automatizada de evals.</p>
+            </div>
+            <div class="project-row">
+              <h3>Projeto 2: AI Agent com Tool Calling ou MCP</h3>
+              <p>Agente autônomo orientado a tarefas reais (como seu próprio agente de triagem de vagas), com tratamento de falhas, retries, logs e orçamento de tokens.</p>
+            </div>
+            <div class="project-row">
+              <h3>Projeto 3: Aplicação Full Stack AI-First</h3>
+              <p>Produto completo com autenticação, banco de dados, filas/cache, monitoramento de latência e custo, guardrails e URL ativa com usuários reais.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALISE CRITICA -->
+    <section class="guide-section" id="analise">
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2>Execute com critério e evite armadilhas</h2>
+          <p class="section-meta">Análise crítica do roteiro</p>
+          <p class="aside-note">
+            Ajustes práticos para aplicar as ideias do vídeo sem prejudicar sua reputação técnica ou sua conta no LinkedIn.
+          </p>
+        </div>
+
+        <div class="section-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Recomendação do vídeo</th>
+                  <th>Risco na prática</th>
+                  <th>Forma segura de aplicar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Criar uma empresa com 3 projetos no currículo</td>
+                  <td>Apresentar projetos de estudo como emprego formal fictício pode reprovar em background check ou entrevistas profundas.</td>
+                  <td>Construa produtos reais (micro-SaaS, open source ou freelas) com deploy ativo, usuários reais e transparência sobre seu papel de criador.</td>
+                </tr>
+                <tr>
+                  <td>Agente aplicando automaticamente em tudo</td>
+                  <td>Candidaturas genéricas em massa têm baixa conversão e podem gerar restrições em plataformas como LinkedIn e ATS.</td>
+                  <td>Use o agente para descobrir, filtrar, resumir vagas e preparar rascunhos personalizados, mantendo revisão humana no envio final.</td>
+                </tr>
+                <tr>
+                  <td>Estudar todo o roadmap de Backend e AI Engineer</td>
+                  <td>Tentar absorver toda a teoria antes de programar gera sobrecarga e paralisia.</td>
+                  <td>Estude em ciclos orientados a projeto: aprenda o núcleo de Backend e já integre recursos de IA desde o primeiro sistema.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST INTERATIVO -->
+    <section class="guide-section" id="checklist">
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2>Acompanhe sua execução passo a passo</h2>
+          <p class="section-meta">Progresso salvo no navegador</p>
+          <p class="aside-note">
+            Use esta lista semanalmente para garantir equilíbrio entre estudos técnicos, visibilidade e preparo de entrevistas.
+          </p>
+        </div>
+
+        <div class="section-body">
+          <div class="checklist-toolbar">
+            <span class="checklist-summary" id="checklist-summary">0 de 11 etapas concluídas (0%)</span>
+            <button class="reset-link" id="reset-checklist" type="button">Limpar marcações</button>
+          </div>
+
+          <ul class="checklist" id="checklist-items">
+            <li><input type="checkbox" id="step-1" /><label for="step-1">Estruturar perfil completo no LinkedIn e currículo em PDF alinhado.</label></li>
+            <li><input type="checkbox" id="step-2" /><label for="step-2">Iniciar rotina de 20 conexões por dia (10 recrutadores, 5 devs, 5 CEOs/CTOs) rumo a 1.000 a 3.000 conexões.</label></li>
+            <li><input type="checkbox" id="step-3" /><label for="step-3">Publicar 3 a 4 posts por semana documentando estudos, arquitetura e rotina.</label></li>
+            <li><input type="checkbox" id="step-4" /><label for="step-4">Escrever respostas (Contexto, Problema, Solução) para as perguntas 1 a 12 (Você e a empresa).</label></li>
+            <li><input type="checkbox" id="step-5" /><label for="step-5">Escrever e praticar respostas técnicas para as perguntas 13 a 23 (AI Engineering).</label></li>
+            <li><input type="checkbox" id="step-6" /><label for="step-6">Completar o núcleo do roadmap de Backend no roadmap.sh (APIs, bancos de dados, autenticação, cache e deploy).</label></li>
+            <li><input type="checkbox" id="step-7" /><label for="step-7">Completar o roadmap de AI Engineer no roadmap.sh (LLMs, RAG, Agents, MCP, evals, custo e latência).</label></li>
+            <li><input type="checkbox" id="step-8" /><label for="step-8">Publicar Projeto 1: sistema RAG em produção com citações e pipeline de evals.</label></li>
+            <li><input type="checkbox" id="step-9" /><label for="step-9">Publicar Projeto 2: AI Agent com tool calling ou MCP (ex.: busca e triagem inteligente de vagas).</label></li>
+            <li><input type="checkbox" id="step-10" /><label for="step-10">Publicar Projeto 3: produto AI-First completo em produção com usuários reais e monitoramento.</label></li>
+            <li><input type="checkbox" id="step-11" /><label for="step-11">Atualizar currículo e LinkedIn destacando os 3 projetos, métricas e arquitetura, e manter rotina contínua de entrevistas.</label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Documentação do vídeo "Ele nunca tinha trabalhado como dev. Foi assim que conseguiu a vaga" (Lucas Albuquerque)</span>
+    <span><a href="https://youtu.be/EkuyBm-KQ6Y" target="_blank" rel="noopener">Vídeo original no YouTube</a></span>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      { id: 1, cat: "company", priority: true, text: "Me fale sobre você" },
+      { id: 2, cat: "company", priority: true, text: "O que você entendeu sobre o que estamos construindo?" },
+      { id: 3, cat: "company", priority: true, text: "Quais são os seus valores?" },
+      { id: 4, cat: "company", priority: true, text: "Como você se sente entrando numa empresa criada do zero, sem nome, sem produto, sem processo definido? O que te atrai e o que te assusta nisso?" },
+      { id: 5, cat: "company", priority: false, text: "Me dá um exemplo de algo que você começou do zero: como foi do nada até a primeira versão funcionando?" },
+      { id: 6, cat: "company", priority: false, text: "Como você trabalha quando ninguém te diz o que fazer? Me descreve uma semana sua num contexto assim" },
+      { id: 7, cat: "company", priority: false, text: "O que é ser um profissional AI First pra você?" },
+      { id: 8, cat: "company", priority: false, text: "O que você considera uma organização agêntica?" },
+      { id: 9, cat: "company", priority: false, text: "Me fale sobre o seu dia a dia e como a IA te ajuda (ferramentas, processos, rotinas, onde ela entra e onde não entra)" },
+      { id: 10, cat: "company", priority: false, text: "Como você se atualiza e aprende novas ferramentas e IA?" },
+      { id: 11, cat: "company", priority: false, text: "Como você se vê em 1 ano?" },
+      { id: 12, cat: "company", priority: false, text: "O que te faria sair de uma empresa?" },
+      { id: 13, cat: "ai", priority: false, text: "O que é um AI engineer pra você? Como isso difere de um ML engineer ou de um dev backend?" },
+      { id: 14, cat: "ai", priority: false, text: "Me fale sobre um sistema com LLM que você colocou em produção, de ponta a ponta" },
+      { id: 15, cat: "ai", priority: false, text: "Como você avalia se um sistema de IA está funcionando? Como monta eval?" },
+      { id: 16, cat: "ai", priority: false, text: "Como você lida com alucinação num fluxo que toca o cliente?" },
+      { id: 17, cat: "ai", priority: false, text: "RAG, fine-tuning, prompt engineering, agentes: quando você escolhe cada um?" },
+      { id: 18, cat: "ai", priority: false, text: "Como você pensa custo e latência num produto com IA?" },
+      { id: 19, cat: "ai", priority: false, text: "Me descreve um agente que você construiu. O que deu errado nele?" },
+      { id: 20, cat: "ai", priority: false, text: "Como você garante confiabilidade quando o modelo é não-determinístico?" },
+      { id: 21, cat: "ai", priority: false, text: "O que você faria nos primeiros 30 dias pra montar a infraestrutura de IA de uma empresa que começa hoje?" },
+      { id: 22, cat: "ai", priority: false, text: "Onde você acha que IA está sendo usada onde não deveria?" },
+      { id: 23, cat: "ai", priority: false, text: "Como você acompanha a evolução dos modelos sem virar refém de hype?" }
+    ];
+
+    const DRAFT_KEY = "guia_ai_engineer_drafts_v1";
+    const CHECK_KEY = "guia_ai_engineer_checks_v2";
+    const THEME_KEY = "guia_ai_engineer_theme_v1";
+
+    /* Gerenciamento de tema (Auto / Claro / Escuro) */
+    const themeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    const themeRadios = Array.from(document.querySelectorAll('input[name="theme-mode"]'));
+
+    function getSavedThemePref() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          return saved;
+        }
+      } catch (_) {}
+      return "auto";
+    }
+
+    function applyTheme(pref) {
+      const validPref = (pref === "light" || pref === "dark" || pref === "auto") ? pref : "auto";
+      const systemDark = themeQuery ? themeQuery.matches : false;
+      const resolved = validPref === "auto" ? (systemDark ? "dark" : "light") : validPref;
+
+      const root = document.documentElement;
+      root.dataset.themePref = validPref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+
+      themeRadios.forEach((radio) => {
+        radio.checked = radio.value === validPref;
+      });
+    }
+
+    function saveThemePref(pref) {
+      try {
+        localStorage.setItem(THEME_KEY, pref);
+      } catch (_) {}
+    }
+
+    themeRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (!radio.checked) return;
+        saveThemePref(radio.value);
+        applyTheme(radio.value);
+      });
+    });
+
+    if (themeQuery) {
+      const handleSystemThemeChange = () => {
+        if (getSavedThemePref() === "auto") {
+          applyTheme("auto");
+        }
+      };
+      if (typeof themeQuery.addEventListener === "function") {
+        themeQuery.addEventListener("change", handleSystemThemeChange);
+      } else if (typeof themeQuery.addListener === "function") {
+        themeQuery.addListener(handleSystemThemeChange);
+      }
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === THEME_KEY) {
+        applyTheme(getSavedThemePref());
+      }
+    });
+
+    applyTheme(getSavedThemePref());
+
+    /* Header scroll state */
+    const header = document.getElementById("site-header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 12);
+    }, { passive: true });
+
+    /* Render 23 perguntas */
+    const qListEl = document.getElementById("questions-list");
+    let drafts = {};
+    try {
+      drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}");
+    } catch (_) {}
+
+    function saveDrafts() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+      } catch (_) {}
+    }
+
+    QUESTIONS.forEach((q) => {
+      const item = document.createElement("div");
+      const hasDraft = Boolean((drafts[q.id] || "").trim());
+      item.className = "q-item" + (q.priority ? " is-priority" : "") + (hasDraft ? " has-draft" : "");
+      item.dataset.cat = q.cat;
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "q-trigger";
+      trigger.setAttribute("aria-expanded", "false");
+
+      const idx = document.createElement("span");
+      idx.className = "q-index";
+      idx.textContent = String(q.id).padStart(2, "0");
+
+      const txt = document.createElement("span");
+      txt.className = "q-text";
+      txt.textContent = q.priority ? `${q.text} (destaque)` : q.text;
+
+      const status = document.createElement("span");
+      status.className = "q-status";
+      status.textContent = hasDraft ? "Rascunho salvo" : "Rascunhar";
+
+      trigger.append(idx, txt, status);
+
+      const drawer = document.createElement("div");
+      drawer.className = "q-drawer";
+
+      const hint = document.createElement("p");
+      hint.className = "q-hint";
+      hint.textContent = "Estruture em: Contexto (onde estava), Problema (desafio) e Solução (o que fez e resultado).";
+
+      const area = document.createElement("textarea");
+      area.className = "q-textarea";
+      area.placeholder = "Escreva sua resposta aqui para praticar...";
+      area.value = drafts[q.id] || "";
+
+      area.addEventListener("input", () => {
+        drafts[q.id] = area.value;
+        saveDrafts();
+        const filled = Boolean(area.value.trim());
+        item.classList.toggle("has-draft", filled);
+        status.textContent = filled ? "Rascunho salvo" : "Fechar";
+      });
+
+      trigger.addEventListener("click", () => {
+        const isOpen = item.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+        if (!item.classList.contains("has-draft")) {
+          status.textContent = isOpen ? "Fechar" : "Rascunhar";
+        }
+      });
+
+      drawer.append(hint, area);
+      item.append(trigger, drawer);
+      qListEl.appendChild(item);
+    });
+
+    /* Filtro das perguntas */
+    document.querySelectorAll('input[name="qfilter"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const val = radio.value;
+        document.querySelectorAll(".q-item").forEach((item) => {
+          item.hidden = val !== "all" && item.dataset.cat !== val;
+        });
+      });
+    });
+
+    /* Alternancia do roadmap */
+    document.querySelectorAll('input[name="rm-tab"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        document.getElementById("panel-backend").classList.toggle("active", radio.value === "backend");
+        document.getElementById("panel-ai").classList.toggle("active", radio.value === "ai");
+      });
+    });
+
+    /* Checklist persistente */
+    const checkboxes = Array.from(document.querySelectorAll('#checklist-items input[type="checkbox"]'));
+    const headerMeterFill = document.getElementById("header-meter-fill");
+    const headerProgressText = document.getElementById("header-progress-text");
+    const checklistSummary = document.getElementById("checklist-summary");
+    const resetChecklistBtn = document.getElementById("reset-checklist");
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter((cb) => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      headerMeterFill.style.width = `${pct}%`;
+      headerProgressText.textContent = `${done}/${total}`;
+      checklistSummary.textContent = `${done} de ${total} etapas concluídas (${pct}%)`;
+    }
+
+    function saveChecks() {
+      const state = {};
+      checkboxes.forEach((cb) => {
+        state[cb.id] = cb.checked;
+        cb.closest("li").classList.toggle("done", cb.checked);
+      });
+      try {
+        localStorage.setItem(CHECK_KEY, JSON.stringify(state));
+      } catch (_) {}
+      updateProgress();
+    }
+
+    function loadChecks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        checkboxes.forEach((cb) => {
+          cb.checked = Boolean(saved[cb.id]);
+          cb.closest("li").classList.toggle("done", cb.checked);
+        });
+      } catch (_) {}
+      updateProgress();
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener("change", saveChecks));
+
+    resetChecklistBtn.addEventListener("click", () => {
+      checkboxes.forEach((cb) => { cb.checked = false; });
+      saveChecks();
+    });
+
+    loadChecks();
+  </script>
+</body>
+</html>

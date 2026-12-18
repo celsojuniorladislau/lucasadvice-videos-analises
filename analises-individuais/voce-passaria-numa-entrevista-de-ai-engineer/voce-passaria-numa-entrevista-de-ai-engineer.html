@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Você passaria numa entrevista de AI Engineer? — Documentação Completa</title>
+  <script>
+    (function () {
+      var THEME_KEY = "voce_passaria_numa_entrevista_de_ai_engineer_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.38rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-tint);
+    }
+
+    .quote-cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 3-col grid */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .tag-warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Interactive Question Explorer / Oral Exam Simulator */
+    .q-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .q-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-pill {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    .q-search {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 210px;
+    }
+
+    .q-search:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .quiz-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      overflow: hidden;
+      transition: border-color 0.15s var(--ease);
+    }
+
+    .q-card.is-hidden {
+      display: none;
+    }
+
+    .q-card-head {
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      cursor: pointer;
+    }
+
+    .q-card-head:hover {
+      background: rgba(20, 71, 230, 0.04);
+    }
+
+    .q-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .q-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+
+    .q-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .q-toggle-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .q-toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .q-body {
+      padding: 0 1.15rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .q-body.collapsed {
+      display: none;
+    }
+
+    .q-body-inner {
+      padding-top: 1rem;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.7rem;
+      margin: 0.85rem 0;
+    }
+
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.9rem;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-step span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Interactive RAG Regression Explorer (P10) */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Diagnostic Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Architectural SVG Diagrams */
+    .diagram-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .diagram-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .diagram-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .diagram-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .diagram-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+    }
+
+    .diagram-scroll {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem;
+    }
+
+    .diagram-svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+
+    /* Video Frames Gallery & Lightbox */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .frame-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+
+    .frame-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .frame-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: #060a14;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .frame-thumb-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
+    }
+
+    .frame-thumb-btn:hover img {
+      transform: scale(1.02);
+      opacity: 0.94;
+    }
+
+    .frame-zoom-pill {
+      position: absolute;
+      right: 0.55rem;
+      bottom: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .frame-meta {
+      padding: 0.85rem 0.95rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .frame-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .frame-caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .frame-actions {
+      margin-top: auto;
+      padding-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .q-slide-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .q-frame-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.34rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .q-frame-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Lightbox Modal */
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(6, 10, 20, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox-dialog {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      max-width: 1000px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .lightbox-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .lightbox-counter {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .lightbox-close {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      line-height: 1;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-stage {
+      background: #060a14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      min-height: 220px;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .lightbox-foot {
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1 1 320px;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .layers-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">AI</span>
+        <span>Entrevista AI Engineer</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/4Og4D_PrTJA" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <p class="sidebar-title">Sumário</p>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral e Tese</a></li>
+        <li><a href="#contexto-oral">2. Prova Oral nas Entrevistas</a></li>
+        <li><a href="#simulador-10">3. As 10 Perguntas (Simulador)</a></li>
+        <li><a href="#diagramas">4. Diagramas Arquiteturais</a></li>
+        <li><a href="#capturas-video">5. Capturas Reais do Vídeo</a></li>
+        <li><a href="#comparativos">6. Matrizes de Decisão</a></li>
+        <li><a href="#rag-regressao">7. Debug: RAG que Piorou</a></li>
+        <li><a href="#treino-voz-alta">8. Método de Treino</a></li>
+        <li><a href="#checklist">9. Checklist Prático</a></li>
+        <li><a href="#analise-critica">10. Análise Crítica</a></li>
+        <li><a href="#referencias">11. Referências</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Preparação</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <header class="hero">
+        <span class="eyebrow">SIMULADO TÉCNICO · PROVA ORAL 2027</span>
+        <h1>Você passaria numa entrevista de AI Engineer?</h1>
+        <p class="hero-sub">
+          Documentação completa e interativa das <strong>10 perguntas práticas</strong> que mais aparecem nas entrevistas de AI Engineer, Founding Engineer e Product Engineer — cobrindo RAG, embeddings, reranking, avaliação, PDFs complexos, segurança e diagnóstico de regressão em produção.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicação</span>
+            <span class="meta-value">07/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">12m10s (730s)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Formato</span>
+            <span class="meta-value">Slides + Prova Oral</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO 1 -->
+      <section class="card" id="visao-geral">
+        <div class="section-head">
+          <h2 class="section-title">1. Visão Geral e Tese Central</h2>
+          <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=0" target="_blank" rel="noopener noreferrer">▶ 00:00</a>
+        </div>
+        <p>
+          O vídeo apresenta um roteiro de <strong>10 perguntas reais</strong> observadas nas entrevistas feitas pelos mentorados do autor. O foco não é decorar jargões de modelos, e sim demonstrar <strong>maturidade de engenharia de software aplicada à IA</strong>.
+        </p>
+        <div class="quote">
+          “Isso é engenharia de software aplicada à inteligência artificial: é debug, observabilidade, controle de versão e teste de regressão.”
+          <span class="quote-cite">Lucas Albuquerque — Pergunta 10 (11:15)</span>
+        </div>
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-bad">Anti-padrão</span>
+            <h4>Resposta de Tutorial</h4>
+            <p>“Coloco os documentos no Pinecone e uso o ChatGPT.” Não demonstra critérios de produção.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">Comunicação</span>
+            <h4>Contexto → Problema → Solução</h4>
+            <p>Estruture a fala mostrando o cenário real e o risco antes de citar a ferramenta.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">Nível Produção</span>
+            <h4>Engenharia + IA</h4>
+            <p>Critérios por requisitos, benchmarks reais, segurança na arquitetura e medição contínua.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2 -->
+      <section class="card" id="contexto-oral">
+        <div class="section-head">
+          <h2 class="section-title">2. Contexto das Entrevistas e Prova Oral</h2>
+          <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=30" target="_blank" rel="noopener noreferrer">▶ 00:30 – 01:38</a>
+        </div>
+        <p>
+          Além de desafios de código e <em>system design</em>, os processos seletivos têm incluído uma etapa em formato de <strong>prova oral</strong> com perguntas diretas sobre arquitetura e operação de sistemas de IA.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimensão</th>
+                <th>O que o vídeo aponta na prática</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Idioma e Mercado</strong></td>
+                <td>Cai tanto em <strong>português</strong> quanto em <strong>inglês</strong> — vagas no Brasil, nos EUA e remotas.</td>
+                <td><a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=75" target="_blank" rel="noopener noreferrer">01:15</a></td>
+              </tr>
+              <tr>
+                <td><strong>Título da Vaga</strong></td>
+                <td>Mesmo sem “AI” no título (ex.: <strong>Founding Engineer</strong>, <strong>Product Engineer</strong>), essa etapa tem aparecido igual.</td>
+                <td><a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=90" target="_blank" rel="noopener noreferrer">01:30</a></td>
+              </tr>
+              <tr>
+                <td><strong>Inglês Perfeito?</strong></td>
+                <td>Não precisa de inglês perfeito para trabalhar fora (ex.: pronúncia de <em>Top K</em>); o essencial é clareza técnica.</td>
+                <td><a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=225" target="_blank" rel="noopener noreferrer">03:45</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: SIMULADOR DAS 10 PERGUNTAS -->
+      <section class="card" id="simulador-10">
+        <div class="section-head">
+          <h2 class="section-title">3. As 10 Perguntas de Entrevista (Explorador &amp; Simulador)</h2>
+          <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=58" target="_blank" rel="noopener noreferrer">▶ 00:58 – 11:38</a>
+        </div>
+        <p>
+          Filtre por tema, pesquise por palavra-chave ou ative o <strong>Modo Prova Oral</strong> para ocultar todas as respostas e treinar em voz alta antes de conferir o gabarito.
+        </p>
+
+        <div class="q-controls">
+          <div class="q-filter-group" role="group" aria-label="Filtrar perguntas por categoria">
+            <button class="filter-pill" type="button" data-q-filter="all" aria-pressed="true">Todas (10)</button>
+            <button class="filter-pill" type="button" data-q-filter="rag" aria-pressed="false">RAG &amp; Busca</button>
+            <button class="filter-pill" type="button" data-q-filter="agents" aria-pressed="false">Agentes &amp; Produção</button>
+            <button class="filter-pill" type="button" data-q-filter="eng" aria-pressed="false">Engenharia &amp; Segurança</button>
+          </div>
+          <input class="q-search" id="qSearch" type="search" placeholder="Buscar (ex: pgvector, LangGraph, OCR...)" aria-label="Buscar nas 10 perguntas" />
+        </div>
+
+        <div class="quiz-mode-bar">
+          <span><strong>Modo Prova Oral:</strong> oculte as respostas para responder em voz alta e depois revele uma a uma.</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn-ghost" type="button" id="collapseAllQ">Ocultar todas</button>
+            <button class="btn-ghost" type="button" id="expandAllQ">Revelar todas</button>
+          </div>
+        </div>
+
+        <div class="q-list" id="qList">
+          <!-- P1 -->
+          <article class="q-card" data-q-cat="rag" data-q-text="arquitetura rag ingestion retrieval chunking embeddings metadados busca hibrida reranking permissoes versionamento observabilidade citacoes latencia custo pinecone">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">01</span>
+                <div>
+                  <h3 class="q-title">Como você arquitetaria um sistema RAG do zero?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">RAG &amp; Busca</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=58" target="_blank" rel="noopener noreferrer">▶ 00:58 – 02:30</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p>Dividir a arquitetura em <strong>dois pipelines</strong>:</p>
+                <div class="flow-steps">
+                  <div class="flow-step">
+                    <strong>1. Ingestion</strong>
+                    <span>Extrair informações dos documentos, fazer <em>chunking</em>, gerar <em>embeddings</em> e indexar com seus metadados.</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong>2. Retrieval</strong>
+                    <span>Receber a pergunta, recuperar documentos relevantes (ex.: busca híbrida + re-ranking), construir o contexto e enviar ao LLM.</span>
+                  </div>
+                </div>
+                <p><strong>Requisitos de produção obrigatórios:</strong> permissões, versionamento dos documentos, observabilidade, citações, latência e custo.</p>
+                <div class="quote danger">
+                  <strong>Isso não basta (02:15):</strong> responder apenas <em>“Coloco os documentos no Pinecone e uso o ChatGPT”</em> não demonstra maturidade suficiente.
+                </div>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="0">🖼️ Ver slide real (02:00)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=120" target="_blank" rel="noopener noreferrer">▶ 02:00 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P2 -->
+          <article class="q-card" data-q-cat="rag" data-q-text="embeddings banco vetorial vector db requisitos idiomas dominio custo latencia volume filtros metadados escalabilidade isolamento multi-tenant postgres pgvector benchmark">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">02</span>
+                <div>
+                  <h3 class="q-title">Como escolher um modelo de embeddings e um banco vetorial?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">RAG &amp; Busca</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=150" target="_blank" rel="noopener noreferrer">▶ 02:30 – 03:21</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p><strong>Princípio:</strong> começar pelos <strong>requisitos do produto</strong>, não pela popularidade da tecnologia (<em>“Critérios, não hype”</em>).</p>
+                <ul>
+                  <li><strong>Para embeddings:</strong> qualidade de retrieval, suporte a idiomas, domínio dos documentos, custo e latência.</li>
+                  <li><strong>Para banco vetorial:</strong> volume de dados, filtros por metadados, escalabilidade, isolamento entre clientes e complexidade operacional.</li>
+                </ul>
+                <div class="quote source">
+                  <strong>Já usa PostgreSQL? (03:00):</strong> se a aplicação já usa Postgres e o volume permite, <code>pgvector</code> pode ser suficiente — sem introduzir infraestrutura separada. A decisão final deve usar <strong>benchmarks com dados reais da aplicação</strong>.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P3 -->
+          <article class="q-card" data-q-cat="rag" data-q-text="top k reranking reranker resultados ruido tokens dataset avaliacao qualidade custo latencia">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">03</span>
+                <div>
+                  <h3 class="q-title">Como escolher o Top K e quando utilizar re-ranking?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">RAG &amp; Busca</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=201" target="_blank" rel="noopener noreferrer">▶ 03:21 – 04:31</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p>O <strong>Top K</strong> define quantos resultados são recuperados na busca:</p>
+                <ul>
+                  <li><strong>Muito pequeno:</strong> pode deixar informações importantes de fora (perde informação).</li>
+                  <li><strong>Muito grande:</strong> adiciona ruído, aumenta o consumo de tokens e prejudica a geração.</li>
+                </ul>
+                <div class="flow-steps">
+                  <div class="flow-step">
+                    <strong>Passo 1</strong>
+                    <span>Recupera inicialmente <strong>10 a 20</strong> documentos.</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong>Passo 2</strong>
+                    <span>Aplica um <strong>re-ranker</strong> nos candidatos.</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong>Passo 3</strong>
+                    <span>Fica apenas com os <strong>mais relevantes</strong>.</span>
+                  </div>
+                </div>
+                <p><strong>Não existe número universal:</strong> utilize um <strong>dataset de avaliação</strong> para encontrar o equilíbrio entre qualidade, custo e latência.</p>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="1">🖼️ Ver slide real (04:15)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=255" target="_blank" rel="noopener noreferrer">▶ 04:15 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P4 -->
+          <article class="q-card" data-q-cat="agents" data-q-text="human in the loop agente langgraph interrupts checkpoint aprovacao humana autorizacao idempotencia auditoria contexto problema solucao">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">04</span>
+                <div>
+                  <h3 class="q-title">Como você implementaria um human-in-the-loop em um agente?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">Agentes &amp; Produção</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=271" target="_blank" rel="noopener noreferrer">▶ 04:31 – 05:33</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p>Modelo de resposta <strong>Contexto → Problema → Solução</strong> (destacado pelo autor em <code>05:15</code>):</p>
+                <div class="flow-steps">
+                  <div class="flow-step">
+                    <strong>Contexto</strong>
+                    <span>Agente que pode enviar e-mails, movimentar dinheiro ou alterar dados de clientes.</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong>Problema</strong>
+                    <span>Não queremos que operações críticas aconteçam sem supervisão humana.</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong>Solução (LangGraph)</strong>
+                    <span><code>interrupts</code> para suspender, <code>checkpoint</code> para persistir estado, pedir aprovação e retomar.</span>
+                  </div>
+                </div>
+                <p><strong>Garantias em ações sensíveis (05:00):</strong> <strong>Autorização</strong>, <strong>Idempotência</strong> e <strong>Auditoria</strong>.</p>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="2">🖼️ Ver slide real (04:45)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=285" target="_blank" rel="noopener noreferrer">▶ 04:45 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P5 -->
+          <article class="q-card" data-q-cat="eng" data-q-text="python threading threads multiprocessing async concorrencia workload rate limits api embeddings llm cpu io">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">05</span>
+                <div>
+                  <h3 class="q-title">Quando utilizar threading, multiprocessing ou async em Python?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">Engenharia &amp; Segurança</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=333" target="_blank" rel="noopener noreferrer">▶ 05:33 – 06:38</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p>Cenário típico: processar milhares de documentos. A escolha <strong>depende do workload</strong>:</p>
+                <ul>
+                  <li><code>async</code>: chamadas concorrentes à API de embeddings ou LLMs.</li>
+                  <li><code>threads</code>: operações bloqueantes de bibliotecas síncronas.</li>
+                  <li><code>multiprocessing</code>: tarefas intensivas de CPU (aproveita múltiplos núcleos).</li>
+                </ul>
+                <p>É essencial compreender a <strong>natureza do workload</strong>, os <strong>limites de concorrência</strong> e os <strong>rate limits</strong> dos serviços externos.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- P6 -->
+          <article class="q-card" data-q-cat="eng" data-q-text="alucinacoes prompt injection seguranca grounding retrieval citacoes abstinencia ferramentas permissoes isolamento system prompt arquitetura">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">06</span>
+                <div>
+                  <h3 class="q-title">Como reduzir alucinações e prevenir prompt injection?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">Engenharia &amp; Segurança</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=398" target="_blank" rel="noopener noreferrer">▶ 06:38 – 07:54</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p>Primeiro ponto: reconhecer que <strong>são problemas diferentes</strong>, cada um com a sua defesa:</p>
+                <ul>
+                  <li><strong>Alucinações (Grounding):</strong> qualidade do retrieval, citações, validação de respostas e mecanismos de <strong>abstinência</strong> quando não há informação suficiente.</li>
+                  <li><strong>Prompt Injection (Externo = não confiável):</strong> tratar documentos e mensagens externas como dados não confiáveis; aplicar permissões nas ferramentas, validação de argumentos, isolamento de dados e aprovação humana para operações sensíveis.</li>
+                </ul>
+                <div class="quote warn">
+                  <strong>Regra de ouro (07:09):</strong> não confiar apenas em uma instrução no <em>system prompt</em>. Segurança precisa existir na <strong>arquitetura</strong>, não apenas no prompt.
+                </div>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="3">🖼️ Ver slide real (06:55)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=415" target="_blank" rel="noopener noreferrer">▶ 06:55 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P7 -->
+          <article class="q-card" data-q-cat="rag" data-q-text="avaliar qualidade sistema rag retrieval geracao correcao relevancia fundamentacao dataset avaliacao custo latencia producao">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">07</span>
+                <div>
+                  <h3 class="q-title">Como avaliar a qualidade de um sistema RAG?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">RAG &amp; Busca</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=474" target="_blank" rel="noopener noreferrer">▶ 07:54 – 08:41</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p>Separar a avaliação em <strong>duas etapas</strong>:</p>
+                <ul>
+                  <li><strong>Retrieval (“Veio o documento certo?”):</strong> verificar se os documentos corretos estão sendo recuperados.</li>
+                  <li><strong>Geração:</strong> avaliar correção, relevância e se a resposta está fundamentada nas informações recuperadas.</li>
+                </ul>
+                <p>Criar um <strong>dataset representativo</strong> de perguntas e respostas esperadas, rodar avaliações a cada mudança importante e monitorar <strong>custo, latência e qualidade em produção</strong>.</p>
+                <div class="quote">
+                  “Se você não consegue medir a qualidade do seu agente, você não consegue afirmar que melhorou o seu agente.”
+                </div>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="4">🖼️ Ver slide real (08:15)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=495" target="_blank" rel="noopener noreferrer">▶ 08:15 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P8 -->
+          <article class="q-card" data-q-cat="rag" data-q-text="pdfs complexos extrair ocr imagens escaneadas tabelas multiplas colunas graficos layouts multimodal metadados pagina secao">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">08</span>
+                <div>
+                  <h3 class="q-title">Como extrair informações de PDFs complexos?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">RAG &amp; Busca</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=521" target="_blank" rel="noopener noreferrer">▶ 08:41 – 09:22</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p><strong>Premissa:</strong> nem todo PDF é texto simples — há imagens escaneadas, tabelas, múltiplas colunas, gráficos e layouts complexos.</p>
+                <ol>
+                  <li><strong>Classificar</strong> os tipos de documentos;</li>
+                  <li>Escolher a estratégia de <em>parsing</em> para cada tipo: <strong>OCR</strong> (escaneados), <strong>modelos multimodais</strong> (visual) e <strong>ferramentas especializadas</strong> (preservar estrutura de tabelas);</li>
+                  <li><strong>Normalizar</strong> os dados e preservar <strong>metadados</strong> (página e seção);</li>
+                  <li><strong>Validar</strong> o conteúdo extraído.</li>
+                </ol>
+                <p><em>“A qualidade de um sistema começa muito antes de chamar o LLM: começa na qualidade dos dados que você ingere.”</em></p>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="5">🖼️ Ver slide real (09:00)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=540" target="_blank" rel="noopener noreferrer">▶ 09:00 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P9 -->
+          <article class="q-card" data-q-cat="agents" data-q-text="arquitetar agente producao workflow deterministico instrucoes ferramentas estado contexto memoria encerramento grafo timeouts retries limite iteracoes observabilidade">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">09</span>
+                <div>
+                  <h3 class="q-title">Como arquitetar um agente para produção?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">Agentes &amp; Produção</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=562" target="_blank" rel="noopener noreferrer">▶ 09:22 – 10:33</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <p><strong>Primeira pergunta:</strong> precisamos mesmo de um agente ou um <strong>workflow determinístico</strong> resolve?</p>
+                <ul>
+                  <li><strong>Desenho do agente:</strong> instruções, ferramentas, estado, contexto, memória e condições de encerramento (usando grafo/estado quando precisar de ramificações, persistência, ciclo e retomada).</li>
+                  <li><strong>Limites e visibilidade:</strong> <em>timeouts</em> e <em>retries</em>, limite de iterações, controle de permissão, observabilidade e avaliações.</li>
+                </ul>
+                <p><em>“O desafio não é criar um agente que funciona uma vez em uma demonstração; é criar um agente que funciona de maneira confiável para milhares de usuários.”</em></p>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="6">🖼️ Ver slide real (09:30)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=570" target="_blank" rel="noopener noreferrer">▶ 09:30 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- P10 -->
+          <article class="q-card" data-q-cat="agents" data-q-text="rag piorou caiu qualidade atualizacao investigar mudou chunking embeddings traces dataset avaliacao retrieval geracao rollback regressao">
+            <div class="q-card-head">
+              <div class="q-head-left">
+                <span class="q-num">10</span>
+                <div>
+                  <h3 class="q-title">A qualidade do RAG caiu após uma atualização. Como investigar?</h3>
+                  <div class="q-meta-row">
+                    <span class="q-cat">Agentes &amp; Produção</span>
+                    <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=633" target="_blank" rel="noopener noreferrer">▶ 10:33 – 11:38</a>
+                  </div>
+                </div>
+              </div>
+              <button class="q-toggle-btn" type="button" aria-expanded="true">Ocultar</button>
+            </div>
+            <div class="q-body">
+              <div class="q-body-inner">
+                <ol>
+                  <li><strong>Identificar o que mudou:</strong> novos documentos, modelo de embeddings, estratégia de chunking ou modelo de geração.</li>
+                  <li><strong>Inspecionar com traces:</strong> verificar cada etapa da pipeline e comparar com a versão anterior no <strong>mesmo dataset de avaliação</strong>.</li>
+                  <li><strong>Isolar retrieval vs. geração:</strong> se o documento certo não veio → investigar retrieval; se veio no contexto mas a resposta errou → investigar geração.</li>
+                  <li><strong>Rollback:</strong> se necessário, reverter a alteração enquanto investiga a causa raiz.</li>
+                </ol>
+                <div class="q-slide-row">
+                  <button class="q-frame-btn" type="button" data-open-frame="7">🖼️ Ver slide real (10:45)</button>
+                  <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=645" target="_blank" rel="noopener noreferrer">▶ 10:45 no YouTube</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: DIAGRAMAS ARQUITETURAIS (SVG RESPONSIVO) -->
+      <section class="card" id="diagramas">
+        <div class="section-head">
+          <h2 class="section-title">4. Diagramas Arquiteturais em Produção</h2>
+          <span class="ts-badge">📐 Arquitetura SVG</span>
+        </div>
+        <p>
+          Visão ponta a ponta das duas arquiteturas mais cobradas na prova oral: o <strong>pipeline completo de RAG</strong> (da ingestão multimodal ao monitoramento contínuo) e o <strong>loop de agente seguro</strong> com <em>Human-in-the-Loop</em> e defesa contra <em>prompt injection</em>.
+        </p>
+
+        <div class="diagram-stack">
+          <!-- Diagrama 1: Pipeline Completo de RAG em Produção -->
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3>Diagrama 1 — Pipeline Completo de RAG em Produção</h3>
+              <span class="q-cat">P1 · P2 · P3 · P6 · P7 · P8 · P10</span>
+            </div>
+            <p class="diagram-sub">Separação explícita entre ingestão offline, busca híbrida com re-ranking online e ciclo contínuo de avaliação e traces.</p>
+            <div class="diagram-scroll">
+              <svg class="diagram-svg" viewBox="0 0 960 540" width="100%" role="img" aria-label="Diagrama de arquitetura completo de um sistema RAG em produção">
+                <defs>
+                  <marker id="ragArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                  </marker>
+                  <marker id="ragArrowOk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)" />
+                  </marker>
+                  <marker id="ragArrowWarn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)" />
+                  </marker>
+                </defs>
+
+                <!-- Zone 1: Ingestion -->
+                <rect x="16" y="16" width="928" height="150" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
+                <text x="32" y="38" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="0.06em">PIPELINE 1 · INGESTION (OFFLINE)</text>
+
+                <rect x="48" y="54" width="152" height="88" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="124" y="84" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Documentos / PDFs</text>
+                <text x="124" y="106" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Tabelas, scans,</text>
+                <text x="124" y="122" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">gráficos e layouts</text>
+
+                <line x1="200" y1="98" x2="224" y2="98" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ragArrow)" />
+
+                <rect x="226" y="54" width="152" height="88" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="302" y="84" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Parsing Multimodal</text>
+                <text x="302" y="106" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Classificação + OCR</text>
+                <text x="302" y="122" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">+ parser de tabelas</text>
+
+                <line x1="378" y1="98" x2="402" y2="98" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ragArrow)" />
+
+                <rect x="404" y="54" width="152" height="88" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="480" y="84" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Chunking + Validação</text>
+                <text x="480" y="106" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Metadados: página,</text>
+                <text x="480" y="122" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">seção e versão</text>
+
+                <line x1="556" y1="98" x2="580" y2="98" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ragArrow)" />
+
+                <rect x="582" y="54" width="152" height="88" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="658" y="84" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Embeddings</text>
+                <text x="658" y="106" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Idioma, domínio,</text>
+                <text x="658" y="122" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">custo e benchmark</text>
+
+                <line x1="734" y1="98" x2="758" y2="98" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ragArrow)" />
+
+                <rect x="760" y="54" width="152" height="88" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.4" />
+                <text x="836" y="84" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Índice Híbrido</text>
+                <text x="836" y="106" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Vector DB + BM25</text>
+                <text x="836" y="122" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Multi-tenant + ACL</text>
+
+                <!-- Zone 2: Retrieval & Generation -->
+                <rect x="16" y="192" width="928" height="162" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
+                <text x="32" y="214" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ok)" letter-spacing="0.06em">PIPELINE 2 · RETRIEVAL &amp; GERAÇÃO (ONLINE)</text>
+
+                <!-- Connector from Index to Busca Híbrida -->
+                <path d="M 836 142 L 836 178 L 316 178 L 316 230" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ragArrow)" />
+
+                <rect x="48" y="232" width="152" height="92" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="124" y="264" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Query do Usuário</text>
+                <text x="124" y="286" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Filtro de permissões</text>
+                <text x="124" y="302" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">e isolamento tenant</text>
+
+                <line x1="200" y1="278" x2="224" y2="278" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#ragArrowOk)" />
+
+                <rect x="226" y="232" width="152" height="92" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="302" y="264" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Busca Híbrida</text>
+                <text x="302" y="286" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Vetor + BM25</text>
+                <text x="302" y="302" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--accent)">Top 10–20</text>
+
+                <line x1="378" y1="278" x2="402" y2="278" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#ragArrowOk)" />
+
+                <rect x="404" y="232" width="152" height="92" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="480" y="264" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Reranker</text>
+                <text x="480" y="286" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Remove ruído e ordena</text>
+                <text x="480" y="302" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--ok)">Top K final</text>
+
+                <line x1="556" y1="278" x2="580" y2="278" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#ragArrowOk)" />
+
+                <rect x="582" y="232" width="152" height="92" rx="9" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.4" />
+                <text x="658" y="264" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">LLM com Grounding</text>
+                <text x="658" y="286" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Citações obrigatórias</text>
+                <text x="658" y="302" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">+ abstinência</text>
+
+                <line x1="734" y1="278" x2="758" y2="278" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#ragArrowOk)" />
+
+                <rect x="760" y="232" width="152" height="92" rx="9" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.4" />
+                <text x="836" y="264" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Resposta Auditável</text>
+                <text x="836" y="286" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Fontes rastreáveis,</text>
+                <text x="836" y="302" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">latência e custo</text>
+
+                <!-- Zone 3: Evals & Traces -->
+                <rect x="16" y="384" width="928" height="140" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
+                <text x="32" y="406" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--warn)" letter-spacing="0.06em">EVALS, TRACES &amp; TESTE DE REGRESSÃO (CONTÍNUO)</text>
+
+                <!-- Dashed feeds from Pipeline 2 (all x >= 480, clear of Zone 3 title) -->
+                <line x1="480" y1="324" x2="480" y2="424" stroke="var(--warn)" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#ragArrowWarn)" />
+                <line x1="658" y1="324" x2="658" y2="368" stroke="var(--warn)" stroke-width="1.7" stroke-dasharray="5 4" />
+                <path d="M 658 368 L 780 368 L 780 424" fill="none" stroke="var(--warn)" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#ragArrowWarn)" />
+
+                <rect x="48" y="426" width="265" height="80" rx="9" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.2" />
+                <text x="180" y="454" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Traces Etapa a Etapa</text>
+                <text x="180" y="476" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Isola falha: Retrieval vs. Geração</text>
+                <text x="180" y="492" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Compara com versão anterior</text>
+
+                <line x1="313" y1="466" x2="345" y2="466" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#ragArrowWarn)" />
+
+                <rect x="347" y="426" width="265" height="80" rx="9" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.3" />
+                <text x="480" y="454" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Dataset de Avaliação</text>
+                <text x="480" y="476" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text)">MRR · Recall@K · Precision@K</text>
+                <text x="480" y="492" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Correção, relevância e grounding</text>
+
+                <line x1="612" y1="466" x2="644" y2="466" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#ragArrowWarn)" />
+
+                <rect x="646" y="426" width="266" height="80" rx="9" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.2" />
+                <text x="779" y="454" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Monitoramento &amp; Rollback</text>
+                <text x="779" y="476" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Custo, latência e qualidade</text>
+                <text x="779" y="492" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Rollback rápido em regressão</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Diagrama 2: Loop de Agente Seguro com Human-in-the-Loop -->
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3>Diagrama 2 — Loop de Agente Seguro com Human-in-the-Loop</h3>
+              <span class="q-cat">P4 · P6 · P9</span>
+            </div>
+            <p class="diagram-sub">Arquitetura em grafo/estado com defesa contra <em>prompt injection</em> na entrada, limites de execução, validação de <em>tool calls</em> e <em>interrupt + checkpoint</em> para operações sensíveis.</p>
+            <div class="diagram-scroll">
+              <svg class="diagram-svg" viewBox="0 0 960 520" width="100%" role="img" aria-label="Diagrama de loop de agente seguro com human-in-the-loop e defesa contra prompt injection">
+                <defs>
+                  <marker id="agArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                  </marker>
+                  <marker id="agArrowOk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)" />
+                  </marker>
+                  <marker id="agArrowWarn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)" />
+                  </marker>
+                  <marker id="agArrowDanger" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger)" />
+                  </marker>
+                </defs>
+
+                <!-- Left column: Inputs, Security, State, Limits -->
+                <rect x="24" y="28" width="210" height="88" rx="10" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.4" />
+                <text x="129" y="54" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Entrada + Dados Externos</text>
+                <text x="129" y="75" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--warn)" font-weight="700">Defesa Prompt Injection</text>
+                <text x="129" y="95" text-anchor="middle" font-family="var(--font-sans)" font-size="11.2" fill="var(--muted)">Externo = dados não confiáveis</text>
+
+                <line x1="129" y1="116" x2="129" y2="152" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#agArrowWarn)" />
+                <text x="137" y="139" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">Isolamento</text>
+
+                <rect x="24" y="154" width="210" height="96" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.3" />
+                <text x="129" y="182" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Instruções + Estado</text>
+                <text x="129" y="204" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">System instructions, memória,</text>
+                <text x="129" y="222" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">contexto e checkpoint</text>
+
+                <rect x="24" y="282" width="210" height="88" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="129" y="310" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Limites de Produção</text>
+                <text x="129" y="331" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Timeouts, retries, max iterações</text>
+                <text x="129" y="349" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Observabilidade + traces</text>
+
+                <!-- Arrows into Orchestrator -->
+                <line x1="234" y1="202" x2="282" y2="202" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArrow)" />
+                <path d="M 234 326 L 260 326 L 260 246 L 282 246" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArrow)" />
+
+                <!-- Center: Output + Orchestrator -->
+                <rect x="284" y="24" width="230" height="72" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.4" />
+                <text x="399" y="52" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Resposta Final ao Usuário</text>
+                <text x="399" y="73" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Condição de encerramento + traces</text>
+
+                <rect x="284" y="134" width="230" height="142" rx="12" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6" />
+                <text x="399" y="166" text-anchor="middle" font-family="var(--font-sans)" font-size="14" font-weight="800" fill="var(--text)">Orquestrador do Agente</text>
+                <text x="399" y="188" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--accent)">GRAFO / ESTADO PERSISTIDO</text>
+                <text x="399" y="214" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">1. Avalia estado e contexto</text>
+                <text x="399" y="233" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">2. Decide tool call ou resposta</text>
+                <text x="399" y="252" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">3. Atualiza checkpoint</text>
+
+                <line x1="399" y1="134" x2="399" y2="98" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#agArrowOk)" />
+                <text x="408" y="120" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--ok)">Encerra</text>
+
+                <!-- Tool Call + Risk Classification -->
+                <line x1="514" y1="190" x2="566" y2="190" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArrow)" />
+                <text x="522" y="180" font-family="var(--font-mono)" font-size="10.5" fill="var(--accent)">Tool</text>
+
+                <rect x="568" y="134" width="180" height="110" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.3" />
+                <text x="658" y="164" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Tool Call</text>
+                <text x="658" y="186" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Valida argumentos</text>
+                <text x="658" y="204" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Checa permissões (RBAC)</text>
+                <text x="658" y="222" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Sem confiança cega no LLM</text>
+
+                <line x1="748" y1="190" x2="776" y2="190" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArrow)" />
+
+                <rect x="778" y="134" width="158" height="110" rx="10" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.4" />
+                <text x="857" y="164" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Ação Sensível?</text>
+                <text x="857" y="186" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Enviar e-mails,</text>
+                <text x="857" y="204" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">movimentar dinheiro,</text>
+                <text x="857" y="222" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">alterar dados</text>
+
+                <!-- Branch: Safe (Não) -->
+                <path d="M 812 244 L 812 266 L 650 266 L 650 290" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#agArrowOk)" />
+                <text x="724" y="260" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--ok)">Não (segura)</text>
+
+                <rect x="568" y="292" width="164" height="82" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.3" />
+                <text x="650" y="324" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Executa Tool Segura</text>
+                <text x="650" y="346" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Leitura / baixo risco</text>
+
+                <!-- Branch: Sensitive (Sim) -> Interrupt Gate -->
+                <line x1="886" y1="244" x2="886" y2="290" stroke="var(--danger)" stroke-width="1.8" marker-end="url(#agArrowDanger)" />
+                <text x="894" y="272" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--danger)">Sim</text>
+
+                <rect x="762" y="292" width="174" height="96" rx="10" fill="var(--danger-tint)" stroke="var(--danger)" stroke-width="1.5" />
+                <text x="849" y="320" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Gate HITL: Interrupt</text>
+                <text x="849" y="342" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Pausa execução</text>
+                <text x="849" y="360" text-anchor="middle" font-family="var(--font-sans)" font-size="11.5" fill="var(--muted)">Persiste checkpoint</text>
+
+                <line x1="849" y1="388" x2="849" y2="412" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArrow)" />
+
+                <rect x="568" y="414" width="368" height="82" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4" />
+                <text x="752" y="443" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Aprovação Humana → Retoma ou Rejeita</text>
+                <text x="752" y="465" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--accent)">Autorização · Idempotência · Auditoria</text>
+                <text x="752" y="483" text-anchor="middle" font-family="var(--font-sans)" font-size="11.2" fill="var(--muted)">Retoma do checkpoint sem duplicar execução</text>
+
+                <!-- Feedback loops back to Orchestrator -->
+                <path d="M 568 333 L 430 333 L 430 278" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#agArrowOk)" />
+                <path d="M 568 455 L 352 455 L 352 278" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArrow)" />
+                <text x="458" y="445" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent)">Retoma / Observação</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5: GALERIA DE CAPTURAS REAIS DO VÍDEO -->
+      <section class="card" id="capturas-video">
+        <div class="section-head">
+          <h2 class="section-title">5. Capturas Reais dos Slides do Vídeo</h2>
+          <span class="ts-badge">🖼️ 8 Frames Reais</span>
+        </div>
+        <p>
+          Frames originais extraídos do vídeo para reforçar visualmente os pontos-chave das perguntas. Clique em qualquer captura para ampliar no visualizador ou abra o timestamp exato no YouTube.
+        </p>
+
+        <div class="frames-grid">
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="0" aria-label="Ampliar slide de Ingestion e Retrieval">
+              <img src="frames/01-ingestion-e-retrieval.png" alt="Slide do vídeo: Pipeline 1 Ingestion — extração, chunking, embeddings e indexação com metadados" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P1 · RAG do zero</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=120" target="_blank" rel="noopener noreferrer">▶ 02:00</a>
+              </div>
+              <p class="frame-caption">Ingestion e Retrieval: chunking, embeddings, busca híbrida e reranking.</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="0">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="1" aria-label="Ampliar slide de estratégia de Top K e re-ranking">
+              <img src="frames/02-top-k-e-reranking.png" alt="Slide do vídeo: Estratégia de Top K — recupera 10 a 20 candidatos antes do re-ranking" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P3 · Top K &amp; Rerank</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=255" target="_blank" rel="noopener noreferrer">▶ 04:15</a>
+              </div>
+              <p class="frame-caption">Estratégia de Top K: recuperar 10–20 candidatos, rerankear e manter os melhores.</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="1">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="2" aria-label="Ampliar slide de Human-in-the-loop em agentes">
+              <img src="frames/03-agente-pausa-aprova-retoma.png" alt="Slide do vídeo: Agente com operações críticas exigindo supervisão humana (Pausa, Aprova, Retoma)" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P4 · Human-in-the-Loop</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=285" target="_blank" rel="noopener noreferrer">▶ 04:45</a>
+              </div>
+              <p class="frame-caption">Agentes em produção: pausa, aprovação humana e retomada (Interrupt).</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="2">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="3" aria-label="Ampliar slide de Grounding e Prompt Injection">
+              <img src="frames/04-grounding-e-prompt-injection.png" alt="Slide do vídeo: Grounding para combater alucinações e separação contra Prompt Injection" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P6 · Segurança</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=415" target="_blank" rel="noopener noreferrer">▶ 06:55</a>
+              </div>
+              <p class="frame-caption">Segurança: Grounding contra alucinações e proteção arquitetural contra Prompt Injection.</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="3">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="4" aria-label="Ampliar slide de Avaliação de RAG">
+              <img src="frames/05-dataset-de-avaliacao.png" alt="Slide do vídeo: Avaliação de Retrieval (MRR, Recall@K, Precision@K) e Geração (correção e relevância)" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P7 · Avaliação (Evals)</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=495" target="_blank" rel="noopener noreferrer">▶ 08:15</a>
+              </div>
+              <p class="frame-caption">Avaliação (Evals): dataset representativo e medição de Retrieval e Geração.</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="4">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="5" aria-label="Ampliar slide de parsing de PDFs complexos">
+              <img src="frames/06-parsing-pdfs-complexos.png" alt="Slide do vídeo: Pipeline de parsing para PDFs complexos começando pela classificação" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P8 · PDFs Complexos</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=540" target="_blank" rel="noopener noreferrer">▶ 09:00</a>
+              </div>
+              <p class="frame-caption">PDFs complexos: classificação, OCR, modelos multimodais e extratores de tabelas.</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="5">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="6" aria-label="Ampliar slide de desenho de agentes em produção">
+              <img src="frames/07-desenho-do-agente.png" alt="Slide do vídeo: Primeira pergunta antes de arquitetar — precisa mesmo de agente ou workflow determinístico?" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P9 · Agentes em Produção</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=570" target="_blank" rel="noopener noreferrer">▶ 09:30</a>
+              </div>
+              <p class="frame-caption">Anatomia do agente: instruções, ferramentas, estado, contexto e memória.</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="6">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-open-frame="7" aria-label="Ampliar slide de debug de regressão em RAG com traces">
+              <img src="frames/08-debug-rag-traces.png" alt="Slide do vídeo: Investigando RAG que piorou — passo 1 identificar o que mudou" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-meta">
+              <div class="frame-top">
+                <span class="q-cat">P10 · Debug &amp; Traces</span>
+                <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=645" target="_blank" rel="noopener noreferrer">▶ 10:45</a>
+              </div>
+              <p class="frame-caption">Investigando RAG que piorou: comparando traces com a versão anterior.</p>
+              <div class="frame-actions">
+                <button class="q-frame-btn" type="button" data-open-frame="7">Ampliar imagem</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6: ABAS COMPARATIVAS -->
+      <section class="card" id="comparativos">
+        <div class="section-head">
+          <h2 class="section-title">6. Matrizes Rápidas de Decisão</h2>
+          <span class="ts-badge">⚖️ Comparativos</span>
+        </div>
+        <p>Alterne entre as abas para revisar os principais trade-offs cobrados nas perguntas 2, 5 e 6:</p>
+
+        <div class="tabs" role="tablist" aria-label="Matrizes de decisão">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="emb">P2 · Embeddings vs. Vector DB</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="conc">P5 · Concorrência em Python</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sec">P6 · Alucinação vs. Injection</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="emb" role="tabpanel">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Componente</th>
+                  <th>Critérios de Escolha</th>
+                  <th>Regra Prática</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Modelo de Embeddings</strong></td>
+                  <td>Qualidade de retrieval, suporte a idiomas, domínio dos documentos, custo e latência.</td>
+                  <td>Testar com <strong>dados reais</strong> da aplicação antes de fixar.</td>
+                </tr>
+                <tr>
+                  <td><strong>Banco Vetorial</strong></td>
+                  <td>Volume de dados, filtros por metadados, escalabilidade, isolamento entre clientes e complexidade operacional.</td>
+                  <td>Já usa Postgres e o volume permite? <code>pgvector</code> pode bastar.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="conc" role="tabpanel">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mecanismo</th>
+                  <th>Cenário Ideal</th>
+                  <th>Atenção Obrigatória</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>async</code></td>
+                  <td>Chamadas concorrentes de I/O à API de embeddings ou LLMs.</td>
+                  <td>Respeitar limites de concorrência e <em>rate limits</em> externos.</td>
+                </tr>
+                <tr>
+                  <td><code>threads</code></td>
+                  <td>Operações bloqueantes de bibliotecas síncronas.</td>
+                  <td>Avaliar bloqueio e contenção no workload.</td>
+                </tr>
+                <tr>
+                  <td><code>multiprocessing</code></td>
+                  <td>Tarefas intensivas de CPU (múltiplos núcleos).</td>
+                  <td>Overhead de processos; usar apenas quando o gargalo é CPU.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sec" role="tabpanel">
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Risco</th>
+                  <th>Natureza</th>
+                  <th>Defesas Recomendadas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Alucinações</strong></td>
+                  <td>Modelo gera afirmação sem base nos fatos.</td>
+                  <td><em>Grounding</em>, qualidade de retrieval, citações, validação de respostas e abstinência.</td>
+                </tr>
+                <tr>
+                  <td><strong>Prompt Injection</strong></td>
+                  <td>Conteúdo externo tenta sequestrar instruções/ferramentas.</td>
+                  <td>Tratar externo como não confiável, permissões em tools, validação de argumentos, isolamento de dados e aprovação humana.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 7: EXPLORADOR P10 -->
+      <section class="card" id="rag-regressao">
+        <div class="section-head">
+          <h2 class="section-title">7. Playbook: Como Investigar um RAG que Piorou (P10)</h2>
+          <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=633" target="_blank" rel="noopener noreferrer">▶ 10:33 – 11:38</a>
+        </div>
+        <p>
+          Clique nas etapas abaixo para percorrer o fluxo completo de diagnóstico de regressão apresentado na Pergunta 10:
+        </p>
+
+        <div class="layers-layout">
+          <div class="layer-nav" role="tablist" aria-label="Etapas de investigação do RAG">
+            <button class="layer-btn active" type="button" data-layer="1">
+              <span class="layer-num">1</span>
+              <span class="layer-btn-label">Mapear o que mudou</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="2">
+              <span class="layer-num">2</span>
+              <span class="layer-btn-label">Traces + Mesmo Dataset</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="3">
+              <span class="layer-num">3</span>
+              <span class="layer-btn-label">Retrieval ou Geração?</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="4">
+              <span class="layer-num">4</span>
+              <span class="layer-btn-label">Rollback &amp; Causa Raiz</span>
+            </button>
+          </div>
+
+          <div class="layer-detail">
+            <div class="layer-pane active" data-layer-pane="1">
+              <h3>Etapa 1 — Identificar exatamente o que mudou</h3>
+              <p>Antes de chutar ajustes no prompt, liste as variáveis alteradas no deploy:</p>
+              <ul>
+                <li>Entraram <strong>novos documentos</strong> na base?</li>
+                <li>Mudou o <strong>modelo de embeddings</strong>?</li>
+                <li>Mudou a <strong>estratégia de chunking</strong>?</li>
+                <li>Mudou o <strong>modelo de geração</strong>?</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="2">
+              <h3>Etapa 2 — Inspecionar com Traces e comparar no mesmo Dataset</h3>
+              <p>Use <strong>observabilidade (traces)</strong> para inspecionar cada etapa intermediária da pipeline:</p>
+              <ul>
+                <li>Compare a versão atual com a versão anterior utilizando <strong>exatamente o mesmo dataset de avaliação</strong>.</li>
+                <li>Sem comparação controlada no mesmo conjunto de casos, não há como isolar onde ocorreu a degradação.</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="3">
+              <h3>Etapa 3 — Isolar Retrieval vs. Geração</h3>
+              <div class="diag-grid" style="margin-top:0.5rem;">
+                <details class="diag" open>
+                  <summary>Documento correto NÃO foi recuperado</summary>
+                  <p>O problema está no <strong>retrieval</strong>: investigar chunking, embeddings, busca híbrida, filtros de metadados ou reranking.</p>
+                </details>
+                <details class="diag">
+                  <summary>Documento ESTÁ no contexto, mas resposta errou</summary>
+                  <p>O problema está na <strong>geração</strong>: investigar prompt, modelo gerador, excesso de ruído no contexto ou formatação.</p>
+                </details>
+              </div>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="4">
+              <h3>Etapa 4 — Rollback e Engenharia de Software</h3>
+              <p>Se o impacto em produção for crítico, faça <strong>rollback da alteração</strong> enquanto investiga a causa raiz com calma.</p>
+              <p>O vídeo resume este processo em quatro pilares clássicos aplicados à IA: <strong>Debug</strong>, <strong>Observabilidade</strong>, <strong>Controle de versão</strong> e <strong>Teste de regressão</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8 -->
+      <section class="card" id="treino-voz-alta">
+        <div class="section-head">
+          <h2 class="section-title">8. Método de Treino Recomendado</h2>
+          <a class="ts-badge" href="https://youtu.be/4Og4D_PrTJA?t=698" target="_blank" rel="noopener noreferrer">▶ 11:38 – 12:10</a>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <strong>1. Anota as 10</strong>
+            <span>Tenha o roteiro completo das 10 perguntas e pontos-chave anotados.</span>
+          </div>
+          <div class="flow-step">
+            <strong>2. Pratica em voz alta</strong>
+            <span>Não leia apenas em silêncio — treine a fala como numa prova oral real.</span>
+          </div>
+          <div class="flow-step">
+            <strong>3. Como um questionário</strong>
+            <span>Pergunte a si mesmo em ordem variada (em português e em inglês).</span>
+          </div>
+          <div class="flow-step">
+            <strong>4. Manda bem</strong>
+            <span>Use Contexto → Problema → Solução para soar sênior e estruturado.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 9: CHECKLIST PERSISTENTE -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">9. Checklist Prático de Preparação</h2>
+          <span class="ts-badge">✅ Progresso Salvo</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 12 itens concluídos (0%)</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <h3>Domínio das 10 Perguntas + Treino Oral</h3>
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p1-rag" />
+              <span>
+                <span class="check-title">P1 — Arquitetura RAG do zero</span>
+                <span class="check-desc">Explico Ingestion e Retrieval separados + permissões, versionamento, observabilidade, citações, latência e custo.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p2-emb" />
+              <span>
+                <span class="check-title">P2 — Embeddings e Banco Vetorial</span>
+                <span class="check-desc">Justifico por requisitos do produto, considero pgvector quando já há Postgres e valido com benchmark real.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p3-topk" />
+              <span>
+                <span class="check-title">P3 — Top K e Re-ranking</span>
+                <span class="check-desc">Sei o trade-off de Top K pequeno/grande e o fluxo de recuperar 10–20 → reranker → filtrar via dataset.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p4-hitl" />
+              <span>
+                <span class="check-title">P4 — Human-in-the-loop</span>
+                <span class="check-desc">Estruturo em Contexto → Problema → Solução (interrupts + checkpoint) com autorização, idempotência e auditoria.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p5-conc" />
+              <span>
+                <span class="check-title">P5 — Threading, Multiprocessing ou Async</span>
+                <span class="check-desc">Diferencio I/O de APIs (async), bibliotecas síncronas (threads) e CPU-bound (multiprocessing) + rate limits.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p6-sec" />
+              <span>
+                <span class="check-title">P6 — Alucinações vs. Prompt Injection</span>
+                <span class="check-desc">Separo grounding/abstinência (alucinação) de dados externos não confiáveis e segurança na arquitetura (injection).</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p7-eval" />
+              <span>
+                <span class="check-title">P7 — Avaliação de Sistema RAG</span>
+                <span class="check-desc">Avalio retrieval e geração em separado usando dataset representativo + monitoramento de custo e latência.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p8-pdf" />
+              <span>
+                <span class="check-title">P8 — Extração de PDFs Complexos</span>
+                <span class="check-desc">Classifico documentos e combino OCR, multimodais e parsers de tabelas, preservando metadados e validando.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p9-prod" />
+              <span>
+                <span class="check-title">P9 — Agentes em Produção</span>
+                <span class="check-desc">Questiono workflow determinístico vs. agente; defino estado, memória, encerramento, timeouts, retries e limites.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="p10-debug" />
+              <span>
+                <span class="check-title">P10 — Debug de RAG que Piorou</span>
+                <span class="check-desc">Mapeio mudanças, uso traces no mesmo dataset, isolo retrieval vs. geração e faço rollback se necessário.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="treino-voz" />
+              <span>
+                <span class="check-title">Treino em voz alta (PT-BR)</span>
+                <span class="check-desc">Respondi todas as 10 perguntas em voz alta sem consultar o gabarito.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="treino-en" />
+              <span>
+                <span class="check-title">Treino em voz alta (Inglês)</span>
+                <span class="check-desc">Consigo explicar os mesmos conceitos com clareza técnica em inglês.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 10: ANÁLISE CRÍTICA -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">10. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Alta aderência a entrevistas reais:</strong> foca em critérios de produção (multi-tenancy, idempotência, regressão, segurança arquitetural) em vez de demos rasas.</li>
+              <li><strong>Padrão de resposta claro:</strong> <em>Contexto → Problema → Solução</em> dá estrutura imediata para provas orais.</li>
+              <li><strong>Pragmatismo técnico:</strong> recomenda <code>pgvector</code> quando Postgres já resolve e questiona se um agente é mesmo necessário antes de adotá-lo.</li>
+              <li><strong>Ponte com Engenharia de Software:</strong> conecta Python async/threads/multiprocessing, traces, versionamento e rollback ao universo de IA.</li>
+            </ul>
+          </div>
+          <div class="crit-box cons">
+            <h3>Lacunas, Viés e Trade-offs</h3>
+            <ul>
+              <li><strong>Formato resumido (sem código):</strong> 10 tópicos em 12 min deixam de fora métricas específicas de retrieval/geração (na P7 o áudio corta nas métricas), bibliotecas de PDF ou schemas de eval.</li>
+              <li><strong>Segurança e evals em alto nível:</strong> não aprofunda ataques indiretos de injection nem desenho de <em>golden datasets</em> sem viés.</li>
+              <li><strong>Viés de stack e funil comercial:</strong> cita LangGraph diretamente e alterna com CTAs para mentoria, livro e guia de Harness Engineering.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote">
+          <strong>Veredito:</strong> Excelente roteiro de revisão rápida e simulado oral para engenheiros de software migrando ou mirando vagas de AI Engineer. Use como mapa de diagnóstico para aprofundar cada ponto na prática.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 11: REFERÊNCIAS -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">11. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/4Og4D_PrTJA" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>Você passaria numa entrevista de AI Engineer? — Lucas Albuquerque</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/harness" target="_blank" rel="noopener noreferrer">
+            <strong>Tutorial de Harness Engineering</strong>
+            <span>Guia interativo citado na descrição e no vídeo (devsmafia.com/harness)</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=4Og4D_PrTJA" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria Devs Mafia</strong>
+            <span>Programa de preparação para entrevistas citado no vídeo</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram — @lucasadvice</strong>
+            <span>Perfil do autor listado na descrição do vídeo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição, metadados e slides do vídeo.</span>
+    <span>Arquivo complementar: <code>voce-passaria-numa-entrevista-de-ai-engineer.md</code></span>
+  </footer>
+
+  <!-- Lightbox Modal para os frames reais -->
+  <div class="lightbox" id="frameLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <div class="lightbox-title-wrap">
+          <h3 class="lightbox-title" id="lbTitle">Captura do vídeo</h3>
+          <span class="lightbox-counter" id="lbCounter">1 / 8</span>
+        </div>
+        <button class="lightbox-close" id="lbClose" type="button" aria-label="Fechar visualizador">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <p class="lightbox-caption" id="lbCaption"></p>
+        <div class="lightbox-nav">
+          <a class="ts-badge" id="lbYtLink" href="https://youtu.be/4Og4D_PrTJA" target="_blank" rel="noopener noreferrer">▶ 00:00 no YouTube</a>
+          <button class="btn-ghost" id="lbPrev" type="button">← Anterior</button>
+          <button class="btn-ghost" id="lbNext" type="button">Próximo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "voce_passaria_numa_entrevista_de_ai_engineer_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Interactive 10 Questions Explorer & Oral Exam Mode
+      var qCards = Array.prototype.slice.call(document.querySelectorAll(".q-card"));
+      var filterPills = document.querySelectorAll("[data-q-filter]");
+      var qSearch = document.getElementById("qSearch");
+      var collapseAllBtn = document.getElementById("collapseAllQ");
+      var expandAllBtn = document.getElementById("expandAllQ");
+      var activeCat = "all";
+
+      function filterQuestions() {
+        var term = (qSearch ? qSearch.value : "").trim().toLowerCase();
+        qCards.forEach(function (card) {
+          var catMatch = activeCat === "all" || card.dataset.qCat === activeCat;
+          var text = (card.textContent + " " + (card.dataset.qText || "")).toLowerCase();
+          var termMatch = !term || text.indexOf(term) !== -1;
+          card.classList.toggle("is-hidden", !(catMatch && termMatch));
+        });
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          activeCat = pill.dataset.qFilter;
+          filterPills.forEach(function (p) {
+            p.setAttribute("aria-pressed", String(p.dataset.qFilter === activeCat));
+          });
+          filterQuestions();
+        });
+      });
+
+      if (qSearch) {
+        qSearch.addEventListener("input", filterQuestions);
+      }
+
+      function setCardOpen(card, open) {
+        var body = card.querySelector(".q-body");
+        var btn = card.querySelector(".q-toggle-btn");
+        if (!body || !btn) return;
+        body.classList.toggle("collapsed", !open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Ocultar" : "Revelar resposta";
+      }
+
+      qCards.forEach(function (card) {
+        var head = card.querySelector(".q-card-head");
+        var btn = card.querySelector(".q-toggle-btn");
+        var body = card.querySelector(".q-body");
+        if (!head || !btn || !body) return;
+
+        head.addEventListener("click", function (e) {
+          if (e.target.closest("a")) return;
+          var isOpen = !body.classList.contains("collapsed");
+          setCardOpen(card, !isOpen);
+        });
+      });
+
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener("click", function () {
+          qCards.forEach(function (card) { setCardOpen(card, false); });
+        });
+      }
+
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener("click", function () {
+          qCards.forEach(function (card) { setCardOpen(card, true); });
+        });
+      }
+
+      // 5. Comparative Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", String(b.dataset.tab === target));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.panel === target);
+          });
+        });
+      });
+
+      // 6. RAG Regression Playbook Explorer
+      var layerBtns = document.querySelectorAll(".layer-btn");
+      var layerPanes = document.querySelectorAll(".layer-pane");
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.layer;
+          layerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.layer === id);
+          });
+          layerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.layerPane === id);
+          });
+        });
+      });
+
+      // 7. Persistent Checklist
+      var CHECK_KEY = "voce_passaria_numa_entrevista_de_ai_engineer_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+
+      // 8. Lightbox Modal for Video Frames
+      var FRAMES_DATA = [
+        {
+          src: "frames/01-ingestion-e-retrieval.png",
+          title: "P1 · Ingestion e Retrieval",
+          ts: "02:00",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=120",
+          caption: "Ingestion e Retrieval: extração, chunking, embeddings, busca híbrida e reranking."
+        },
+        {
+          src: "frames/02-top-k-e-reranking.png",
+          title: "P3 · Estratégia de Top K",
+          ts: "04:15",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=255",
+          caption: "Estratégia de Top K: recuperar 10–20 candidatos, aplicar re-ranker e manter os melhores."
+        },
+        {
+          src: "frames/03-agente-pausa-aprova-retoma.png",
+          title: "P4 · Human-in-the-Loop",
+          ts: "04:45",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=285",
+          caption: "Agentes em produção: pausa, aprovação humana e retomada (Interrupt + Checkpoint)."
+        },
+        {
+          src: "frames/04-grounding-e-prompt-injection.png",
+          title: "P6 · Grounding & Prompt Injection",
+          ts: "06:55",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=415",
+          caption: "Segurança: Grounding contra alucinações e proteção arquitetural contra Prompt Injection."
+        },
+        {
+          src: "frames/05-dataset-de-avaliacao.png",
+          title: "P7 · Dataset de Avaliação (Evals)",
+          ts: "08:15",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=495",
+          caption: "Avaliação (Evals): dataset representativo e medição de Retrieval (MRR, Recall@K, Precision@K) e Geração."
+        },
+        {
+          src: "frames/06-parsing-pdfs-complexos.png",
+          title: "P8 · Parsing de PDFs Complexos",
+          ts: "09:00",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=540",
+          caption: "PDFs complexos: classificação do documento, OCR, modelos multimodais e extratores de tabelas."
+        },
+        {
+          src: "frames/07-desenho-do-agente.png",
+          title: "P9 · Desenho do Agente em Produção",
+          ts: "09:30",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=570",
+          caption: "Anatomia do agente: instruções, ferramentas, estado, contexto, memória e decisão vs. workflow."
+        },
+        {
+          src: "frames/08-debug-rag-traces.png",
+          title: "P10 · Debug de RAG com Traces",
+          ts: "10:45",
+          yt: "https://youtu.be/4Og4D_PrTJA?t=645",
+          caption: "Investigando RAG que piorou: identificar o que mudou e comparar traces com a versão anterior."
+        }
+      ];
+
+      var lb = document.getElementById("frameLightbox");
+      var lbImg = document.getElementById("lbImg");
+      var lbTitle = document.getElementById("lbTitle");
+      var lbCounter = document.getElementById("lbCounter");
+      var lbCaption = document.getElementById("lbCaption");
+      var lbYtLink = document.getElementById("lbYtLink");
+      var lbClose = document.getElementById("lbClose");
+      var lbPrev = document.getElementById("lbPrev");
+      var lbNext = document.getElementById("lbNext");
+      var lbIndex = 0;
+      var lbTrigger = null;
+
+      function renderLightbox(index) {
+        if (!FRAMES_DATA.length) return;
+        lbIndex = (index + FRAMES_DATA.length) % FRAMES_DATA.length;
+        var item = FRAMES_DATA[lbIndex];
+        lbImg.src = item.src;
+        lbImg.alt = item.title + " — " + item.caption;
+        lbTitle.textContent = item.title;
+        lbCounter.textContent = (lbIndex + 1) + " / " + FRAMES_DATA.length;
+        lbCaption.textContent = item.caption;
+        lbYtLink.href = item.yt;
+        lbYtLink.textContent = "▶ " + item.ts + " no YouTube";
+      }
+
+      function openLightbox(index, triggerEl) {
+        if (!lb) return;
+        lbTrigger = triggerEl || document.activeElement;
+        renderLightbox(index);
+        lb.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (lbClose) lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lb || lb.hidden) return;
+        lb.hidden = true;
+        document.body.style.overflow = "";
+        if (lbTrigger && typeof lbTrigger.focus === "function") {
+          lbTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-open-frame]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-open-frame"), 10);
+          if (!isNaN(idx)) openLightbox(idx, btn);
+        });
+      });
+
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbPrev) lbPrev.addEventListener("click", function () { renderLightbox(lbIndex - 1); });
+      if (lbNext) lbNext.addEventListener("click", function () { renderLightbox(lbIndex + 1); });
+
+      if (lb) {
+        lb.addEventListener("click", function (e) {
+          if (e.target === lb) closeLightbox();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (!lb || lb.hidden) return;
+        if (e.key === "Escape") {
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          renderLightbox(lbIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          renderLightbox(lbIndex + 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

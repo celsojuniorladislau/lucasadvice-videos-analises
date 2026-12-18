@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como uma startup gringa entrevista devs para uma vaga em dólar — Documentação Completa</title>
+  <script>
+    (function () {
+      var THEME_KEY = "como_startup_gringa_entrevista_devs_em_dolar_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.38rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote-cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Grid cards */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .tag-warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Pipeline steps */
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: stretch;
+      margin: 0.85rem 0;
+    }
+
+    .flow-step {
+      flex: 1 1 140px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      position: relative;
+    }
+
+    .flow-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .flow-step span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Interactive 5-Stage Explorer */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Diagnostic Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .duo-grid,
+      .split-grid,
+      .layers-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">USD</span>
+        <span>Entrevista Startup Gringa</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/k2m1UTMcSm0" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <h2 class="sidebar-title">Navegação</h2>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral e Mapa das 5 Etapas</a></li>
+        <li><a href="#direta-vs-consultoria">2. Contratação Direta vs. Consultoria</a></li>
+        <li><a href="#code-challenge">3. Etapa 1: Code Challenge (Harness)</a></li>
+        <li><a href="#revisao-desafio">4. Etapa 2: Revisão e Live Refactor</a></li>
+        <li><a href="#system-design">5. Etapa 3: System Design (5 Casos)</a></li>
+        <li><a href="#domain-knowledge">6. Etapa 4: Domain Knowledge</a></li>
+        <li><a href="#fluxo-ia">7. Etapa 5: Fluxo com IA no Dia a Dia</a></li>
+        <li><a href="#cultura-ia">8. Cultura de IA e No-Code</a></li>
+        <li><a href="#checklist">9. Checklist de Preparação</a></li>
+        <li><a href="#analise-critica">10. Análise Crítica</a></li>
+        <li><a href="#referencias">11. Referências e Links</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Checklist de Preparação</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <header class="hero">
+        <span class="eyebrow">Playbook de Entrevista • Contratação Direta em Dólar</span>
+        <h1>Como uma startup gringa entrevista devs para uma vaga em dólar</h1>
+        <p class="hero-sub">
+          Mapeamento completo das 5 etapas técnicas de processos seletivos em startups internacionais com contratação direta: do <em>Code Challenge</em> com Harness Engineering ao fluxo real de agentes no SDLC.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicado em</span>
+            <span class="meta-value">06/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">07m59s (479s)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Escopo</span>
+            <span class="meta-value">5 Etapas Técnicas</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO 1 -->
+      <section class="card" id="visao-geral">
+        <div class="section-head">
+          <h2 class="section-title">1. Visão Geral e Mapa Interativo das 5 Etapas</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=0" target="_blank" rel="noopener noreferrer">▶ 00:00</a>
+        </div>
+        <p>
+          O processo seletivo para trabalhar em uma startup internacional com <strong>contratação direta</strong> normalmente envolve <strong>cinco etapas técnicas</strong>. Embora o <em>Code Challenge</em> e a <em>Revisão</em> aconteçam sempre em sequência, <em>System Design</em> e <em>Domain Knowledge</em> podem mudar de ordem (muitas vezes <em>Domain Knowledge</em> aparece logo no início).
+        </p>
+
+        <div class="layers-layout">
+          <div class="layer-nav" role="tablist" aria-label="Etapas do processo seletivo">
+            <button class="layer-btn active" type="button" data-layer="1">
+              <span class="layer-num">1</span>
+              <span class="layer-btn-label">Code Challenge (Harness)</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="2">
+              <span class="layer-num">2</span>
+              <span class="layer-btn-label">Revisão + Ao Vivo</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="3">
+              <span class="layer-num">3</span>
+              <span class="layer-btn-label">System Design</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="4">
+              <span class="layer-num">4</span>
+              <span class="layer-btn-label">Domain Knowledge</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="5">
+              <span class="layer-num">5</span>
+              <span class="layer-btn-label">Fluxo com IA (SDLC)</span>
+            </button>
+          </div>
+
+          <div class="layer-detail">
+            <div class="layer-pane active" data-layer-pane="1">
+              <h3>Etapa 1 — Code Challenge: Exercício de Harness</h3>
+              <p>Desafio prático para construir uma aplicação (normalmente com <strong>AI Agents</strong> e <strong>LangChain</strong>). O segredo está na pegadinha: nem tudo deve ir para o agente — casos determinísticos devem ser roteados para uma <strong>camada determinística</strong>.</p>
+              <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=42" target="_blank" rel="noopener noreferrer">▶ 00:42 – 01:46</a>
+            </div>
+            <div class="layer-pane" data-layer-pane="2">
+              <h3>Etapa 2 — Revisão do Code Challenge</h3>
+              <p>Você explica <strong>como</strong> implementou o harness e <strong>o quê</strong> foi construído (ex.: OpenRouter, modelo X, reranking). Na maioria das vezes pedem uma implementação ou refatoração ao vivo <strong>com uso de IA</strong>, sem codar manualmente.</p>
+              <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=106" target="_blank" rel="noopener noreferrer">▶ 01:46 – 02:46</a>
+            </div>
+            <div class="layer-pane" data-layer-pane="3">
+              <h3>Etapa 3 — System Design</h3>
+              <p>Etapa considerada uma "armadilha" se você não treinar antes. O autor recomenda desenhar <strong>5 sistemas clássicos</strong> (Streaming, E-commerce, Encurtador de URL, Stories do Instagram e System Design de IA) usando uma IA para revisar seus desenhos.</p>
+              <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=166" target="_blank" rel="noopener noreferrer">▶ 02:46 – 04:02</a>
+            </div>
+            <div class="layer-pane" data-layer-pane="4">
+              <h3>Etapa 4 — Domain Knowledge</h3>
+              <p>Avalia o quanto você entende do negócio da sua empresa atual. Regra de ouro: comece pelo <strong>problema resolvido e KPIs</strong> (não pela tecnologia) e depois conecte com <strong>3 projetos de IA</strong> aplicados ao seu contexto atual.</p>
+              <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=242" target="_blank" rel="noopener noreferrer">▶ 04:02 – 05:38</a>
+            </div>
+            <div class="layer-pane" data-layer-pane="5">
+              <h3>Etapa 5 — Fluxo de Desenvolvimento com IA</h3>
+              <p>Avalia como você usa IA no dia a dia do time (SDLC): resolução automatizada de bugs (ex.: Sentry → Slack → Linear → Devin → PR → CodeRabbit), implementação de features na pipeline e estratégia de <strong>QA</strong>.</p>
+              <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=338" target="_blank" rel="noopener noreferrer">▶ 05:38 – 06:53</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2 -->
+      <section class="card" id="direta-vs-consultoria">
+        <div class="section-head">
+          <h2 class="section-title">2. Contratação Direta vs. Consultoria</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=0" target="_blank" rel="noopener noreferrer">▶ 00:00 – 00:42</a>
+        </div>
+        <p>
+          O vídeo foca exclusivamente em empresas com <strong>contratação direta</strong>, evitando o modelo de consultoria.
+        </p>
+
+        <div class="duo-grid">
+          <div class="mini-card">
+            <span class="tag tag-bad">Consultoria</span>
+            <h4>Processo duplicado e maçante</h4>
+            <p>Você passa por toda a seleção dentro da consultoria e, depois, precisa refazer o processo seletivo inteiro com a empresa cliente.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">Contratação Direta</span>
+            <h4>Foco do vídeo (5 etapas)</h4>
+            <p>Se você já passou em consultorias internacionais exigentes, provavelmente já tem nível técnico para ir direto para o contrato direto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3 -->
+      <section class="card" id="code-challenge">
+        <div class="section-head">
+          <h2 class="section-title">3. Etapa 1 — Code Challenge: Exercício de Harness</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=42" target="_blank" rel="noopener noreferrer">▶ 00:42 – 01:46</a>
+        </div>
+        <p>
+          O <em>Code Challenge</em> moderno das startups gringas é um <strong>exercício de Harness Engineering</strong>. Em vez de escrever todo o código manualmente, espera-se que você estruture um ambiente onde agentes produzam uma aplicação funcional e confiável (geralmente com <strong>AI Agents</strong> e <strong>LangChain</strong>).
+        </p>
+
+        <div class="quote warn">
+          <strong>A pegadinha clássica ("Nem tudo é agente"):</strong> os avaliadores costumam colocar um caso de teste que uma <strong>camada determinística</strong> resolveria diretamente. Você precisa criar um <em>workflow</em> que decide quando seguir pela camada determinística e quando acionar o agente de IA.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Abordagem</th>
+                <th>Expectativa da startup</th>
+                <th>Recursos citados para aprender</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Escrever código na mão</strong></td>
+                <td>❌ Ninguém está esperando isso no desafio.</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Exercício de Harness</strong></td>
+                <td>✅ Workflow híbrido (camada determinística + agente).</td>
+                <td>
+                  1. Livro (<code>devsmafia.com/livros</code>)<br />
+                  2. Tutorial interativo construindo um SaaS (<code>devsmafia.com/harness</code>)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4 -->
+      <section class="card" id="revisao-desafio">
+        <div class="section-head">
+          <h2 class="section-title">4. Etapa 2 — Revisão do Code Challenge e Implementação ao Vivo</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=106" target="_blank" rel="noopener noreferrer">▶ 01:46 – 02:46</a>
+        </div>
+        <p>
+          Não basta gerar o código com IA e entregar: na etapa seguinte você precisa <strong>explicar tudo que foi implementado</strong> e realizar uma alteração ao vivo.
+        </p>
+
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-info">1. Como implementou</span>
+            <h4>O seu Harness</h4>
+            <p>Explique o fluxo usado com agentes/IA para construir, testar e validar a aplicação entregue.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">2. O que foi feito</span>
+            <h4>Arquitetura e Stack</h4>
+            <p>Detalhe decisões reais: uso de <strong>OpenRouter</strong>, escolha do <strong>modelo X</strong>, estratégia de <strong>reranking</strong> e demais camadas.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">3. Ao vivo</span>
+            <h4>Refactor sem codar na mão</h4>
+            <p>Pedem para implementar ou refatorar algo na hora — na grande maioria das vezes permitindo IA, pois é assim que você trabalha no dia a dia.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5 -->
+      <section class="card" id="system-design">
+        <div class="section-head">
+          <h2 class="section-title">5. Etapa 3 — System Design: Os 5 Casos Clássicos</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=166" target="_blank" rel="noopener noreferrer">▶ 02:46 – 04:02</a>
+        </div>
+        <p>
+          Lucas alerta que o <strong>System Design</strong> costuma ser uma <strong>armadilha</strong>. A recomendação prática é desenhar cinco sistemas essenciais e usar uma IA para ajudar a revisar os desenhos (ou, para mentorados, treinar na plataforma da Devs Mafia com casos reais).
+        </p>
+
+        <div class="diag-grid">
+          <details class="diag" open>
+            <summary>1. Plataforma de Streaming</summary>
+            <p>Indicado no vídeo especificamente para aprender a lidar com problemas de transmissão e fluxo contínuo de dados/mídia.</p>
+          </details>
+          <details class="diag">
+            <summary>2. E-commerce</summary>
+            <p>Caso clássico para treinar modelagem de catálogo, consistência de estoque, pedidos e fluxos transacionais.</p>
+          </details>
+          <details class="diag">
+            <summary>3. Encurtador de URL</summary>
+            <p>Destacado pelo autor como um problema clássico que <em>"cai muito, muito, muito"</em> em entrevistas técnicas.</p>
+          </details>
+          <details class="diag">
+            <summary>4. Stories do Instagram</summary>
+            <p>Outro problema clássico recorrente citado para exercitar leitura em alta escala, expiração de conteúdo e entrega de feed.</p>
+          </details>
+          <details class="diag">
+            <summary>5. System Design de IA</summary>
+            <p>Listado nos slides da etapa (03:15) como um dos cinco desenhos fundamentais para vagas atuais em startups.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6 -->
+      <section class="card" id="domain-knowledge">
+        <div class="section-head">
+          <h2 class="section-title">6. Etapa 4 — Domain Knowledge e a Estratégia dos 3 Projetos</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=242" target="_blank" rel="noopener noreferrer">▶ 04:02 – 05:38</a>
+        </div>
+        <p>
+          Essa etapa mede o quanto você entende o <strong>negócio da empresa em que trabalha hoje</strong> — e muitas vezes aparece logo no começo do processo seletivo.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Estratégias de Domain Knowledge">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="como-responder">Como Responder</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="perfis-empresa">2 Perfis de Empresa (+90%)</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tres-projetos">Tática dos 3 Projetos</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="como-responder">
+          <p><strong>Erro comum:</strong> começar falando de tecnologia/stack.</p>
+          <p><strong>Sequência correta:</strong></p>
+          <ol>
+            <li>Explique <strong>o que a empresa resolve</strong> e quais são os <strong>KPIs</strong> do negócio;</li>
+            <li>Só depois <strong>puxe a conversa para IA</strong> aplicada a esses resultados.</li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" data-panel="perfis-empresa">
+          <p>Segundo o autor, mais de 90% das entrevistas dos mentorados se encaixam em um de dois cenários:</p>
+          <ul>
+            <li><strong>Já tem camada de IA:</strong> startup que levantou <em>funding</em> para AI app e busca quem já colocou IA em produção.</li>
+            <li><strong>Não tem nada de IA:</strong> empresa que está trazendo profissionais com domínio de IA para estruturar essa frente.</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" data-panel="tres-projetos">
+          <p>Se você ainda não colocou IA em produção no trabalho atual, não chegue de mãos vazias:</p>
+          <ul>
+            <li>Defina e construa <strong>3 projetos</strong> com uma stack elegante voltados para a <strong>empresa em que você trabalha hoje</strong>;</li>
+            <li>Prepare-se para explicar arquitetura, contexto de negócio e impacto desses 3 projetos na entrevista.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 7 -->
+      <section class="card" id="fluxo-ia">
+        <div class="section-head">
+          <h2 class="section-title">7. Etapa 5 — Fluxo de Desenvolvimento com IA no Dia a Dia</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=338" target="_blank" rel="noopener noreferrer">▶ 05:38 – 06:53</a>
+        </div>
+        <p>
+          Aqui a startup não quer saber do <em>Harness</em> do produto, mas de <strong>como você usa IA no seu fluxo de engenharia (SDLC)</strong>. Explore os dois fluxos mostrados no vídeo:
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Fluxos de desenvolvimento com IA">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="fluxo-bugs">Fluxo de Bugs (Caso Hubble)</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="fluxo-features">Fluxo de Implementação &amp; QA</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="fluxo-bugs">
+          <div class="flow-row">
+            <div class="flow-step">
+              <span class="flow-step-num">01</span>
+              <strong>Bug no Sentry</strong>
+              <span>Notificação automática chega no <strong>Slack</strong>.</span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">02</span>
+              <strong>Ticket no Linear</strong>
+              <span>Issue criada automaticamente no Linear (ou Trello).</span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">03</span>
+              <strong>Responsável: Devin</strong>
+              <span>Já usaram Cursor; hoje atribuem direto ao <strong>Devin</strong>.</span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">04</span>
+              <strong>Devin abre o PR</strong>
+              <span>O agente investiga e abre o Pull Request com a correção.</span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">05</span>
+              <strong>Review com IA</strong>
+              <span>Revisão automatizada com <strong>CodeRabbit</strong> (ou Devin).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="fluxo-features">
+          <div class="flow-row">
+            <div class="flow-step">
+              <span class="flow-step-num">01</span>
+              <strong>Escreve a task</strong>
+              <span>Especificação clara do que precisa ser construído.</span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">02</span>
+              <strong>Põe na pipeline</strong>
+              <span>Enfileira a tarefa no fluxo de trabalho do time.</span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">03</span>
+              <strong>Agente desenvolve</strong>
+              <span>O agente associado executa a implementação.</span>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">04</span>
+              <strong>E o QA?</strong>
+              <span>Entrevistadores testam como você garante qualidade (QA) nesse ciclo.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8 -->
+      <section class="card" id="cultura-ia">
+        <div class="section-head">
+          <h2 class="section-title">8. Cultura de IA, No-Code e o Papel do Dev</h2>
+          <a class="ts-badge" href="https://youtu.be/k2m1UTMcSm0?t=413" target="_blank" rel="noopener noreferrer">▶ 06:53 – 07:59</a>
+        </div>
+        <p>
+          No encerramento, Lucas destaca que as empresas procuram profissionais verdadeiramente <strong>obcecados por IA</strong> para levar essa cultura para dentro dos times:
+        </p>
+        <ul>
+          <li><strong>Além do código ("Hard" + "No-code"):</strong> pense também em automações e ferramentas <em>no-code</em> no dia a dia.</li>
+          <li><strong>Domínio básico de ferramentas:</strong> o autor comenta que frequentemente precisa ensinar devs na mentoria até a conectar o <strong>Claude no Google Chrome</strong> ao atualizar o LinkedIn.</li>
+          <li><strong>Protagonismo técnico:</strong> desenvolvedores devem ser a <strong>referência</strong> em levar IA para as empresas, e não ficar atrás.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 9 -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">9. Checklist Prático de Preparação</h2>
+          <span class="ts-badge">🛠 Plano de Ação</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 9 itens concluídos</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-direta" />
+              <span>
+                <span class="check-title">1. Focar em vagas de contratação direta</span>
+                <span class="check-desc">Evitar processos duplicados de consultoria quando você já tem base para contrato direto.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-harness" />
+              <span>
+                <span class="check-title">2. Construir exercício de Harness (Agente + Determinístico)</span>
+                <span class="check-desc">Treinar workflows híbridos (ex.: LangChain + regras determinísticas) sem depender de código manual.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-revisao" />
+              <span>
+                <span class="check-title">3. Preparar defesa da arquitetura entregue</span>
+                <span class="check-desc">Saber explicar roteamento de modelos (ex.: OpenRouter), escolha de modelo, reranking e seu workflow.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-live" />
+              <span>
+                <span class="check-title">4. Treinar refatoração ao vivo assistida por IA</span>
+                <span class="check-desc">Praticar adicionar funcionalidades e refatorar em tempo real usando seu ambiente com IA.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-sysdesign" />
+              <span>
+                <span class="check-title">5. Desenhar os 5 casos de System Design</span>
+                <span class="check-desc">Streaming, E-commerce, Encurtador de URL, Stories do Instagram e System Design de IA.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-domain" />
+              <span>
+                <span class="check-title">6. Estruturar pitch de Domain Knowledge (Negócio → KPIs → IA)</span>
+                <span class="check-desc">Explicar primeiro o problema que sua empresa atual resolve e seus indicadores antes de falar de tech.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-3proj" />
+              <span>
+                <span class="check-title">7. Ter 3 projetos com IA aplicados ao negócio atual</span>
+                <span class="check-desc">Construir 3 soluções com stack elegante no contexto da sua empresa atual para apresentar.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-sdlc" />
+              <span>
+                <span class="check-title">8. Documentar fluxo SDLC com IA + QA</span>
+                <span class="check-desc">Fluxo de bugs/features com observabilidade, ticket, agente de PR, code review automatizado e QA.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prep-cultura" />
+              <span>
+                <span class="check-title">9. Praticar cultura de IA (Hard + No-Code)</span>
+                <span class="check-desc">Dominar integrações diárias (ex.: Claude no Chrome) e automações no-code para liderar adoção no time.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 10 -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">10. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Mapa claro das 5 etapas:</strong> organiza de forma objetiva o que startups gringas realmente cobram além do algoritmo tradicional.</li>
+              <li><strong>Critério de arquitetura ("Nem tudo é agente"):</strong> destaca o valor de combinar camada determinística com agentes em vez de jogar tudo para LLM.</li>
+              <li><strong>Ordem correta em Domain Knowledge:</strong> ensinar a começar por problema e KPIs antes de tecnologia é um diferencial prático enorme.</li>
+              <li><strong>Pipeline real de SDLC:</strong> o exemplo <em>Sentry → Slack → Linear → Devin → PR → CodeRabbit</em> torna palpável o uso de IA em produção.</li>
+            </ul>
+          </div>
+
+          <div class="crit-box cons">
+            <h3>Lacunas, Viés e Trade-offs</h3>
+            <ul>
+              <li><strong>Recorte específico ("AI-native startups"):</strong> empresas internacionais mais tradicionais ou reguladas ainda aplicam <em>live coding</em> manual e algoritmos clássicos.</li>
+              <li><strong>Custo e governança omitidos:</strong> pipelines com agentes autônomos (Devin, CodeRabbit) exigem controle de custo, segurança e supervisão humana para evitar PRs ruidosos.</li>
+              <li><strong>QA pouco detalhado:</strong> levanta a pergunta essencial (<em>"E o QA?"</em>), mas não aprofunda estratégias de testes ou <em>evals</em>.</li>
+              <li><strong>Direcionamento comercial:</strong> parte do aprofundamento (plataforma de System Design, livro, mentoria) remete a produtos da Devs Mafia.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>Veredito:</strong> Guia direto e pragmático (8 min) para alinhar sua preparação ao que startups gringas <em>AI-first</em> exigem hoje. Funciona muito bem como checklist estratégico, desde que combinado com prática real de System Design, fundamentos de QA/evals e inglês técnico.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 11 -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">11. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/k2m1UTMcSm0" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>Como uma startup gringa entrevista devs para uma vaga em dólar — Lucas Albuquerque</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/harness" target="_blank" rel="noopener noreferrer">
+            <strong>Tutorial de Harness Engineering</strong>
+            <span>Tutorial interativo citado na descrição: devsmafia.com/harness</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=k2m1UTMcSm0" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria Devs Mafia</strong>
+            <span>Link oficial da mentoria e plataforma de System Design para mentorados</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram — @lucasadvice</strong>
+            <span>Perfil do autor citado na descrição do vídeo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição, descrição e slides do vídeo.</span>
+    <span>Arquivo complementar: <code>como-startup-gringa-entrevista-devs-em-dolar.md</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "como_startup_gringa_entrevista_devs_em_dolar_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Scoped Interactive Tabs (per section card)
+      var tabGroups = document.querySelectorAll(".tabs");
+      tabGroups.forEach(function (group) {
+        var container = group.parentElement;
+        var btns = group.querySelectorAll(".tab-btn");
+        var panels = container.querySelectorAll(".tab-panel");
+        btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = btn.dataset.tab;
+            btns.forEach(function (b) {
+              b.setAttribute("aria-selected", String(b.dataset.tab === target));
+            });
+            panels.forEach(function (p) {
+              p.classList.toggle("active", p.dataset.panel === target);
+            });
+          });
+        });
+      });
+
+      // 5. 5-Stage Process Interactive Explorer
+      var layerBtns = document.querySelectorAll(".layer-btn");
+      var layerPanes = document.querySelectorAll(".layer-pane");
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.layer;
+          layerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.layer === id);
+          });
+          layerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.layerPane === id);
+          });
+        });
+      });
+
+      // 6. Persistent Checklist
+      var CHECK_KEY = "como_startup_gringa_entrevista_devs_em_dolar_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

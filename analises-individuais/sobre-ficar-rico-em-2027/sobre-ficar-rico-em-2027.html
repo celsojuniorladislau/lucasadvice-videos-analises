@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre ficar rico em 2027 — Documentação Completa do Vídeo</title>
+  <script>
+    (function () {
+      var THEME_KEY = "sobre_ficar_rico_em_2027_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.34rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-tint);
+    }
+
+    .quote-cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 3-col grid */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .tag-warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Interactive 5-Step Funnel Explorer */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Diagnostic Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .layers-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">R27</span>
+        <span>Sobre ficar rico em 2027</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/89yzBuSRXoo" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <h2 class="sidebar-title">Capítulos &amp; Seções</h2>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral e Tese</a></li>
+        <li><a href="#cap-1">2. Como ficar rico em 2027</a></li>
+        <li><a href="#cap-2">3. Vários empregos batido</a></li>
+        <li><a href="#cap-3">4. Empreender</a></li>
+        <li><a href="#cap-4">5. Venture Capital</a></li>
+        <li><a href="#cap-5">6. Nichos "chatos"</a></li>
+        <li><a href="#cap-6">7. Sem "IA no WhatsApp"</a></li>
+        <li><a href="#cap-7">8. Caso das farmácias</a></li>
+        <li><a href="#cap-8">9. Nunca valide de graça</a></li>
+        <li><a href="#cap-9">10. 3–4 primeiros clientes</a></li>
+        <li><a href="#cap-10">11. Depoimentos &amp; Conteúdo</a></li>
+        <li><a href="#cap-11">12. Venda com prova</a></li>
+        <li><a href="#cap-12">13. Encerramento</a></li>
+        <li><a href="#checklist">14. Checklist Acionável</a></li>
+        <li><a href="#analise-critica">15. Análise Crítica</a></li>
+        <li><a href="#referencias">16. Referências</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Progresso do Checklist</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <header class="hero">
+        <span class="eyebrow">DOCUMENTAÇÃO COMPLETA · 12 CAPÍTULOS</span>
+        <h1>Sobre ficar rico em 2027</h1>
+        <p class="hero-sub">
+          Por que acumular múltiplos empregos está saturado e como desenvolvedores podem construir riqueza criando soluções com IA para nichos "chatos", validando com pagamento desde o primeiro dia e escalando via cases reais.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicado em</span>
+            <span class="meta-value">02/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">08m51s (531s)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Formato Visual</span>
+            <span class="meta-value">Talking head (sem slides)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. VISÃO GERAL -->
+      <section class="card" id="visao-geral">
+        <div class="section-head">
+          <h2 class="section-title">1. Visão Geral e Tese Central</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo" target="_blank" rel="noopener noreferrer">▶ 08:51 completo</a>
+        </div>
+        <p>
+          O vídeo contrasta o modelo clássico de alavancagem financeira de desenvolvedores — acumular vários empregos remotos — com a estratégia que o autor enxerga para 2027: <strong>empreender em nichos tradicionais ("chatos" / <em>boring</em>) usando IA</strong>, com validação paga imediata e construção de autoridade por meio de cases.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Comparação de caminhos para 2027">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="overemployment">1. Múltiplos Empregos</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="bolha">2. Bolha de Feed Tech</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="nichos">3. Nicho "Chato" + IA</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="overemployment">
+          <span class="tag tag-warn">Caminho tradicional · Saturado</span>
+          <h4>Overemployment (vários empregos em dólar)</h4>
+          <p>
+            Funciona para alguns devs (inclusive mentorados que ganham em dólar morando no Brasil), mas está <strong>extremamente batido</strong>. Empresas americanas estão reagindo abrindo escritórios presenciais no Brasil para barrar a prática.
+          </p>
+        </div>
+        <div class="tab-panel" data-panel="bolha">
+          <span class="tag tag-bad">Armadilha comum · Alta concorrência</span>
+          <h4>Mais um "IA no WhatsApp" ou produto para devs</h4>
+          <p>
+            Quem passa o dia olhando apenas LinkedIn e Instagram abre o <code>Claude Code</code> e cria a mesma solução que dezenas de empresas já vendem (atendimento com IA no WhatsApp, links patrocinados, ferramentas para outros devs).
+          </p>
+        </div>
+        <div class="tab-panel" data-panel="nichos">
+          <span class="tag tag-good">Tese central para 2027</span>
+          <h4>Soluções com IA para nichos "boring"</h4>
+          <p>
+            Olhar para setores que ninguém quer olhar (farmácias, cabeleireiros, negócios locais), conversar com quem opera lá, <strong>cobrar desde o primeiro cliente</strong>, estabilizar 3–4 clientes e transformar os resultados em depoimentos e conteúdo.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. CAP 1 -->
+      <section class="card" id="cap-1">
+        <div class="section-head">
+          <h2 class="section-title">2. Como ficar rico em 2027</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=0" target="_blank" rel="noopener noreferrer">⏱ 00:00 – 00:45</a>
+        </div>
+        <p>
+          Lucas abre o vídeo compartilhando o que já observa acontecendo no final de 2026 e projeta para 2027. A primeira via — a mais comum — continua sendo o desenvolvedor com <strong>múltiplos empregos simultâneos</strong>.
+        </p>
+        <p>
+          Ele menciona que, em sua mentoria (<strong>Devs Mafia</strong>, em <a href="https://devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=89yzBuSRXoo" target="_blank" rel="noopener noreferrer"><code>devsmafia.com/mentoria</code></a>), é recorrente o mentorado conquistar emprego em dólar permanecendo no Brasil.
+        </p>
+      </section>
+
+      <!-- 3. CAP 2 -->
+      <section class="card" id="cap-2">
+        <div class="section-head">
+          <h2 class="section-title">3. Vários empregos: isso já está batido</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=45" target="_blank" rel="noopener noreferrer">⏱ 00:45 – 01:11</a>
+        </div>
+        <p>
+          Apesar de ainda existir, Lucas classifica o modelo de múltiplos empregos como <strong>"extremamente batido"</strong> e aponta o contra-ataque direto das empresas:
+        </p>
+        <div class="quote warn">
+          “Tem empresa americana igual a Randstad fazendo escritório em São Paulo [...] pagando de R$ 38 mil a R$ 45 mil CLT, mas você tinha que ir para o escritório. A guerra dos caras contra o overemployment está com todas as forças.”
+          <span class="quote-cite">— Lucas Albuquerque · 00:50 – 01:10</span>
+        </div>
+      </section>
+
+      <!-- 4. CAP 3 -->
+      <section class="card" id="cap-3">
+        <div class="section-head">
+          <h2 class="section-title">4. A outra oportunidade: empreender</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=71" target="_blank" rel="noopener noreferrer">⏱ 01:11 – 01:28</a>
+        </div>
+        <p>
+          Para quem não quer se prender a múltiplos empregos ou voltar ao modelo presencial, a segunda grande oportunidade é <strong>empreender</strong>. O maior obstáculo inicial, segundo ele, é a dúvida prática: <em>"Que que eu faço? Por onde eu começo?"</em> — pergunta que o restante do vídeo responde passo a passo.
+        </p>
+      </section>
+
+      <!-- 5. CAP 4 -->
+      <section class="card" id="cap-4">
+        <div class="section-head">
+          <h2 class="section-title">5. Onde o Venture Capital está apostando</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=88" target="_blank" rel="noopener noreferrer">⏱ 01:28 – 02:37</a>
+        </div>
+        <p>
+          Lucas explica a base da sua leitura de mercado: trabalha há muito tempo em startups, seus mentorados vão para startups e ele atua como <strong>CTO da Hubble</strong>, empresa nos EUA que ajuda <em>founders early stage</em> a captar dinheiro e oferece produtos para fundadores.
+        </p>
+        <ul>
+          <li><strong>VC Tracking:</strong> por acompanhar de perto o rastreamento de investimentos de <em>Venture Capital</em> (fundos que compram participação no negócio dado um <em>valuation</em>), ele observa padrões claros do que está recebendo capital e gerando tração.</li>
+          <li><strong>Independente de investimento:</strong> a lógica não se restringe a quem busca VC — serve para construir <strong>algo com clientes reais que traga muito dinheiro, independente de captar investimento</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. CAP 5 -->
+      <section class="card" id="cap-5">
+        <div class="section-head">
+          <h2 class="section-title">6. Nichos "chatos" que ninguém quer olhar</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=157" target="_blank" rel="noopener noreferrer">⏱ 02:37 – 02:55</a>
+        </div>
+        <p>
+          A grande aposta observada no mercado é atacar <strong>nichos <em>boring</em> ("chatos")</strong> — mercados pouco glamourosos em que ninguém quer colocar a mão, muitas vezes ignorados por desenvolvedores sob o preconceito de que *"esse nicho não tem dinheiro"*.
+        </p>
+      </section>
+
+      <!-- 7. CAP 6 -->
+      <section class="card" id="cap-6">
+        <div class="section-head">
+          <h2 class="section-title">7. Por que não fazer mais um "IA no WhatsApp"</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=175" target="_blank" rel="noopener noreferrer">⏱ 02:55 – 03:44</a>
+        </div>
+        <p>
+          Ao navegar no LinkedIn, YouTube (anúncios) ou Instagram, o feed é dominado por soluções idênticas:
+        </p>
+        <ul>
+          <li><strong>IA para atendimento no WhatsApp</strong> (inúmeras empresas fazendo exatamente a mesma coisa);</li>
+          <li><strong>Ferramentas de link patrocinado</strong>;</li>
+          <li><strong>Produtos feitos por devs para outros devs</strong>.</li>
+        </ul>
+        <p>
+          O problema: ao ficar preso à tela consumindo apenas esse conteúdo, o dev abre o <code>Claude Code</code> e decide construir <em>"mais uma"</em> dessas soluções batidas, deixando de enxergar as dores reais fora da bolha tech.
+        </p>
+      </section>
+
+      <!-- 8. CAP 7 -->
+      <section class="card" id="cap-7">
+        <div class="section-head">
+          <h2 class="section-title">8. O caso do meu amigo: uma solução para farmácias</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=224" target="_blank" rel="noopener noreferrer">⏱ 03:44 – 04:36</a>
+        </div>
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-info">1. O Gatilho</span>
+            <h4>Saída do híbrido</h4>
+            <p>O amigo tentou negociar com o CEO para não ir mais ao modelo híbrido (tem filhos). Saiu do emprego para não se submeter ao presencial.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">2. A Descoberta</span>
+            <h4>Contato com o setor</h4>
+            <p>Anos antes de virar dev, foi assistente de farmácia e mantinha contatos na área (ex.: um primo). Foi conversar com eles e achou uma dor real.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">3. A Execução</span>
+            <h4>Validação incremental</h4>
+            <p>Criou uma solução para farmácias e implantou primeiro em <strong>1 farmácia</strong>, depois em <strong>2</strong>, validando na prática.</p>
+          </div>
+        </div>
+        <p>
+          Lucas ressalta que não detalha o produto específico por não ter autorização do amigo, e destaca que <strong>não é obrigatório ter trabalhado no setor antes</strong>: o ponto decisivo é ter ou buscar contato com quem vive o problema diariamente.
+        </p>
+      </section>
+
+      <!-- 9. CAP 8 -->
+      <section class="card" id="cap-8">
+        <div class="section-head">
+          <h2 class="section-title">9. Nunca valide de graça</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=276" target="_blank" rel="noopener noreferrer">⏱ 04:36 – 05:05</a>
+        </div>
+        <div class="quote danger">
+          “Esse negócio de fazer de graça é a maior cagada. Quando você faz de graça, a pessoa normalmente vai falar sim — ela não está perdendo nada. Tente vender desde o primeiro dia, ainda que paguem pouco.”
+          <span class="quote-cite">— Lucas Albuquerque · 04:41 – 05:03</span>
+        </div>
+        <p>
+          O pagamento — mesmo que reduzido nos primeiros clientes — é o único filtro confiável para saber se a solução resolve uma dor real pela qual outras empresas do setor também pagarão.
+        </p>
+      </section>
+
+      <!-- 10. CAP 9 -->
+      <section class="card" id="cap-9">
+        <div class="section-head">
+          <h2 class="section-title">10. Os 3 ou 4 primeiros clientes pagantes</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=305" target="_blank" rel="noopener noreferrer">⏱ 05:05 – 05:39</a>
+        </div>
+        <p>
+          Aqui o desenvolvedor precisa atuar como <strong>CEO e <em>founder</em></strong>: ainda que exija <em>"fazer 800 reuniões"</em>, o objetivo é fechar os <strong>3 ou 4 primeiros clientes pagantes</strong>, colocar a aplicação para rodar dentro da operação deles, corrigir bugs e garantir que funcione bem no mundo real.
+        </p>
+        <p>
+          Além de farmácias, Lucas cita outros mercados tradicionais como <strong>cabeleireiros</strong> e negócios locais onde já há oportunidades sendo exploradas com <strong>agentes de IA (<em>AI agents</em>)</strong>.
+        </p>
+
+        <h3>Explorador Interativo: O Funil de 5 Etapas do Vídeo</h3>
+        <div class="layers-layout">
+          <div class="layer-nav" role="tablist" aria-label="Etapas do funil">
+            <button class="layer-btn active" type="button" data-layer="1">
+              <span class="layer-num">1</span>
+              <span class="layer-btn-label">Sair da bolha tech</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="2">
+              <span class="layer-num">2</span>
+              <span class="layer-btn-label">Mapear dor no setor</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="3">
+              <span class="layer-num">3</span>
+              <span class="layer-btn-label">Validação paga (Dia 1)</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="4">
+              <span class="layer-num">4</span>
+              <span class="layer-btn-label">3–4 clientes estáveis</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="5">
+              <span class="layer-num">5</span>
+              <span class="layer-btn-label">Prova, Conteúdo &amp; Ads</span>
+            </button>
+          </div>
+          <div class="layer-detail">
+            <div class="layer-pane active" data-layer-pane="1">
+              <h3>Etapa 1 — Sair da bolha tech</h3>
+              <p>Evitar ideias saturadas de feed (mais um chatbot genérico de WhatsApp ou ferramenta para devs) e mirar nichos <em>boring</em> onde a concorrência tech ainda não olhou.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="2">
+              <h3>Etapa 2 — Conversar com quem opera no setor</h3>
+              <p>Usar contatos próximos (ex-colegas, familiares, conhecidos) para entrevistar operadores reais do mercado e descobrir gargalos concretos.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="3">
+              <h3>Etapa 3 — Validação paga desde o primeiro dia</h3>
+              <p>Nunca oferecer gratuitamente. Cobrar um valor inicial (mesmo menor) para confirmar que o cliente valoriza a entrega o suficiente para abrir a carteira.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="4">
+              <h3>Etapa 4 — Consolidar 3 a 4 clientes pagantes</h3>
+              <p>Fazer o volume de reuniões necessário, implantar a solução dentro dos primeiros 3–4 clientes, corrigir bugs e estabilizar a operação.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="5">
+              <h3>Etapa 5 — Depoimentos, Conteúdo e Anúncios</h3>
+              <p>Gravar depoimentos desses clientes, publicar vídeos no YouTube e Instagram falando da dor e do case, e usar essas provas em reuniões comerciais e em tráfego pago (<em>ads</em>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. CAP 10 -->
+      <section class="card" id="cap-10">
+        <div class="section-head">
+          <h2 class="section-title">11. Depoimentos e conteúdo no YouTube e Instagram</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=339" target="_blank" rel="noopener noreferrer">⏱ 05:39 – 07:25</a>
+        </div>
+        <p>
+          Com os 3 ou 4 primeiros clientes rodando com sucesso, o próximo passo é transformar resultados em <strong>autoridade de venda</strong>:
+        </p>
+        <ol>
+          <li><strong>Gravar depoimentos</strong> reais dos primeiros clientes;</li>
+          <li><strong>Produzir conteúdo em vídeo</strong> mostrando os depoimentos, explicando a dor do mercado e como a solução resolveu o problema;</li>
+          <li><strong>Distribuir os cases em anúncios (<em>ads</em>)</strong> e nas redes certas para escalar.</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plataforma</th>
+                <th>Veredito no vídeo</th>
+                <th>Quando usar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>YouTube &amp; Instagram</strong></td>
+                <td>Definitivamente os melhores</td>
+                <td>Construir autoridade em nichos <em>boring</em> com depoimentos, explicação da dor e cases reais.</td>
+              </tr>
+              <tr>
+                <td><strong>LinkedIn</strong></td>
+                <td>Provavelmente não para nichos muito específicos</td>
+                <td>Soluções corporativas/"sexy" — mas já muito saturado pelo mesmo público.</td>
+              </tr>
+              <tr>
+                <td><strong>TikTok</strong></td>
+                <td>Muito bom para <em>e-commerce</em> (TikTok Shop)</td>
+                <td>Operações ligadas a comércio eletrônico (não é o favorito do autor para B2B nichado).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 12. CAP 11 -->
+      <section class="card" id="cap-11">
+        <div class="section-head">
+          <h2 class="section-title">12. Como eu vendo a minha mentoria: prova</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=445" target="_blank" rel="noopener noreferrer">⏱ 07:25 – 08:05</a>
+        </div>
+        <p>
+          Lucas usa o próprio modelo comercial da <strong>Devs Mafia</strong> para provar o argumento: sua mentoria não é gratuita e se sustenta em <strong>conteúdo + cases + prova direta na reunião</strong> (como conversas reais de WhatsApp de mentorados recebendo ofertas em dólar).
+        </p>
+        <div class="quote source">
+          “Antes de você tentar sair vendendo para um monte de gente, tenha a prova. Valida o seu método. Ele tem que funcionar, porque no final das contas as pessoas pagam por coisas úteis.”
+          <span class="quote-cite">— Lucas Albuquerque · 07:55 – 08:04</span>
+        </div>
+
+        <h3>Perguntas &amp; Regras de Ouro (Acordeão)</h3>
+        <div class="diag-grid">
+          <details class="diag">
+            <summary>Por que não validar de graça?</summary>
+            <p>De graça o cliente diz "sim" sem compromisso. Só o pagamento valida que a dor é real e que outros clientes também pagarão.</p>
+          </details>
+          <details class="diag">
+            <summary>Preciso ter trabalhado no nicho?</summary>
+            <p>Não. O amigo havia sido assistente de farmácia, mas o ponto central foi conversar com contatos que atuam no setor hoje.</p>
+          </details>
+          <details class="diag">
+            <summary>Preciso captar Venture Capital?</summary>
+            <p>Não. O acompanhamento de VC serve como bússola de mercado, mas a tese vale para negócios independentes focados em clientes pagantes.</p>
+          </details>
+          <details class="diag">
+            <summary>Quando começar a produzir conteúdo?</summary>
+            <p>Depois de validar com os 3–4 primeiros clientes pagantes e gravar depoimentos reais para mostrar prova.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 13. CAP 12 -->
+      <section class="card" id="cap-12">
+        <div class="section-head">
+          <h2 class="section-title">13. Quer mais vídeos sobre empreender?</h2>
+          <a class="ts-badge" href="https://youtu.be/89yzBuSRXoo?t=485" target="_blank" rel="noopener noreferrer">⏱ 08:05 – 08:51</a>
+        </div>
+        <p>
+          No encerramento, Lucas afirma que, após atingir o estágio de ter um produto pago e resultados comprovados, existem diversas outras alavancas de venda a explorar. Ele se coloca à disposição para gravar <strong>pelo menos um vídeo por semana</strong> sobre <strong>empreendedorismo para devs e <em>AI-native software</em></strong>, reforçando que já passou pela fase de múltiplos empregos e hoje está fora desse modelo.
+        </p>
+      </section>
+
+      <!-- 14. CHECKLIST -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">14. Checklist Prático Acionável</h2>
+          <span class="ts-badge">🛠 Guia de Execução</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 9 itens concluídos</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-bubble" />
+              <span>
+                <span class="check-title">1. Sair da bolha de feed tech</span>
+                <span class="check-desc">Evitar copiar ideias saturadas (ex.: mais um IA no WhatsApp ou ferramenta só para devs).</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-niche" />
+              <span>
+                <span class="check-title">2. Listar setores "boring" com acesso próximo</span>
+                <span class="check-desc">Mapear nichos tradicionais (farmácias, salões, etc.) onde amigos ou familiares já trabalham.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-interview" />
+              <span>
+                <span class="check-title">3. Conversar com operadores reais do setor</span>
+                <span class="check-desc">Identificar uma necessidade operacional concreta antes de escrever código em excesso.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-paid" />
+              <span>
+                <span class="check-title">4. Validar de forma paga desde o dia 1</span>
+                <span class="check-desc">Cobrar um valor inicial (mesmo menor) e nunca validar gratuitamente.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-clients" />
+              <span>
+                <span class="check-title">5. Conquistar os 3 a 4 primeiros clientes pagantes</span>
+                <span class="check-desc">Fazer o volume necessário de reuniões para fechar a base inicial.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-ops" />
+              <span>
+                <span class="check-title">6. Fazer rodar e estabilizar na operação</span>
+                <span class="check-desc">Implantar nos clientes, resolver bugs rapidamente e garantir utilidade real.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-testimonials" />
+              <span>
+                <span class="check-title">7. Gravar depoimentos dos primeiros clientes</span>
+                <span class="check-desc">Registrar provas reais de resultado antes de tentar escalar as vendas.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-content" />
+              <span>
+                <span class="check-title">8. Publicar conteúdo no YouTube e Instagram</span>
+                <span class="check-desc">Mostrar os depoimentos, explicar a dor do nicho e detalhar como foi resolvida.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-ads" />
+              <span>
+                <span class="check-title">9. Usar cases em reuniões comerciais e ads</span>
+                <span class="check-desc">Alavancar a autoridade construída com provas reais para escalar aquisição.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 15. ANÁLISE CRÍTICA -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">15. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Antídoto contra a bolha tech:</strong> diagnostica com precisão o excesso de produtos repetidos no feed.</li>
+              <li><strong>Regra de validação paga:</strong> evita falsos positivos de clientes que só aceitam algo porque é gratuito.</li>
+              <li><strong>Roteiro enxuto para solo founders:</strong> não exige captar VC antes de faturar.</li>
+              <li><strong>Coerência prática:</strong> demonstra o uso de <em>prova</em> com o próprio processo comercial da mentoria.</li>
+            </ul>
+          </div>
+          <div class="crit-box cons">
+            <h3>Lacunas, Viés e Trade-offs</h3>
+            <ul>
+              <li><strong>Sem detalhes do caso das farmácias:</strong> não mostra escopo técnico, preço cobrado nem tempo até o primeiro cliente.</li>
+              <li><strong>Atrito B2B tradicional:</strong> PMEs locais exigem integração com ERPs/PDVs legados, suporte próximo e vendas consultivas.</li>
+              <li><strong>Risco de transição financeira:</strong> sair do emprego antes de ter receita recorrente aumenta a pressão de caixa.</li>
+              <li><strong>Dependência de conteúdo orgânico:</strong> em nichos B2B muito fechados, <em>outbound</em> direto ou parcerias podem converter antes de YouTube/Instagram.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote">
+          <strong>Veredito:</strong> Um guia direto e pragmático (8m51s) para devs que querem trocar a corrida por múltiplos empregos pela construção de um produto próprio em mercados tradicionais, com foco absoluto em validação paga e prova real.
+        </div>
+      </section>
+
+      <!-- 16. REFERÊNCIAS -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">16. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/89yzBuSRXoo" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>Sobre ficar rico em 2027 — Lucas Albuquerque (08:51)</span>
+          </a>
+          <a class="ref-card" href="https://devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=89yzBuSRXoo" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria Devs Mafia</strong>
+            <span>Carreira internacional para desenvolvedores — devsmafia.com/mentoria</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram (@lucasadvice)</strong>
+            <span>Perfil oficial citado na descrição do vídeo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição e metadados oficiais do vídeo.</span>
+    <span>Arquivo complementar: <code>sobre-ficar-rico-em-2027.md</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "sobre_ficar_rico_em_2027_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Interactive Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", String(b.dataset.tab === target));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.panel === target);
+          });
+        });
+      });
+
+      // 5. 5-Step Funnel Interactive Explorer
+      var layerBtns = document.querySelectorAll(".layer-btn");
+      var layerPanes = document.querySelectorAll(".layer-pane");
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.layer;
+          layerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.layer === id);
+          });
+          layerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.layerPane === id);
+          });
+        });
+      });
+
+      // 6. Persistent Checklists
+      var CHECK_KEY = "sobre_ficar_rico_em_2027_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

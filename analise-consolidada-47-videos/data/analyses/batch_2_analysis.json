@@ -1,0 +1,350 @@
+{
+  "batch": 2,
+  "total_videos": 12,
+  "videos": [
+    {
+      "id": "H3zHqNdU7Ag",
+      "title": "A MELHOR linguagem de programação para aprender em 2026",
+      "url": "https://www.youtube.com/watch?v=H3zHqNdU7Ag",
+      "duration_seconds": 326,
+      "view_count": 2700,
+      "tema_central_e_problema": "A eterna dúvida de iniciantes sobre qual linguagem de programação estudar em 2026, desmistificando disputas passionais entre comunidades (PHP vs Java vs JS vs Rust) e orientando a escolha estritamente pelo retorno financeiro, empregabilidade e abundância de vagas.",
+      "principais_ensinamentos": [
+        "Orientação estritamente financeira: Lucas enfatiza que sua decisão e conselhos são 100% baseados em dinheiro e sustentabilidade de carreira, tendo vindo de uma infância humilde com casa com goteiras e pai desempregado. O foco é obter opções de trabalho, bons salários e capacidade de faturar em moeda forte.",
+        "A armadilha dos rótulos de tecnologia: Desenvolvedores não devem se definir como 'dev React', 'dev Angular' ou 'dev JavaScript'. O profissional deve se posicionar como Engenheiro de Software.",
+        "Fundamentos antes de qualquer sintaxe: Em uma época em que ferramentas de IA escrevem código em qualquer linguagem, a sintaxe virou commodity. O diferencial competitivo e a verdadeira habilidade do engenheiro estão na lógica de programação, algoritmos e raciocínio estruturado.",
+        "As duas linguagens para focar em 2026: Python e JavaScript (com evolução natural para TypeScript). Essa combinação domina o ecossistema de startups, empresas globais, desenvolvimento web, inteligência artificial e análise de dados.",
+        "Transferibilidade de conhecimento: Quem domina lógica e padrões de arquitetura consegue construir aplicações em linguagens nunca vistas (ex: Lucas desenvolvendo em Kotlin com auxílio de Claude Code/Cursor sem nunca ter sido especialista na linguagem)."
+      ],
+      "conselhos_praticos": [
+        "Começar obrigatoriamente pelo curso gratuito de Algoritmos e Lógica de Programação do Gustavo Guanabara (Curso em Vídeo) para estruturar o raciocínio computacional.",
+        "Avançar para Python (também disponível pelo Gustavo Guanabara) e explorar scripts, automações e introdução a IA e dados.",
+        "Aprender JavaScript a fundo — recomendando o curso JavaScript Ninja de Fernando Daciuk para aprender a pensar como engenheiro — e em seguida adotar TypeScript.",
+        "Focar a busca de empregos em startups, pois são as empresas que mais utilizam essa stack e têm maior apetite por contratação ágil."
+      ],
+      "insights_e_frases": [
+        "\"Eu não tô aqui falando sobre gosto, tô falando sobre ganhar dinheiro.\"",
+        "\"Você não é desenvolvedor React ou desenvolvedor JavaScript. Você é engenheiro de software.\"",
+        "\"Se você não aprender algoritmos e lógica de programação, você vai pular para qualquer linguagem e vai ser superficial, vai ficar preso em uma sintaxe.\"",
+        "\"Vamos parar de palhaçada e discutir que linguagem é melhor. É só dinheiro mesmo.\""
+      ]
+    },
+    {
+      "id": "vI8hDldzw4E",
+      "title": "Dev Desempregado ou tentando conseguir seu Primeiro Emprego? Faça isso por 90 dias.",
+      "url": "https://www.youtube.com/watch?v=vI8hDldzw4E",
+      "duration_seconds": 274,
+      "view_count": 2700,
+      "tema_central_e_problema": "Plano de choque disciplinar de 90 dias para desenvolvedores desempregados, estagnados ou que ainda não conseguiram o primeiro emprego, combatendo a ansiedade, distrações de redes sociais e falta de consistência.",
+      "principais_ensinamentos": [
+        "Regime de isolamento e foco militar: Para virar o jogo na carreira é necessário um período de dedicação radical de pelo menos 3 meses (estendendo-se para 6 meses ou 1 ano se necessário), eliminando ruídos externos.",
+        "Detox digital contra a ansiedade: Desinstalar redes sociais (LinkedIn, Instagram) e parar de consumir notícias catastróficas ou televisão que contaminam a mente e paralisam a ação.",
+        "Corte de dopamina barata e hábitos destrutivos: Eliminar consumo de álcool, noitadas de fim de semana e masturbação, pois exaurem a clareza mental e a disposição.",
+        "Saúde física como catalisador cognitivo: A prática regular de esportes, musculação e alimentação equilibrada acelera o aprendizado, aumenta a neuroplasticidade e mantém a disposição nos estudos.",
+        "Garantia de mentoria: Lucas promete pessoalmente mentoria gratuita, revisão completa de LinkedIn e indicação direta para founders contratando para qualquer aluno que provar ter cumprido o roteiro e os projetos práticos."
+      ],
+      "conselhos_praticos": [
+        "Desinstalar imediatamente Instagram e LinkedIn e bloquear portais de notícias por 90 dias.",
+        "Cortar álcool, festas vazias e pornografia/masturbação durante todo o período do desafio.",
+        "Praticar esportes ou academia diariamente e manter alimentação saudável para otimizar o funcionamento do cérebro.",
+        "Seguir o roteiro gratuito de estudos passo a passo, tutorial por tutorial, sem pular nenhum conteúdo.",
+        "Construir os projetos práticos até o fim; se não finalizar em 90 dias, estender o protocolo para 6 meses ou 1 ano até concluir.",
+        "Ao finalizar, reconstruir o perfil do LinkedIn e o currículo conforme o método recomendado e voltar ao mercado pronto para ser contratado."
+      ],
+      "insights_e_frases": [
+        "\"Você vai se trancar. É militar isso aqui, mas são três meses que vão mudar a tua vida.\"",
+        "\"Corta o álcool, para com a masturbação. Essa merda acaba com a tua cabeça. Você só vai estudar.\"",
+        "\"Quando você sair da toca e voltar, você já vai ser outro dev. Vai estar muito perto de conseguir o emprego.\"",
+        "\"Se você me provar que fez tudo isso, eu te dou minha mentoria de graça, arrumo seu LinkedIn e te indico para founders que estão contratando.\""
+      ]
+    },
+    {
+      "id": "fUOATIypmVE",
+      "title": "DEV FRONTEND não existe mais. Se antecipe.",
+      "url": "https://www.youtube.com/watch?v=fUOATIypmVE",
+      "duration_seconds": 331,
+      "view_count": 8800,
+      "tema_central_e_problema": "O fim do cargo de desenvolvedor exclusivamente front-end no mercado internacional e de startups de ponta, evidenciando como a automação por IA comoditizou a simples conversão de layouts em código.",
+      "principais_ensinamentos": [
+        "A extinção do front-end tradicional: Startups aceleradas pela Y Combinator, Techstars e fundos americanos/europeus raramente abrem vagas exclusivas de 'dev front-end' ou 'dev back-end'.",
+        "A ascensão dos novos papéis: O mercado moderno busca 'Founding Engineers', 'Product Engineers' e 'Forward Deployed Engineers' — profissionais full stack que dominam front-end, back-end, nuvem e, principalmente, entendimento do produto e do negócio.",
+        "Figma MCP e o fim do diferencial 'pixel perfect': Ferramentas como o Figma MCP conectadas a Cursor ou Claude Code transformam designs do Figma em interfaces responsivas, com qualidade de código e fidelidade visual instantânea. Fazer tela bonita não é mais diferencial competitivo.",
+        "O abismo da concorrência tradicional: Disputar vagas de front-end convencional virou uma loteria com milhares de candidatos por vaga, similar aos piores cenários de carreiras saturadas.",
+        "A lei do valor de mercado: Salários altos são pagos a quem resolve problemas complexos que poucos conseguem resolver, comparável a médicos especialistas e cirurgiões."
+      ],
+      "conselhos_praticos": [
+        "Parar de focar unicamente em estilizações CSS, HTML e truques visuais de front-end.",
+        "Expandir as habilidades para se tornar Full Stack completo: dominar back-end, APIs, bancos de dados e serviços em nuvem.",
+        "Aprender a orquestrar ferramentas de IA (Cursor, Claude Code, Figma MCP) para acelerar a entrega da interface.",
+        "Desenvolver visão de produto e de negócios: aprender a conversar com clientes, entender fluxos de monetização e alinhar código aos objetivos estratégicos da empresa.",
+        "Posicionar-se como Product Engineer ou Founding Engineer em vez de front-end specialist."
+      ],
+      "insights_e_frases": [
+        "\"Dev front-end não existe mais. O que o pessoal tá contratando hoje é Founding Engineer, Product Engineer e Forward Deployed Engineer.\"",
+        "\"Existiu um tempo em que pegar o layout no Figma e transformar em pixel perfect era diferencial. Hoje existe Figma MCP conectado ao Cursor ou Claude Code que faz idêntico e em segundos.\"",
+        "\"Ganhar dinheiro você ganha quando resolve um problema que muitas outras pessoas não conseguem resolver.\"",
+        "\"Não tenha como amparo da sua carreira ser bom apenas em HTML, CSS e animações. Isso acabou.\""
+      ]
+    },
+    {
+      "id": "QIts23iYrOQ",
+      "title": "De 5 mil REAIS para 6 MIL DÓLARES por mês como dev: não foi talento, foi disciplina",
+      "url": "https://www.youtube.com/watch?v=QIts23iYrOQ",
+      "duration_seconds": 313,
+      "view_count": 2900,
+      "tema_central_e_problema": "Desmistificação da narrativa pessimista e do 'terrorismo' de mercado sobre o fim das oportunidades em tecnologia, demonstrando o caso real de um mentorado que saltou de R$ 5.000 para US$ 6.000 por mês em 8 meses por meio de disciplina e método.",
+      "principais_ensinamentos": [
+        "Disciplina supera talento: O salto salarial de mais de 6 vezes em termos cambiais foi fruto de cumprimento rigoroso de plano diário, e não de genialidade inata ou talento excepcional.",
+        "O veneno do terrorismo nas redes: As redes sociais estão tomadas de pânico infundado (IA vai acabar com tudo, não há vagas, o remoto morreu, júnior não tem futuro), levando devs a desistirem precocemente da profissão.",
+        "O mercado real continua aquecido: Longe das manchetes sensacionalistas, empresas no Brasil e no exterior continuam contratando ativamente quem apresenta habilidades práticas modernas e boa comunicação.",
+        "Tecnologia como o maior elevador social: No Brasil, engenharia de software continua sendo a rota mais acessível e potente para quem vem da pobreza mudar a vida da família inteira, exigindo apenas um computador, internet e determinação.",
+        "A liberdade da moeda forte: Ganhar em dólar trabalhando remoto proporciona liberdade financeira, liberdade geográfica e poder de escolha para cuidar da família sem submissão a escritórios abusivos."
+      ],
+      "conselhos_praticos": [
+        "Desconectar-se do conteúdo sensacionalista e focar na execução silenciosa de um plano estruturado.",
+        "Desenvolver paralelamente hard skills exigidas internacionalmente e soft skills (postura em reuniões, clareza na fala, preparação para entrevistas em inglês).",
+        "Abrir mão conscientemente de saídas de fim de semana, bebedeiras e distrações durante o período de transição de carreira.",
+        "Manter a consistência diária por meses consecutivos (no caso citado, foram 8 meses de mentoria contínua).",
+        "Aproveitar materiais gratuitos estruturados no Instagram/YouTube de quem tem histórico comprovado no mercado."
+      ],
+      "insights_e_frases": [
+        "\"De 5 mil reais para 6 mil dólares por mês: não foi talento, foi disciplina.\"",
+        "\"O mercado agora é só terrorismo. Mas no mundo real tem um monte de dev todo dia ganhando mais e conseguindo vaga remota internacional.\"",
+        "\"Fala uma profissão melhor que engenharia de software para trabalhar no Brasil, principalmente para alguém que é pobre e vem de baixo?\"",
+        "\"Se você tá querendo um caminho fácil, esquece: não é engenharia de software. Mas dá. Só precisa de um computador, internet e muita vontade.\""
+      ]
+    },
+    {
+      "id": "I1toIwNWRrQ",
+      "title": "Se você tem medo de errar como DEV, assista isso",
+      "url": "https://www.youtube.com/watch?v=I1toIwNWRrQ",
+      "duration_seconds": 409,
+      "view_count": 2600,
+      "tema_central_e_problema": "O medo paralisante de cometer erros, gerar prejuízos e quebrar produção, e como a insegurança crônica trava a evolução de carreira e impede profissionais de assumirem projetos maiores.",
+      "principais_ensinamentos": [
+        "Erros em produção são universais e inevitáveis: Mesmo com baterias completas de testes unitários, integração, end-to-end, QA humano e agentes de IA, sistemas complexos falham e corner cases sempre surgem.",
+        "Histórico real de prejuízos: Lucas compartilha sua própria falha técnica em projetos de grande escala (como a campanha nacional do Teleton no SBT, onde um bug de validação de CEP travou doações via boleto).",
+        "A verdadeira definição de senioridade: Senioridade não é escrever código infalível ou dominar 300 ferramentas de observabilidade; é manter o sangue frio na crise, liderar a situação e transmitir segurança para a equipe e clientes.",
+        "Analogia médica: O desenvolvedor sênior em uma pane deve agir como o médico experiente em uma complicação no parto — não se desespera, tranquiliza os presentes, foca no procedimento e resolve.",
+        "Insegurança se cura com exposição ao risco: Não existe vacina teórica para o medo de errar; a única forma de amadurecer é assumir a responsabilidade e se colocar em jogo."
+      ],
+      "conselhos_praticos": [
+        "Protocolo prático para lidar com bugs críticos em produção: 1) Tranquilizar imediatamente os stakeholders com postura firme ('Calma, já estou investigando e vamos resolver'); 2) Investigar logs e monitoramento (Sentry/Datadog); 3) Se não houver logs, contatar o usuário afetado e reproduzir o cenário; 4) Implementar e testar a correção; 5) Conduzir um post-mortem transparente explicando a causa raiz e as medidas preventivas.",
+        "Expor-se ativamente ao mercado: não recusar entrevistas ou freelas por medo de bugs futuros.",
+        "Prestar suporte pós-entrega com boa vontade e disponibilidade total, transformando momentos de crise em demonstrações de confiança."
+      ],
+      "insights_e_frases": [
+        "\"Software em algum momento quebra. O que muda de verdade é como você lida com isso.\"",
+        "\"Você tá no meio de uma guerra: não tem como acertar todos os tiros. Em algum momento você vai errar e tá tudo bem.\"",
+        "\"Insegurança é uma coisa que você talvez nunca cure 100%, mas você só melhora se expondo ao risco.\"",
+        "\"Senioridade é passar segurança. Quando o bicho pega, você respira, acalma todo mundo ao redor e resolve o problema.\""
+      ]
+    },
+    {
+      "id": "LGEXK402New",
+      "title": "O DEV que só sabe programar está ficando para trás",
+      "url": "https://www.youtube.com/watch?v=LGEXK402New",
+      "duration_seconds": 318,
+      "view_count": 4600,
+      "tema_central_e_problema": "A obsolescência iminente do desenvolvedor puramente técnico ('pedreiro de código' ou 'artesão de código') que foca apenas em escrever sintaxe e se recusa a entender métricas de negócio, comportamento do usuário e automação por agentes de IA.",
+      "principais_ensinamentos": [
+        "A extinção do 'pedreiro/artesão de código': Aquele profissional que se vê como um Pablo Picasso esculpindo linhas de código isoladas não resistirá ao mercado moderno se não souber gerar valor de negócio.",
+        "O setup moderno de desenvolvimento com exército de agentes: Lucas utiliza agentes especializados operando diretamente no repositório através de ferramentas como Claude Code e Cursor (agente Staff Engineer, agente Code Reviewer, agentes de Front/Back/Full Stack, agente de QA com testes em staging e agente de Copywriting/Product Design).",
+        "Automação de ponta a ponta: Agentes modernos consom tasks diretamente de ferramentas de gestão (Linear/Notion), implementam, rodam testes, gravam vídeos demonstrativos e validam em staging.",
+        "Migração de valor para métricas de negócios: Com o código sendo comoditizado pela IA, o papel primordial do engenheiro passa a ser interpretar métricas empresariais vitais: CAC (Custo de Aquisição de Clientes), MRR (Monthly Recurring Revenue), ARR (Annual Recurring Revenue), Churn e comportamento de sessão (via PostHog).",
+        "A base ainda é necessária: Lucas adverte que iniciantes ainda precisam aprender a codar na mão para desenvolver senso crítico antes de orquestrar agentes."
+      ],
+      "conselhos_praticos": [
+        "Estudar a fundo e anotar as métricas de produto e negócios: CAC, MRR, ARR, Churn e taxas de conversão.",
+        "Aprender a utilizar ferramentas de gravação e telemetria de produto (como PostHog) para entender como o usuário final utiliza a aplicação.",
+        "Citar e discutir métricas de negócio e impacto financeiro durante entrevistas técnicas para se destacar imediatamente da concorrência.",
+        "Integrar agentes autônomos de IA no fluxo diário de desenvolvimento para multiplicar a velocidade de entrega.",
+        "Estudar engenharia de IA, RAG e orquestração de múltiplos agentes dentro da base de código."
+      ],
+      "insights_e_frases": [
+        "\"O dev que só sabe programar tá ficando para trás. Chamam esse cara de 'pedreiro de código' e ele está em extinção.\"",
+        "\"Eu tenho um exército de agentes na minha codebase: Staff Engineer, QA, Front, Back e até agente de copywriting.\"",
+        "\"Se você mostrar que entende de CAC, MRR e Churn na entrevista, toma cuidado: você vai ser contratado.\"",
+        "\"O pedreiro de código já era. Agora, se o artesão de código aprender métricas de negócio e IA Engineering, prepara o bolso porque vai entrar muito dinheiro.\""
+      ]
+    },
+    {
+      "id": "nFUT-zls9WY",
+      "title": "O mercado NÃO quer DEV iniciante",
+      "url": "https://www.youtube.com/watch?v=nFUT-zls9WY",
+      "duration_seconds": 463,
+      "view_count": 3300,
+      "tema_central_e_problema": "O mito das vagas de estágio na área de software e a incapacidade do mercado tradicional de absorver iniciantes sem experiência prévia comprovada.",
+      "principais_ensinamentos": [
+        "Inexistência de estágio estruturado: Ao contrário de carreiras corporativas tradicionais, engenharia de software praticamente não oferece vagas de estágio abertas para o público amplo; as pouquíssimas existentes ficam restritas a nichos de faculdades de elite (ITA, IME, PUC) e mesmo nelas muitos não conseguem colocação.",
+        "Demanda imediata por resolução de problemas: Empresas contratam quem está pronto para produzir no 'dia um'. Ninguém quer pagar para ensinar conceitos básicos a quem não tem autonomia.",
+        "A armadilha de esperar por vagas formais de entrada: Ficar esperando vagas de júnior ou estágio no LinkedIn concorrendo contra milhares de inscritos é receita garantida para a frustração.",
+        "Geração ativa de experiência prévia: A única forma de superar a barreira da falta de experiência é construir soluções reais e práticas antes de chegar à primeira entrevista.",
+        "A tríade de projetos que destrava credibilidade de 2 a 3 anos de experiência: 1) AI Voice Agent com ligações telefônicas; 2) E-commerce com checkout Stripe; 3) Automação N8N com Web Scraping e resumos via LLM."
+      ],
+      "conselhos_praticos": [
+        "Abandonar a busca passiva por vagas com título 'estágio' ou 'júnior'.",
+        "Dominar algoritmos e lógica de programação através do curso gratuito do Gustavo Guanabara (Curso em Vídeo).",
+        "Aprender a stack de alta empregabilidade: Python, JavaScript, TypeScript e Node.js.",
+        "Construir os 3 projetos estratégicos com alta relevância de mercado:",
+        "  - Agente de IA com integração de voz para atendimento telefônico.",
+        "  - E-commerce completo com integração obrigatória ao Stripe (reconhecimento internacional imediato).",
+        "  - Automação em N8N que captura dados via scraping (ex: portais de notícias) e sintetiza resumos usando LLMs.",
+        "Criar uma página corporativa de tecnologia no LinkedIn (ex: DarkLabs) e posicionar esses projetos como entregas profissionais, apontando 2 anos de experiência equivalente.",
+        "Na entrevista, apresentar-se como Engenheiro de Software sem mencionar termos diminuidores (como júnior ou estagiário), focando exclusivamente nos problemas que sabe resolver."
+      ],
+      "insights_e_frases": [
+        "\"Engenharia de software não tem estágio. Se você tá aí esperando conseguir estágio, boa sorte.\"",
+        "\"A engenharia de software precisa de você pronto no dia um; ninguém chega ali zeradinho para aprender.\"",
+        "\"Por que Stripe? Porque o Stripe é conhecido mundialmente. Falou que integrou com Stripe, ponto para você.\"",
+        "\"Chegou na entrevista, nada de falar que tá procurando vaga de júnior ou estágio. Fale sobre o que você já fez e deixe a empresa julgar seu nível.\""
+      ]
+    },
+    {
+      "id": "fVBtT0SikUI",
+      "title": "Eu faria faculdade para ser DEV em 2026?",
+      "url": "https://www.youtube.com/watch?v=fVBtT0SikUI",
+      "duration_seconds": 565,
+      "view_count": 935,
+      "tema_central_e_problema": "A relevância real de um diploma universitário de TI em 2026, contrapondo o custo e a lentidão curricular acadêmica contra as exigências práticas do mercado global de tecnologia.",
+      "principais_ensinamentos": [
+        "Diploma não é pré-requisito: É perfeitamente viável e comum construir uma carreira de alto padrão e ganhar em moeda forte sem curso superior (Lucas atua como CTO nos EUA sem depender de diploma acadêmico).",
+        "Descompasso curricular crônico: Faculdades tradicionais são lentas e ensinam tecnologias defasadas (stack web de 2022/2023), enquanto o mercado exige arquiteturas com IA Agents, RAG, automações e integração contínua.",
+        "A regra das universidades: Só vale a pena cursar faculdade se for uma instituição de elite absoluta (ITA, USP, PUC, etc.) pelo networking de alto nível; faculdades comuns ('uniesquinas') são puro desperdício de tempo e dinheiro.",
+        "Diplomados também enfrentam desemprego: Lucas recebe constantemente currículos de formados pelo ITA e PUC que não conseguem emprego porque não desenvolveram autonomia nem track record prático.",
+        "O que o mercado realmente compra: Founders e gestores de tecnologia procuram 'Track Record' — histórico comprovado de resolução de problemas reais de negócio."
+      ],
+      "conselhos_praticos": [
+        "Se não tiver recursos para uma faculdade de primeiríssima linha, não se endividar nem perder anos em cursos superiores medianos.",
+        "Direcionar todo o tempo e energia na construção de um portfólio prático de alta voltagem (E-commerce com Stripe, AI Voice Agent e Automação N8N com LLM).",
+        "Aprender tecnologias que a faculdade não cobre: filas de mensageria, bancos relacionais e NoSQL modernos, integrações de APIs e orquestração de IA.",
+        "Fundar uma identidade de estúdio/software lab no LinkedIn para abrigar seus projetos como experiência comprovada.",
+        "Mirar empresas modernas, startups e vagas internacionais que priorizam testes práticos e capacidade de entrega em detrimento de certificados acadêmicos."
+      ],
+      "insights_e_frases": [
+        "\"Preciso de faculdade para trabalhar com engenharia de software? Não. E isso não é achismo, é fato baseado em mercado no Brasil e no exterior.\"",
+        "\"Faculdade para dev é aquilo: ou você faz uma faculdade excelente, espetacular, ou não faz nada.\"",
+        "\"Eu convivo com formados no ITA e na PUC que não conseguem emprego. O ponto não é a faculdade, o mercado quer track record de resolução de problemas.\"",
+        "\"Quando o dono da empresa olhar pro que você construiu, não interessa se você tem faculdade: você tem o que ele precisa para resolver o problema na segunda-feira.\""
+      ]
+    },
+    {
+      "id": "KfxpfgI401I",
+      "title": "Como conseguir seu PRIMEIRO EMPREGO como DEV, plano EXTREMAMENTE detalhado",
+      "url": "https://www.youtube.com/watch?v=KfxpfgI401I",
+      "duration_seconds": 2168,
+      "view_count": 5600,
+      "tema_central_e_problema": "O plano mestre e exaustivo para levar qualquer pessoa do zero absoluto em programação até a contratação no primeiro emprego como Engenheiro de Software, desmistificando barreiras de idade e falta de histórico corporativo.",
+      "principais_ensinamentos": [
+        "Universalidade do método: O plano funciona para qualquer faixa etária (persona 'Justin'), eliminando desculpas sobre ser muito novo ou muito velho.",
+        "Fundamentos como base inegociável: Pular lógica e algoritmos para usar ferramentas de IA diretamente cria desenvolvedores superficiais e incapazes de passar em testes técnicos ou arquitetar softwares resilientes.",
+        "A jornada em camadas: 1) Fundamentos (Lógica, Python, JS, TS, SQL puro, HTTP, Auth); 2) Nível Mid (FastAPI, NestJS, Next.js, ORMs, SOLID, MVC, Clean Code); 3) Três Projetos Práticos de Elite; 4) AI Engineering (RAG, Evals, Reranking, Vector DBs, Deploy de IA); 5) Posicionamento Estratégico (LinkedIn, CV e Framework C-P-S).",
+        "O framework Contexto, Problema e Solução (C-P-S): Todas as comunicações de carreira (seção Sobre do CV, LinkedIn e respostas em entrevistas) devem seguir essa estrutura executiva de comunicação.",
+        "Estratégia do estúdio/lab próprio: Criar uma entidade de desenvolvimento no LinkedIn (ex: DarkLabs) para validar institucionalmente os 3 projetos desenvolvidos e reivindicar 2 anos de experiência prática real.",
+        "Nunca se vender como Júnior: O título deve ser sempre 'Software Engineer'; o nível de senioridade deve ser deixado a critério do avaliador com base na robustez das entregas apresentadas."
+      ],
+      "conselhos_praticos": [
+        "Estudo dos fundamentos com material gratuito: Lógica e Algoritmos com Guanabara, seguido de Python, JavaScript, TypeScript e SQL na mão.",
+        "Dominar desenvolvimento back-end e front-end com FastAPI, NestJS e Next.js.",
+        "Construir os 3 projetos vitais:",
+        "  - Projeto 1: E-commerce Full Stack com autenticação via Clerk, checkout Stripe e e-mails com Resend.",
+        "  - Projeto 2: AI Agent com voz interativa para ligações telefônicas.",
+        "  - Projeto 3: Automação N8N com Web Scraping de notícias esportivas, resumos automatizados com LLMs e envio de newsletter.",
+        "Aprender AI Engineering: conceitos de RAG, bancos vetoriais, LLM routing e reranking.",
+        "Montar o currículo em coluna única simples (padrão ATS), nomeado como 'NomeSobrenome.pdf', com título 'Software Engineer' e descrições no framework C-P-S.",
+        "Criar a empresa no LinkedIn (ex: DarkLabs) ancorando os projetos e postar regularmente sobre o progresso dos estudos para atrair recrutadores organicamente."
+      ],
+      "insights_e_frases": [
+        "\"Fundamento não é coisa básica, é a base sólida. Sem ela você não passa em nenhuma entrevista técnica séria.\"",
+        "\"Você nunca vai escrever no currículo 'Engenheiro de Software Júnior'. Você escreve 'Engenheiro de Software' e a empresa que te julgue.\"",
+        "\"Use o framework Contexto, Problema e Solução para explicar tudo na sua vida profissional.\"",
+        "\"Esses 3 projetos práticos te dão conhecimento e bagagem equivalente a no mínimo 2 anos de experiência de mercado.\"",
+        "\"Se você seguir esse plano à risca e não conseguir emprego, eu fecho meu canal e deleto esse vídeo.\""
+      ]
+    },
+    {
+      "id": "o6s3-YRzj64",
+      "title": "Só 3% dos devs confiam totalmente no código que a IA escreve",
+      "url": "https://www.youtube.com/watch?v=o6s3-YRzj64",
+      "duration_seconds": 320,
+      "view_count": 808,
+      "tema_central_e_problema": "A desconfiança generalizada dos desenvolvedores (apenas 3% confiam plenamente em código gerado por IA, segundo pesquisa do Stack Overflow de 2026 com 49.000 profissionais) e o risco de estagnação por preconceito tecnológico.",
+      "principais_ensinamentos": [
+        "O ciclo de adoção de tecnologias em TI: Toda inovação passa por um ciclo de euforia inicial desordenada, seguido de frustração/críticas e posterior consolidação com padrões profissionais (analogia com o surgimento do Node.js, Express e posterior maturidade com TypeScript e NestJS).",
+        "A evolução do uso de IA: Há 2 anos, usar IA resumia-se a copiar e colar prompts manuais do chat web para o editor, gerando retrabalho e desconfiança. Hoje, o ecossistema atingiu o estágio de agentes autônomos integrados.",
+        "A capacidade dos agentes modernos de desenvolvimento: Ferramentas como Cursor e Claude Code não apenas autocompletam código, mas executam fluxos completos de engenharia — conectam-se ao front, back, Figma e Stripe, montam suites de teste com Playwright, abrem navegadores virtuais, testam fluxos de ponta a ponta e diagnosticam bugs no banco de dados.",
+        "O perigo de estar nos 97% resistentes: Manter o preconceito contra a IA baseado em ferramentas de 2023/2024 coloca o desenvolvedor em desvantagem competitiva brutal em produtividade e qualidade.",
+        "A necessidade de dominar 'Harness' e arquitetura de agentes: O futuro do desenvolvimento pertence a quem sabe orquestrar agentes e desenhar fluxos de validação rigorosos."
+      ],
+      "conselhos_praticos": [
+        "Abandonar o preconceito ultrapassado de que IA gera apenas código inútil ou alucinado.",
+        "Migrar para ferramentas modernas orientadas a agentes (Cursor, Claude Code) no dia a dia de trabalho.",
+        "Aprender a integrar testes end-to-end automatizados (Playwright) executados pelos próprios agentes de IA.",
+        "Estudar a criação de agentes customizados para a base de código do seu projeto e conceitos de Harness de avaliação.",
+        "Solicitar e seguir guias gratuitos de engenharia de IA e automação com agentes para atualizar a rotina produtiva."
+      ],
+      "insights_e_frases": [
+        "\"Apenas 3% dos devs confiam na IA para escrever código. Se você está nos outros 97%, você está preso num padrão perigoso de acomodação.\"",
+        "\"Toda tecnologia no começo tem hype, parece uma merda, e depois estabiliza e domina o mercado. Aconteceu com o Node e tá acontecendo com a IA.\"",
+        "\"Hoje com agentes de código, a IA conecta no front, no back, no Figma, no Stripe e ainda sobe Playwright para testar tudo na tela.\"",
+        "\"Não seja a pessoa que julga o estado atual da IA com a régua do chat web de dois anos atrás.\""
+      ]
+    },
+    {
+      "id": "YRqKp_W6tQs",
+      "title": "Vale a pena aceitar uma vaga 100% presencial hoje?",
+      "url": "https://www.youtube.com/watch?v=YRqKp_W6tQs",
+      "duration_seconds": 343,
+      "view_count": 1100,
+      "tema_central_e_problema": "O retorno em massa do mercado de trabalho às vagas 100% presenciais e o dilema dos desenvolvedores entre a intransigência em trabalhar apenas remoto ou a aceitação estratégica do presencial.",
+      "principais_ensinamentos": [
+        "Poder de escolha requer senioridade construída: A prerrogativa de exigir trabalho remoto irrestrito pertence a profissionais com altíssima senioridade, reputação e track record. Iniciantes e profissionais sem tração não têm esse poder de barganha.",
+        "Presencial como escola acelerada para iniciantes: Trabalhar fisicamente ao lado de outras pessoas desenvolve soft skills indispensáveis que são difíceis de maturar isolado em casa: postura corporal, dinâmicas de reuniões, oratória e comunicação clara.",
+        "Presencial como resgate para seniores desempregados: Ficar longos meses desempregado drena reservas financeiras e destrói a saúde mental. Aceitar um emprego presencial temporário mantém o caixa ativo, oxigena o perfil do LinkedIn e evita o desespero.",
+        "Analogia bíblica de 'Davi em Hebron': Certas etapas de carreira funcionam como acomodações temporárias estratégicas antes de saltos maiores; o próprio Lucas já aceitou receber menos da metade do salário no Brasil durante 6 a 8 meses antes de retornar a grandes contratos internacionais.",
+        "O presencial como trampolim temporário: Encarar a vaga física como uma passagem com prazo de validade (6 a 8 meses), aproveitando para acumular conquistas no currículo enquanto estuda inglês para o mercado externo."
+      ],
+      "conselhos_praticos": [
+        "Se for iniciante sem histórico, aceitar vagas presenciais ou híbridas imediatamente para destravar o primeiro emprego e compor portfólio.",
+        "Se for experiente e estiver desempregado há mais de 6 meses (ou com reserva financeira em queda), aceitar a melhor oportunidade presencial/híbrida disponível.",
+        "Não se acomodar na vaga presencial: estipular mentalmente um período de permanência de no máximo 8 meses.",
+        "Dedicar o tempo livre a estudar inglês e preparar aplicações para polos internacionais remotos (EUA, Reino Unido, Amsterdã, Europa e Tel Aviv).",
+        "Manter o LinkedIn permanentemente atualizado com as entregas e aprendizados acumulados no trabalho presencial."
+      ],
+      "insights_e_frases": [
+        "\"O poder de escolha de onde trabalhar é privilégio de quem já se provou. Quem tá começando precisa de track record e deve aceitar o presencial.\"",
+        "\"Ficar parado é a pior coisa do mundo: consome sua reserva e destrói a sua saúde mental.\"",
+        "\"Eu mesmo passei por isso: trabalhei no Brasil ganhando menos da metade do que ganhava lá fora. Foi meu momento 'Davi em Hebron', uma etapa temporária para dar passos maiores depois.\"",
+        "\"Aprenda inglês, mapeie vagas na gringa e faça entrevistas. Você não vai precisar ficar mais de 8 meses no presencial.\""
+      ]
+    },
+    {
+      "id": "73gGtHxJIXY",
+      "title": "Home office está morrendo e ninguém quer admitir",
+      "url": "https://www.youtube.com/watch?v=73gGtHxJIXY",
+      "duration_seconds": 504,
+      "view_count": 6500,
+      "tema_central_e_problema": "O recuo agressivo do trabalho remoto no ecossistema corporativo brasileiro (apenas 9% das empresas 100% remotas segundo o Great Place to Work) e as únicas alternativas reais para reconquistar a autonomia e liberdade geográfica.",
+      "principais_ensinamentos": [
+        "A distorção corporativa do home office: Empresas brasileiras passaram a chamar 1 dia de home office na semana de 'benefício especial conquistado', o que Lucas classifica como retrocesso e perda de dignidade para desenvolvedores que já operavam remoto muito antes da pandemia.",
+        "A falácia das regalias de escritório: Nenhum benefício físico (escritórios cinematográficos, alimentação gratuita, salas de jogos) compensa o desgaste a longo prazo. Lucas relata sua experiência em Abu Dhabi, onde os atrativos do escritório perderam o encanto em menos de 2 meses.",
+        "A dimensão humana da flexibilidade: O trabalho remoto é insubstituível para momentos capitais da vida pessoal e familiar (cuidar de filhos recém-nascidos, apoiar a companheira em gestações difíceis ou dar suporte a familiares com necessidades).",
+        "As duas rotas de fuga definitivas do presencial: 1) Empreender (criar produtos de software, SaaS, micro-agências ou consultorias sob medida para atingir autonomia financeira e faturar pelo menos R$ 15.000/mês); 2) Falar inglês fluente para disputar vagas remotas no mercado externo.",
+        "Arbitragem cambial: Morar no Brasil prestando serviços ou trabalhando remoto para o exterior permite cobrar valores muito atraentes para empresas estrangeiras em dólar, euro ou libra, usufruindo de excelente poder de compra local."
+      ],
+      "conselhos_praticos": [
+        "Parar de esperar passivamente que o mercado corporativo tradicional brasileiro reabra vagas 100% remotas.",
+        "Trabalhar ativamente na fluência em inglês para desbloquear contratações remotas nos EUA, Reino Unido e Europa.",
+        "Desenvolver mentalidade empreendedora: arquitetar soluções, SaaS ou serviços de tecnologia com a meta de alcançar faturamento mensal próprio de R$ 15.000.",
+        "Se estiver atualmente no modelo presencial/híbrido, utilizá-lo como laboratório remunerado para extrair aprendizado técnico e expandir networking.",
+        "Construir marca pessoal no LinkedIn postando reflexões diárias, desafios técnicos e soluções desenvolvidas para atrair atenção de fundadores internacionais."
+      ],
+      "insights_e_frases": [
+        "\"51% das empresas brasileiras voltaram para o 100% presencial e só 9% são remotas. As empresas estão vendendo home office 1x por semana como se fosse benefício conquistado.\"",
+        "\"Nenhum benefício de escritório dura mais de 2 meses. No final, a liberdade de estar com sua família não tem preço.\"",
+        "\"Este é o melhor momento da história para você empreender, criar coisas e vender software com autonomia total.\"",
+        "\"Existem dois caminhos definitivos para nunca mais encarar o trânsito: aprender inglês para trabalhar pra gringa ou criar o seu próprio negócio.\""
+      ]
+    }
+  ]
+}

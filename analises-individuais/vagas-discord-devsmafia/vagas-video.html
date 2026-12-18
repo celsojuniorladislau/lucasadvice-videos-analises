@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vagas de Emprego — Trecho 1:31 a 1:39</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --controls-bg: rgba(15, 23, 42, 0.94);
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --border: #334155;
+      --border-hover: #475569;
+      --border-subtle: rgba(51, 65, 85, 0.7);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --meta-text: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-hover: rgba(56, 189, 248, 0.22);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --controls-bg: rgba(248, 250, 252, 0.94);
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: #cbd5e1;
+      --border-hover: #94a3b8;
+      --border-subtle: rgba(203, 213, 225, 0.8);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --meta-text: #334155;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-hover: rgba(2, 132, 199, 0.18);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    header a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+      position: sticky;
+      top: 0;
+      background: var(--controls-bg);
+      backdrop-filter: blur(8px);
+      padding: 0.9rem 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.65rem 0.95rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .count-badge {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .card-header h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .company {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+      color: var(--meta-text);
+    }
+
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.35rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.salary {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .badge.note {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-link {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.38rem 0.75rem;
+      border-radius: 0.45rem;
+      text-decoration: none;
+    }
+
+    .btn-link:hover {
+      background: var(--accent-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Vagas de Emprego — Trecho 1:31 a 1:39</h1>
+        <p>
+          Extraídas do vídeo <a href="https://youtu.be/9yUp1zoe-Oc?t=91" target="_blank" rel="noopener noreferrer">youtu.be/9yUp1zoe-Oc</a>
+          (rolagem pelo canal <code>#jobs</code> no Discord <code>devsmafia</code>, entre 09/11/2026 e 15/11/2026).
+        </p>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar tema">☀️ Tema claro</button>
+    </header>
+
+    <div class="controls">
+      <div class="search-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar por cargo, empresa, stack (ex: React, Python, Java, .NET, Remoto, USD)..."
+        />
+        <span id="countBadge" class="count-badge">0 vagas</span>
+      </div>
+      <div class="filters" id="filterButtons">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="09-11">09/11/2026</button>
+        <button class="filter-btn" data-filter="10-11">10/11/2026</button>
+        <button class="filter-btn" data-filter="11-11">11/11/2026</button>
+        <button class="filter-btn" data-filter="11-14">11/11 a 14/11/2026</button>
+        <button class="filter-btn" data-filter="transicao">Transição inicial (~01:32)</button>
+      </div>
+    </div>
+
+    <main id="jobsContainer"></main>
+    <div id="emptyState" class="empty-state">Nenhuma vaga encontrada com esse filtro.</div>
+  </div>
+
+  <script>
+    const sections = [
+      {
+        id: "09-11",
+        title: "09/11/2026",
+        jobs: [
+          {
+            title: "Full Stack Developer",
+            company: "Enumerate",
+            stack: "4+ anos; React ou Vue, Python, Node.js, Java ou Go; AWS, GCP ou Azure",
+            model: "Contractor; remoto (América Latina)",
+            salary: "US$ 3.200 – 3.700/mês",
+            links: [{ label: "Abrir vaga", url: "https://job-boards.greenhouse.io/enumerate/jobs/4471039009" }]
+          },
+          {
+            title: "Software Developer",
+            company: "NeoWork",
+            stack: "3+ anos; JS/TS com React e Node.js, ou Python",
+            model: "100% remoto (exige morar no Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://apply.workable.com/neowork/j/EABBD35ED0" }]
+          },
+          {
+            title: "Software Engineer (Go/Java)",
+            company: "Cresteo",
+            stack: "Sênior/Pleno; Go/Java",
+            model: "Full-time; 100% remoto LATAM",
+            salary: "Em USD (não divulgada)",
+            links: [{ label: "Abrir vaga", url: "https://job-boards.greenhouse.io/cresteo/jobs/4739276005" }]
+          },
+          {
+            title: "Senior Full-stack Software Engineer",
+            company: "Exadel",
+            stack: "Sênior; Java, Quarkus, Angular",
+            model: "Remoto Brasil",
+            links: [{ label: "Abrir vaga", url: "https://job-boards.greenhouse.io/exadelinc/jobs/6220819004" }]
+          },
+          {
+            title: "Senior Software Engineer",
+            company: "Encora",
+            stack: "Sênior; JavaScript/TypeScript, Node.js, AWS",
+            model: "Remoto Brasil",
+            links: [{ label: "Abrir vaga", url: "https://job-boards.greenhouse.io/encora10/jobs/5283340007" }]
+          },
+          {
+            title: "Senior Software Engineer - Alti (AI)",
+            company: "Alternative Payments",
+            stack: "Sênior; Go, TypeScript, Python",
+            model: "Full-time; remoto Brasil",
+            links: [{ label: "Abrir vaga", url: "https://jobs.ashbyhq.com/alternativepayments/76a7a829-d08d-4a0f-9a88-7d471a5a1e49" }]
+          },
+          {
+            title: "Full-stack Engineer (Remote, LATAM)",
+            company: "Via LinkedIn",
+            stack: "5+ anos, Inglês C1; PostgreSQL, Python/FastAPI, React/TypeScript (TanStack Start, Mantine), Keycloak",
+            model: "Long-term, full-time (40h/sem); remoto LATAM",
+            salary: "USD 4.000 – 8.000/mês",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/dC83-D4m" }]
+          },
+          {
+            title: "Vagas na Comp (RH com IA - Series A)",
+            company: "Comp",
+            stack: "Staff Software Engineer, Analytics Engineer Sênior, Forward Deployed Engineer, AI Video Designer - Full Stack, Principal (Brasil), Product Intern, Growth, Sales Ops, People Expert",
+            model: "Remotas e híbrida",
+            links: [
+              { label: "Staff", url: "https://comp.vc/carreiras/staff" },
+              { label: "FDE", url: "https://comp.vc/carreiras/fde" },
+              { label: "Todas", url: "https://comp.vc/carreiras" }
+            ]
+          },
+          {
+            title: "Remote Senior Software Engineer Latam",
+            company: "Wagmo (Remote OK)",
+            stack: "Sênior",
+            model: "Remoto LATAM (6h+ overlap US Eastern Time)",
+            salary: "~$120k"
+          },
+          {
+            title: "Full-Stack Developer",
+            company: "Fluence International, Inc. (Remotive)",
+            stack: "Full-Stack",
+            model: "Remoto (Worldwide)",
+            salary: "$3.5k – $5k/mês"
+          },
+          {
+            title: "[Remoto] Desenvolvedor(a) Back-end Júnior - Python",
+            company: "GitHub (#12493)",
+            stack: "Júnior; Python",
+            model: "Remoto"
+          },
+          {
+            title: "Mobile Developer React Native Pleno",
+            company: "TruckPag",
+            stack: "Pleno; React Native",
+            model: "Não especificado"
+          }
+        ]
+      },
+      {
+        id: "10-11",
+        title: "10/11/2026",
+        jobs: [
+          {
+            title: "Fullstack JS Developer",
+            company: "Blue Coding",
+            stack: "Sênior; JavaScript, React/Vue/Angular, Node.js",
+            model: "Tempo integral; remoto LATAM (Brasil listado)",
+            links: [{ label: "Abrir vaga", url: "https://himalayas.app/companies/blue-coding/jobs/fullstack-js-developer" }]
+          },
+          {
+            title: "Python Cloud Engineer",
+            company: "Admios",
+            stack: "Pleno; Python, AWS",
+            model: "Tempo integral; remoto LATAM",
+            links: [{ label: "Abrir vaga", url: "https://himalayas.app/companies/admios/jobs/python-cloud-engineer" }]
+          },
+          {
+            title: "Full-Stack Engineer (.NET/React/Angular)",
+            company: "GoFasti",
+            stack: "Pleno; React, Angular, .NET",
+            model: "PJ, tempo integral; remoto LATAM (Brasil listado)",
+            salary: "US$ 2.800 – 3.500/mês",
+            links: [{ label: "Abrir vaga", url: "https://himalayas.app/companies/gofasti/jobs/1129-full-stack-engineer-net-react-angular" }]
+          },
+          {
+            title: "Android Engineer",
+            company: "GoFasti",
+            stack: "Pleno; Android, Kotlin, Flutter",
+            model: "PJ, tempo integral; remoto LATAM (Brasil listado)",
+            salary: "US$ 2.800 – 3.500/mês"
+          },
+          {
+            title: "Staff Software Engineer – Brasil",
+            company: "Nubank (time Shuffle)",
+            stack: "Staff; sistemas distribuídos, JVM, Datomic ou similares, Kafka, APIs HTTP, observabilidade (+ frontend bem-vindo)",
+            model: "Brasil"
+          },
+          {
+            title: "Staff AI Engineer",
+            company: "Experian (Serasa Experian)",
+            stack: "Staff; AI",
+            model: "Brasil",
+            links: [{ label: "Abrir vaga", url: "https://jobs.smartrecruiters.com/Experian/744000157204729-staff-ai-engineer" }]
+          },
+          {
+            title: "AI Applied Engineer",
+            company: "Startup de IA (via Anna Mylovanova)",
+            stack: "LLMs, sistemas agênticos, Python, RAG, tool calling, orquestração e avaliação",
+            model: "100% remoto (fusos UK/Europa; exige permissão de trabalho local, sem visto)",
+            salary: "€100K – €150K"
+          },
+          {
+            title: "Staff / Principal Engineer, AI-Native Engineering",
+            company: "Grupo global de seguros",
+            stack: "Staff/Principal; AI-Native Engineering",
+            model: "Híbrido em Bogotá (Colômbia) ou Monterrey (México); full-time",
+            salary: "USD 90K – 140K/ano",
+            links: [{ label: "Abrir vaga", url: "https://pod6.app.loxo.co/job/NDI0NzQtaDJ0c29qMzc5OWF4NTcweQ==?t=1794338764" }]
+          }
+        ]
+      },
+      {
+        id: "11-11",
+        title: "11/11/2026",
+        jobs: [
+          {
+            title: "Senior Software Engineer – Agent Systems",
+            company: "Kraken (Payward)",
+            stack: "Sênior; IA/agentes, engenharia de software",
+            model: "Tempo integral; 100% remoto (inclui Brasil)"
+          },
+          {
+            title: "Full Stack Engineer - Growth & Experimentation",
+            company: "Krak (Payward)",
+            stack: "Full Stack",
+            model: "Payward"
+          },
+          {
+            title: "Full Stack and Backend NodeJS TypeScript Engineer",
+            company: "Bluelight Consulting",
+            stack: "Sênior; Node.js, TypeScript",
+            model: "Tempo integral; remoto América Latina (Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://jobs.lever.co/bluelightconsulting/1bad172e-bec7-48e1-a66d-c0b9215d891c" }]
+          },
+          {
+            title: "Full Stack Laravel + React Developer",
+            company: "Bluelight Consulting",
+            stack: "Full stack; Laravel, React",
+            model: "Tempo integral; remoto América Latina (Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://jobs.lever.co/bluelightconsulting/43ccd8f3-227c-4dba-8def-249f864bd7bb" }]
+          },
+          {
+            title: "Senior+ Full-Stack Engineer",
+            company: "Startup dev-tool apoiada pela YC",
+            stack: "Sênior+; Full-Stack",
+            model: "Não especificado"
+          },
+          {
+            title: "Software Engineer, AI Coding Tasks",
+            company: "Askable (Remotive)",
+            stack: "AI Coding Tasks",
+            model: "Remoto (Worldwide)",
+            salary: "$1000 por tarefa"
+          },
+          {
+            title: "Remote Head of Technology",
+            company: "Sanctuary Computer (We Work Remotely)",
+            stack: "Head of Technology",
+            model: "Remoto"
+          },
+          {
+            title: "Senior Software Engineer, Remote - Brazil",
+            company: "Coinbase",
+            stack: "Sênior",
+            model: "Remoto - Brasil"
+          },
+          {
+            title: "Software Engineer, Enterprise Apps",
+            company: "Coinbase",
+            stack: "Pleno/Sênior; aplicações corporativas",
+            model: "Tempo integral; remoto no Brasil"
+          },
+          {
+            title: "[Remoto] Dev java junior",
+            company: "DB1 (GitHub backend-br/vagas #12444)",
+            stack: "Júnior; Java",
+            model: "Remoto"
+          },
+          {
+            title: "Full Stack Developer — Austrália",
+            company: "Via CRS Visa (consultoria de imigração)",
+            stack: "2+ anos; HTML, CSS, JS, React/Angular/Vue, Node/Python/Java/PHP, MySQL/PostgreSQL/MongoDB, REST, Git",
+            model: "Presencial na Austrália (38h/sem, com relocação)",
+            salary: "AUD 5.000 – 8.000/mês",
+            links: [{ label: "Ver post", url: "https://lnkd.in/p/df_aQJ7q" }]
+          }
+        ]
+      },
+      {
+        id: "11-14",
+        title: "Demais listas exibidas (11/11/2026 a 14/11/2026)",
+        jobs: [
+          {
+            title: "Senior React Full-stack Developer",
+            company: "Lemon.io",
+            stack: "Sênior; React Full-stack",
+            model: "Remoto (LATAM, Europa, EUA, Canadá, APAC)"
+          },
+          {
+            title: "Senior Software Engineer, Frontend",
+            company: "VTEX",
+            stack: "Sênior; TypeScript, React, Next.js, GraphQL",
+            model: "Remoto (qualquer cidade do Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://job-boards.greenhouse.io/vtex/jobs/5252367004" }]
+          },
+          {
+            title: "Senior Software Engineer",
+            company: "Grupo QuintoAndar",
+            stack: "Sênior; Java, Kotlin, Node.js, Go, Python, React",
+            model: "Remote-first (Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://job-boards.greenhouse.io/quintoandar/jobs/4471889009" }]
+          },
+          {
+            title: "Senior Applied AI Engineer (Document Intelligence)",
+            company: "Vertican",
+            stack: "Sênior; Python, LLMs, IA agêntica",
+            model: "Tempo integral; remoto (inclui Brasil)",
+            salary: "US$ 75 mil – 99,9 mil/ano",
+            links: [{ label: "Abrir vaga", url: "https://weworkremotely.com/remote-jobs/vertican-senior-applied-ai-engineer-document-intelligence" }]
+          },
+          {
+            title: "Senior Magento Developer",
+            company: "Lemon.io",
+            stack: "Sênior; Magento, back-end",
+            model: "Remoto (inclui Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://weworkremotely.com/remote-jobs/lemon-io-senior-magento-developer" }]
+          },
+          {
+            title: "Engenheiro de Software Node.js - Remote Work",
+            company: "BairesDev",
+            stack: "Node.js",
+            model: "Remoto"
+          },
+          {
+            title: "Software Engineer – Laravel & Agentic AI",
+            company: "FullStack",
+            stack: "Laravel, Agentic AI",
+            model: "Remoto LATAM"
+          },
+          {
+            title: "Desenvolvedor(a) Senior FullStack React / C# (ASP.NET Core)",
+            company: "Cometrix",
+            stack: "Sênior; React, C#, ASP.NET Core, SQL Server",
+            model: "PJ; remoto",
+            salary: "Até R$ 12.000",
+            links: [{ label: "Abrir vaga", url: "https://programathor.com.br/jobs/33878-desenvolvedor-a-senior-fullstack-react-c-asp-net-core" }]
+          },
+          {
+            title: "Desenvolvedor(a) Back-End Sênior PHP",
+            company: "M-Tech",
+            stack: "Sênior; PHP, MySQL, JavaScript",
+            model: "PJ; 100% remoto",
+            links: [{ label: "Abrir vaga", url: "https://programathor.com.br/jobs/33867-desenvolvedor-a-back-end-senior-php-100-remoto-sao-paulo" }]
+          },
+          {
+            title: "Desenvolvedor(a) Java Full Stack Pleno",
+            company: "LOLDESIGN (LOLDEV)",
+            stack: "Pleno; Java, Grails, PostgreSQL",
+            model: "PJ; remoto",
+            links: [{ label: "Abrir vaga", url: "https://programathor.com.br/jobs/33869-desenvolvedor-a-java-full-stack-pleno" }]
+          },
+          {
+            title: "Desenvolvedor Full Stack Pleno",
+            company: "Mídia 3 Tecnologia e Criação",
+            stack: "Pleno; Angular, C#, .NET, SQL Server",
+            model: "CLT ou PJ; remoto",
+            salary: "Até R$ 10.000",
+            links: [{ label: "Abrir vaga", url: "https://programathor.com.br/jobs/33854-desenvolvedor-full-stack-pleno" }]
+          },
+          {
+            title: "Senior Site Reliability Engineer (SRE)",
+            company: "Jobsity",
+            stack: "Sênior; AWS, Terraform, ECS/EKS, Datadog/New Relic",
+            model: "Tempo integral; remoto (Argentina, Brasil, Colômbia, México)",
+            links: [{ label: "Abrir vaga", url: "https://himalayas.app/companies/jobsity/jobs/senior-site-reliability-engineer-sre" }]
+          },
+          {
+            title: "Senior AI Platform Engineer",
+            company: "Wellhub",
+            stack: "Sênior; Kubeflow, Kubernetes, AWS, Python, Terraform",
+            model: "Tempo integral; Remote - Brazil",
+            links: [{ label: "Abrir vaga", url: "https://himalayas.app/companies/wellhub/jobs/senior-ai-platform-engineer" }]
+          },
+          {
+            title: "Senior Backend Engineer - .NET & Payments",
+            company: "FullStack",
+            stack: "Sênior (5+ anos); C#, .NET, conciliação de transações",
+            model: "Projetos por demanda / tempo integral; Remote - Latin America (Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://br.linkedin.com/jobs/view/senior-backend-engineer-net-payments-remote-latin-america-at-fullstack-4490537545" }]
+          },
+          {
+            title: "Senior Full Stack",
+            company: "Toggl",
+            stack: "Sênior; Full stack",
+            model: "Tempo integral; Anywhere in the World",
+            salary: "US$ 75.000 – 99.999",
+            links: [{ label: "Abrir vaga", url: "https://weworkremotely.com/remote-jobs/toggl-senior-full-stack" }]
+          },
+          {
+            title: "Senior Full-Stack Web Developer (.NET/C#/MongoDB/Angular/Redux)",
+            company: "Secure Privacy",
+            stack: "Sênior; C#/.NET, MongoDB, Angular, Redux, GDPR",
+            model: "Tempo integral"
+          },
+          {
+            title: "Forward Deployed Engineer",
+            company: "Via LinkedIn",
+            stack: "Python, JavaScript, APIs, SQL",
+            model: "Startup ritmo acelerado",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/e8eYU3aS" }]
+          },
+          {
+            title: "Head of Infrastructure",
+            company: "Via LinkedIn",
+            stack: "Kubernetes, AWS, GCP, Pulumi",
+            model: "Liderança",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/e-wbkf2s" }]
+          },
+          {
+            title: "Senior Agent Harness Engineer",
+            company: "Via LinkedIn",
+            stack: "Sênior; Python, RAG, IA e LLM",
+            model: "Remoto",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/eM4dQq-A" }]
+          },
+          {
+            title: "Senior ML Engineer",
+            company: "Via LinkedIn",
+            stack: "Sênior; C/C++, PyTorch, Python, CUDA obrigatório",
+            model: "Remoto",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/eMYgtkBt" }]
+          },
+          {
+            title: "Engineering Manager, Forward Deployed Engineering",
+            company: "Via LinkedIn",
+            stack: "Python, JavaScript, APIs, SQL, RPA, espanhol fluente",
+            model: "Startup",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/ei336yWj" }]
+          },
+          {
+            title: "Principal Software Engineer (Europa)",
+            company: "Via LinkedIn",
+            stack: "Python, sistemas distribuídos, LLMs/RL/agentes",
+            model: "Europa (remoto, sem patrocínio de visto)",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/eQsQzAEj" }]
+          },
+          {
+            title: "Python/Spark/AI Developer (Europa)",
+            company: "Via LinkedIn",
+            stack: "Python, Apache Spark, PySpark, Delta Lake, FastAPI, Docker",
+            model: "Europa (remoto, sem patrocínio de visto)",
+            links: [{ label: "Abrir vaga", url: "https://lnkd.in/e9YMkghw" }]
+          },
+          {
+            title: "Senior Fullstack Developer (React.js / Node.js)",
+            company: "Proxify AB",
+            stack: "Sênior; React.js, Node.js",
+            model: "Tempo integral; remoto (qualquer lugar do mundo)",
+            links: [{ label: "Abrir vaga", url: "https://weworkremotely.com/remote-jobs/proxify-ab-senior-fullstack-developer-react-js-node-js-5" }]
+          },
+          {
+            title: "Senior Data Engineer",
+            company: "Growth Minded",
+            stack: "Sênior; Engenharia de dados",
+            model: "Tempo integral; remoto (qualquer lugar do mundo)",
+            salary: "US$ 50 mil – 74,9 mil/ano (+ bônus)",
+            links: [{ label: "Abrir vaga", url: "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer" }]
+          },
+          {
+            title: "Senior Data Engineer",
+            company: "Lemon.io",
+            stack: "Sênior; Engenharia de dados",
+            model: "Tempo integral; remoto (LATAM, Europa, EUA, Canadá, APAC)",
+            links: [{ label: "Abrir vaga", url: "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137" }]
+          },
+          {
+            title: "Senior Golang Developer",
+            company: "Lemon.io",
+            stack: "Sênior (5+ anos); Go, React, Kubernetes",
+            model: "PJ; 100% remoto (LATAM, Europa, América do Norte)",
+            links: [{ label: "Abrir vaga", url: "https://programathor.com.br/jobs/33864-senior-golang-developer" }]
+          },
+          {
+            title: "Desenvolvedor(a) .NET Pleno",
+            company: "Jobgether",
+            stack: "Pleno; .NET 8, Azure, Dynamics 365",
+            model: "Tempo integral; 100% remoto Brasil",
+            links: [{ label: "Abrir vaga", url: "https://br.linkedin.com/jobs/view/desenvolvedor-a-net-pleno-at-jobgether-4490561461" }]
+          },
+          {
+            title: "Tech Lead RM TOTVS",
+            company: "Karol Pralon",
+            stack: "Pleno/Liderança técnica; Angular, C#, SQL",
+            model: "PJ; 100% remoto",
+            links: [{ label: "Abrir vaga", url: "https://programathor.com.br/jobs/33883-tech-lead-rm-totvs" }]
+          },
+          {
+            title: "Mid/Senior Java Developer, Brazil",
+            company: "CI&T",
+            stack: "Pleno/Sênior; Java",
+            model: "Remoto (Brasil)",
+            links: [{ label: "Abrir vaga", url: "https://himalayas.app/companies/ci-t/jobs/job-32652-mid-senior-java-developer-brazil" }]
+          }
+        ]
+      },
+      {
+        id: "transicao",
+        title: "Vagas visíveis na transição inicial (~01:32)",
+        jobs: [
+          {
+            title: "Senior Mobile Developer",
+            company: "Stateside",
+            stack: "Sênior; iOS, Android, Swift, Kotlin",
+            model: "PJ; remoto LATAM"
+          },
+          {
+            title: "Mobile Developer (React Native)",
+            company: "Não legível na transição",
+            stack: "Pleno; React Native, TypeScript",
+            model: "PJ; remoto LATAM"
+          },
+          {
+            title: "Senior [...] (Python/LLM/AWS)",
+            company: "CodeRoad",
+            stack: "Sênior; Python, LLM, AWS",
+            model: "Tempo integral; remoto LATAM"
+          },
+          {
+            title: "Senior DevOps Engineer",
+            company: "CodeRoad",
+            stack: "Sênior; AWS, Terraform, Kubernetes, Docker",
+            model: "PJ; 100% remoto LATAM"
+          },
+          {
+            title: "Senior DevOps Engineer (GitLab)",
+            company: "NextLink Labs",
+            stack: "Sênior; GitLab, Kubernetes, Terraform, AWS",
+            model: "Remoto (Brasil, Argentina, Chile e Colômbia)"
+          },
+          {
+            title: "Senior Full Stack Developer (frontend oriented)",
+            company: "Terrific",
+            stack: "Sênior; Full Stack com foco em frontend",
+            model: "PJ; remoto (Brasil e outros 5 países LATAM)",
+            salary: "US$ 2.000 – 3.000/mês"
+          },
+          {
+            title: "ERPNext / Frappe Developer",
+            company: "Super Speciosa",
+            stack: "Python, ERPNext, JavaScript",
+            model: "Tempo integral; remoto LATAM",
+            salary: "US$ 2.000/mês"
+          }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("jobsContainer");
+    const searchInput = document.getElementById("searchInput");
+    const countBadge = document.getElementById("countBadge");
+    const emptyState = document.getElementById("emptyState");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let activeFilter = "all";
+
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
+      container.innerHTML = "";
+      let totalVisible = 0;
+
+      sections.forEach((section) => {
+        if (activeFilter !== "all" && section.id !== activeFilter) return;
+
+        const matchingJobs = section.jobs.filter((job) => {
+          if (!query) return true;
+          const haystack = [
+            job.title,
+            job.company,
+            job.stack,
+            job.model,
+            job.salary || ""
+          ].join(" ").toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (matchingJobs.length === 0) return;
+
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "section";
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "section-title";
+        titleEl.textContent = `${section.title} (${matchingJobs.length})`;
+        sectionEl.appendChild(titleEl);
+
+        const gridEl = document.createElement("div");
+        gridEl.className = "grid";
+
+        matchingJobs.forEach((job) => {
+          totalVisible++;
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const linksHtml = (job.links || [])
+            .map(
+              (l) =>
+                `<a class="btn-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
+            )
+            .join("");
+
+          card.innerHTML = `
+            <div>
+              <div class="card-header">
+                <h3>${job.title}</h3>
+                <div class="company">${job.company}</div>
+              </div>
+              <div class="meta" style="margin-top: 0.65rem;">
+                <div><strong>Nível/Stack:</strong> ${job.stack}</div>
+                <div><strong>Modelo:</strong> ${job.model}</div>
+              </div>
+              ${job.salary ? `<div class="badges" style="margin-top: 0.55rem;"><span class="badge salary">${job.salary}</span></div>` : ""}
+            </div>
+            ${linksHtml ? `<div class="card-footer">${linksHtml}</div>` : ""}
+          `;
+
+          gridEl.appendChild(card);
+        });
+
+        sectionEl.appendChild(gridEl);
+        container.appendChild(sectionEl);
+      });
+
+      countBadge.textContent = `${totalVisible} ${totalVisible === 1 ? "vaga" : "vagas"}`;
+      emptyState.style.display = totalVisible === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", render);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      if (theme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        themeToggle.textContent = "🌙 Tema escuro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggle.textContent = "☀️ Tema claro";
+      }
+      localStorage.setItem("vagas-theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("vagas-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(current === "light" ? "dark" : "light");
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Só você não faz isso no Linkedin — Documentação Completa do Vídeo</title>
+  <script>
+    (function () {
+      var THEME_KEY = "so_voce_nao_faz_isso_no_linkedin_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.38rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote-cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 3-col grid */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .tag-warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Interactive Step Explorer (GTM Case) */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Diagnostic Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .layers-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">LI</span>
+        <span>Posicionamento &amp; LinkedIn</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/0oAIsXOL4dw" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <p class="sidebar-title">Sumário</p>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral &amp; Tese</a></li>
+        <li><a href="#balada">2. Metáfora da Balada</a></li>
+        <li><a href="#founders-eua">3. Bastidor Startups EUA</a></li>
+        <li><a href="#caso-gtm">4. Caso Real de GTM</a></li>
+        <li><a href="#competencia-vs-percepcao">5. Competência vs. Percepção</a></li>
+        <li><a href="#mentoria">6. Polêmica &amp; Mentoria</a></li>
+        <li><a href="#mma-dose">7. MMA &amp; Dose Estratégica</a></li>
+        <li><a href="#diagnostico">8. Diagnóstico Interativo</a></li>
+        <li><a href="#checklist">9. Checklist Prático</a></li>
+        <li><a href="#analise-critica">10. Análise Crítica</a></li>
+        <li><a href="#referencias">11. Referências</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Checklist de Ação</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <header class="hero">
+        <div class="eyebrow">0oAIsXOL4dw · Carreira &amp; Posicionamento</div>
+        <h1>Só você não faz isso no Linkedin</h1>
+        <p class="hero-sub">
+          Documentação completa do vídeo de Lucas Albuquerque sobre por que profissionais tecnicamente inferiores conquistam oportunidades melhores — e a diferença prática entre <strong>competência técnica</strong>, <strong>storytelling</strong> e <strong>percepção de valor</strong>.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicado em</span>
+            <span class="meta-value">05/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">05m 04s (304s)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Formato Visual</span>
+            <span class="meta-value">Direto p/ câmera (sem slides)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO 1 -->
+      <section class="card" id="visao-geral">
+        <div class="section-head">
+          <h2 class="section-title">1. Visão Geral e Tese Central</h2>
+          <a class="ts-badge" href="https://youtu.be/0oAIsXOL4dw?t=0" target="_blank" rel="noopener noreferrer">▶ 00:00</a>
+        </div>
+        <p>
+          O vídeo parte de uma frustração comum entre desenvolvedores: ver profissionais aparentemente menos preparados conseguindo vagas, clientes ou posições melhores.
+        </p>
+        <div class="quote">
+          “Trabalhando com founders e executivos de startups americanas, percebi algo interessante sobre o mercado: competência técnica e percepção de competência são coisas completamente diferentes.”
+          <span class="quote-cite">— Descrição oficial do vídeo</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Modelos de posicionamento no mercado">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="puro">1. Competência Subcomunicada</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="narrativa">2. Narrativa sem Fundo</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="ideal">3. Posicionamento Estratégico</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="puro">
+          <strong>O dev "100% literal":</strong> executa bem, resolve problemas difíceis, mas lista tarefas secas no LinkedIn. Resultado: fica invisível para recrutadores, <em>founders</em> e decisores não técnicos.
+        </div>
+        <div class="tab-panel" data-panel="narrativa">
+          <strong>O vendedor de autoridade (Caso GTM):</strong> domina <em>storytelling</em>, cita clientes internacionais e métricas de impacto, impressiona decisores iniciais — mas trava quando alguém técnico pergunta <em>“como exatamente você fez isso?”</em>.
+        </div>
+        <div class="tab-panel" data-panel="ideal">
+          <strong>O ponto de equilíbrio (tese da descrição):</strong> <em>“Não se trata de inventar experiências, mas de entender como o mercado percebe o seu valor.”</em> Profundidade técnica real combinada com <em>cases</em> claros e verificáveis.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2 -->
+      <section class="card" id="balada">
+        <div class="section-head">
+          <h2 class="section-title">2. A Metáfora da Balada: "Todo Mundo Aditivado"</h2>
+          <a class="ts-badge" href="https://youtu.be/0oAIsXOL4dw?t=0" target="_blank" rel="noopener noreferrer">▶ 00:00 – 00:58</a>
+        </div>
+        <p>
+          Lucas inicia com uma analogia: você chega a uma balada bem arrumado e percebe que todo mundo ao redor está "aditivado" (uns com álcool, outros com uma "pílula mágica"), enquanto <strong>só você está puro</strong>.
+        </p>
+        <ul>
+          <li><strong>Tradução para o LinkedIn:</strong> você é a única pessoa contando 100% literalmente cada experiência e tarefa sem nenhum tempero narrativo.</li>
+          <li><strong>Consequência:</strong> essa postura purista costuma deixar o bom desenvolvedor <em>“fora do grupinho”</em> que acessa as melhores oportunidades.</li>
+          <li><strong>Escolha consciente:</strong> recusar esse jogo é um direito seu (como escolher não beber na festa), mas quem decide competir precisa entender a regra real do ambiente — <em>“dadas as devidas proporções, você não vai ficar drogado”</em>.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 3 -->
+      <section class="card" id="founders-eua">
+        <div class="section-head">
+          <h2 class="section-title">3. O Bastidor das Startups Americanas</h2>
+          <a class="ts-badge" href="https://youtu.be/0oAIsXOL4dw?t=58" target="_blank" rel="noopener noreferrer">▶ 00:58 – 01:44</a>
+        </div>
+        <p>
+          Trabalhando em uma empresa nos Estados Unidos que mantém uma comunidade de <em>founders</em> e realiza diversos eventos, Lucas observa de perto o padrão de perfil de fundadores que captam investimento:
+        </p>
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-info">Perfil</span>
+            <h4>Títulos Grandiosos</h4>
+            <p>Descrições superlativas e certificações empilhadas que comunicam status imediato.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">Narrativa</span>
+            <h4>Marcos de Pioneirismo</h4>
+            <p>Histórias apresentadas como <em>“foi o primeiro de não sei o quê a fazer...”</em> para gerar autoridade.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-warn">Limite</span>
+            <h4>Teste Técnico</h4>
+            <p>O encantamento funciona perfeitamente <strong>até o momento de entrar em algo técnico</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4 -->
+      <section class="card" id="caso-gtm">
+        <div class="section-head">
+          <h2 class="section-title">4. O Caso Real de GTM (Go-To-Market) na Startup Americana</h2>
+          <a class="ts-badge" href="https://youtu.be/0oAIsXOL4dw?t=104" target="_blank" rel="noopener noreferrer">▶ 01:44 – 03:04</a>
+        </div>
+        <p>
+          Lucas explica que <strong>GTM (Go-To-Market)</strong> envolve criar sistemas que aumentam a receita da empresa — área da qual ele mesmo vinha cuidando recentemente, apesar de ser o <strong>CTO</strong>. Clique nas etapas abaixo para explorar o episódio:
+        </p>
+
+        <div class="layers-layout">
+          <div class="layer-nav" role="tablist" aria-label="Etapas do caso de GTM">
+            <button class="layer-btn active" type="button" data-layer="1">
+              <span class="layer-num">1</span>
+              <span class="layer-btn-label">A Call Paga pelo CEO</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="2">
+              <span class="layer-num">2</span>
+              <span class="layer-btn-label">Desvio por Autoridade</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="3">
+              <span class="layer-num">3</span>
+              <span class="layer-btn-label">O "Como" Nunca Chega</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="4">
+              <span class="layer-num">4</span>
+              <span class="layer-btn-label">Discordância com o CEO</span>
+            </button>
+          </div>
+
+          <div class="layer-detail">
+            <div class="layer-pane active" data-layer-pane="1">
+              <h3>1. O Convite e a Expectativa (01:57)</h3>
+              <p>O CEO da startup americana marcou e pagou uma reunião com um especialista externo de GTM. Lucas participou por estar liderando essa frente internamente como CTO.</p>
+              <p><strong>Expectativa:</strong> sair da <em>call</em> com mecanismos aplicáveis e clareza técnica de execução.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="2">
+              <h3>2. Storytelling + Argumento de Autoridade (02:09)</h3>
+              <p>Na percepção técnica de Lucas, o consultor <em>“não sabia muita coisa”</em>, mas se vendia com maestria. Sempre que não sabia dar uma resposta técnica aprofundada, ele desviava para histórias de autoridade:</p>
+              <div class="quote warn">
+                “Quando eu estava com um cliente de Dubai, eu fiz isso... [número expressivo]”
+              </div>
+            </div>
+            <div class="layer-pane" data-layer-pane="3">
+              <h3>3. O Ponto Cego: Zero Profundidade no "Como" (02:28)</h3>
+              <p>Ele entregava sempre o lugar, o cliente e um número muito bom — mas <strong>nunca explicava o como</strong> (<em>“nunca fala do como, nunca, nunca, nunca”</em>), mesmo com a empresa pagando pela consultoria.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="4">
+              <h3>4. O Choque de Percepção com o CEO (02:47 – 03:04)</h3>
+              <p>Ao fim da reunião, Lucas perguntou ao CEO se não tinha sido uma <em>call</em> ruim. O CEO discordou: <em>“Não, mas você não viu as coisas que ele entregou?”</em></p>
+              <p>Lucas retrucou que haviam pago para entender <strong>o como</strong>, e não <strong>o que</strong> o consultor já havia feito. Ainda assim, o fato concreto permaneceu: <strong>o consultor impressionou os decisores</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5 -->
+      <section class="card" id="competencia-vs-percepcao">
+        <div class="section-head">
+          <h2 class="section-title">5. Competência Técnica vs. Percepção na Entrevista</h2>
+          <a class="ts-badge" href="https://youtu.be/0oAIsXOL4dw?t=184" target="_blank" rel="noopener noreferrer">▶ 03:04 – 03:57</a>
+        </div>
+        <p>
+          Lucas projeta o episódio para uma disputa real de vaga: se ele e o consultor de GTM estivessem concorrendo à mesma posição em uma área correlata, <strong>o consultor seria contratado e Lucas não</strong>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critério</th>
+                <th>Consultor do Caso (Alta Percepção)</th>
+                <th>Profissional Purista (Foco Técnico)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LinkedIn e Cases</strong></td>
+                <td>Possui todos os <em>cases</em> estruturados e um LinkedIn construído para gerar encantamento.</td>
+                <td>Bom perfil técnico, mas sem narrativa voltada a impressionar decisores.</td>
+              </tr>
+              <tr>
+                <td><strong>Em Entrevista</strong></td>
+                <td>Conta histórias envolventes que encantam quem está avaliando.</td>
+                <td>Foca na execução literal e espera que a competência fale sozinha.</td>
+              </tr>
+              <tr>
+                <td><strong>Escopo no Mercado</strong></td>
+                <td colspan="2">Lucas afirma que isso não ocorre só fora da tecnologia: a maior parte dos <strong>devs</strong> e <strong>CTOs</strong> também aumenta/amplifica suas entregas no LinkedIn.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6 -->
+      <section class="card" id="mentoria">
+        <div class="section-head">
+          <h2 class="section-title">6. Polêmica, Viralização e a Mentoria para Devs</h2>
+          <a class="ts-badge" href="https://youtu.be/0oAIsXOL4dw?t=237" target="_blank" rel="noopener noreferrer">▶ 03:57 – 04:34</a>
+        </div>
+        <p>
+          Aos 4 minutos, Lucas reconhece o tom polêmico da fala (<em>“já me comprometi demais... espero que não viralize, mas vai viralizar”</em>), pede engajamento (curtir, comentar e compartilhar) e apresenta sua mentoria em <code>devsmafia.com/mentoria</code>:
+        </p>
+        <ul>
+          <li><strong>Objetivos atendidos:</strong> ganhar em dólar, conseguir o primeiro emprego ou ganhar mais no Brasil.</li>
+          <li><strong>Conexão direta com o vídeo:</strong> ajudar desenvolvedores a estruturar e apresentar <em>“um monte de case legal”</em> para melhorar a percepção de valor no mercado.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 7 -->
+      <section class="card" id="mma-dose">
+        <div class="section-head">
+          <h2 class="section-title">7. A Metáfora do MMA/Atletismo e a Dose Estratégica</h2>
+          <a class="ts-badge" href="https://youtu.be/0oAIsXOL4dw?t=274" target="_blank" rel="noopener noreferrer">▶ 04:34 – 05:04</a>
+        </div>
+        <p>
+          No minuto final, Lucas substitui a analogia da balada por uma <strong>luta de MMA</strong> ou uma prova de <strong>atletismo</strong>: tentar ganhar "puro" de um pelotão inteiro que não está puro cria uma assimetria difícil de superar apenas com esforço silencioso.
+        </p>
+        <div class="quote source">
+          “Ainda que você não tome a quantidade de drogas que eles tomem, uma pílulazinha ali, outra aqui te ajude.”
+          <span class="quote-cite">— Lucas Albuquerque (04:52), usando a metáfora para defender doses estratégicas de posicionamento e storytelling</span>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8 -->
+      <section class="card" id="diagnostico">
+        <div class="section-head">
+          <h2 class="section-title">8. Diagnóstico Interativo: Onde Seu Posicionamento Falha?</h2>
+          <span class="ts-badge">🧭 Autoavaliação</span>
+        </div>
+        <p>
+          Clique em cada pergunta para diagnosticar se você está subcomunicando sua competência técnica:
+        </p>
+        <div class="diag-grid">
+          <details class="diag">
+            <summary>Você lista tarefas ou apresenta cases?</summary>
+            <p>Listar <em>“desenvolvi APIs em Node”</em> descreve atividade. Um <em>case</em> mostra contexto, decisão técnica, métrica de negócio e resultado real.</p>
+          </details>
+          <details class="diag">
+            <summary>Você explica o "O quê" sem dominar o "Como"?</summary>
+            <p>Sem o "como", você cai na armadilha do consultor de GTM: impressiona na triagem, mas reprova quando um CTO ou Staff Engineer aprofunda na arquitetura.</p>
+          </details>
+          <details class="diag">
+            <summary>Seu perfil fala apenas com outros devs?</summary>
+            <p>Quem aprova orçamento e contratação muitas vezes são CEOs, founders e recrutadores. Traduza impacto técnico em receita, velocidade, custo ou confiabilidade.</p>
+          </details>
+          <details class="diag">
+            <summary>Suas conquistas têm evidências verificáveis?</summary>
+            <p>A diferença entre exagero vazio e posicionamento sólido está nas provas: links, repositórios, artigos, demos e métricas reais que você consegue defender ao vivo.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 9 -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">9. Checklist Prático (Posicionamento sem Mentir)</h2>
+          <span class="ts-badge">🛠 Guia de Execução</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 6 itens concluídos</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist" data-group="practice">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="li-headline" />
+              <span>
+                <span class="check-title">Reescrever a Headline com foco em valor e especialidade</span>
+                <span class="check-desc">Trocar títulos genéricos por domínio, stack principal e tipo de problema que você resolve.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="li-cases" />
+              <span>
+                <span class="check-title">Converter experiências em Contexto → Ação → Resultado</span>
+                <span class="check-desc">Destacar impacto mensurável (latência, receita, custo, escala) em vez de apenas listar tecnologias.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="li-como" />
+              <span>
+                <span class="check-title">Preparar o "Como" técnico de cada case</span>
+                <span class="check-desc">Garantir domínio dos trade-offs arquiteturais e decisões por trás de cada número citado.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="li-provas" />
+              <span>
+                <span class="check-title">Anexar evidências verificáveis no perfil</span>
+                <span class="check-desc">Links para GitHub, artigos técnicos, palestras ou demos que sustentem sua narrativa sem inventar fatos.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="li-banco" />
+              <span>
+                <span class="check-title">Montar um banco de 3 a 5 histórias de impacto</span>
+                <span class="check-desc">Ter casos prontos e ensaiados para entrevistas com recrutadores, founders e hiring managers.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="li-cadencia" />
+              <span>
+                <span class="check-title">Publicar bastidores técnicos com consistência</span>
+                <span class="check-desc">Construir autoridade e percepção de competência antes de precisar abrir busca ativa por vagas.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 10 -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">10. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+        <p>
+          Leitura independente separando os acertos estratégicos da fala dos riscos e lacunas práticas:
+        </p>
+
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Diagnóstico certeiro:</strong> separa com clareza <em>competência técnica</em> de <em>percepção de competência</em>, atacando a ilusão de que “código bom fala sozinho”.</li>
+              <li><strong>Caso real memorável:</strong> o episódio da <em>call</em> de GTM mostra exatamente como CEOs/founders julgam valor de forma diferente de um CTO.</li>
+              <li><strong>Síntese direta (5 min):</strong> mensagem objetiva sobre a importância de ter <em>cases</em> bem contados.</li>
+            </ul>
+          </div>
+
+          <div class="crit-box cons">
+            <h3>Lacunas, Viés e Trade-offs</h3>
+            <ul>
+              <li><strong>Tensão entre áudio e descrição:</strong> o áudio fala em <em>“inventar”</em> e <em>“pílulazinha”</em>, enquanto apenas a descrição esclarece <em>“não se trata de inventar experiências”</em>. Mentir em currículo colapsa em entrevistas técnicas sérias.</li>
+              <li><strong>Sem exemplos práticos no vídeo:</strong> não mostra antes/depois de um perfil de LinkedIn nem estrutura um <em>case</em> modelo.</li>
+              <li><strong>Limite do “efeito GTM”:</strong> narrativa pura abre portas, mas sem o <em>“como”</em> técnico ela falha diante de pares seniores.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>Veredito:</strong> Excelente provocação de carreira para desenvolvedores que subcomunicam suas entregas. A aplicação mais inteligente não é copiar exageros alheios, mas transformar trabalho técnico real em <em>cases</em> compreensíveis para quem contrata.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 11 -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">11. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/0oAIsXOL4dw" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>Só você não faz isso no Linkedin — Lucas Albuquerque (05/12/2026)</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=0oAIsXOL4dw" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria Devs Mafia</strong>
+            <span>Mentoria individual paga citada no vídeo e na descrição</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram (@lucasadvice)</strong>
+            <span>Perfil oficial do autor listado na descrição do vídeo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir dos metadados, transcrição completa e análise visual do vídeo.</span>
+    <span>Arquivo complementar: <code>so-voce-nao-faz-isso-no-linkedin.md</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "so_voce_nao_faz_isso_no_linkedin_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Interactive Tabs (Positioning Models)
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", String(b.dataset.tab === target));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.panel === target);
+          });
+        });
+      });
+
+      // 5. GTM Case Interactive Step Explorer
+      var layerBtns = document.querySelectorAll(".layer-btn");
+      var layerPanes = document.querySelectorAll(".layer-pane");
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.layer;
+          layerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.layer === id);
+          });
+          layerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.layerPane === id);
+          });
+        });
+      });
+
+      // 6. Persistent Checklists
+      var CHECK_KEY = "so_voce_nao_faz_isso_no_linkedin_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

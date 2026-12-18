@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startups Early Stage, AI Engineering e Vagas em Dólar (2026–2027)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121932;
+      --surface-2: #182242;
+      --text: #e6ebf5;
+      --muted: #9aa7c7;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --border: #25325c;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2fa;
+      --text: #141c33;
+      --muted: #52607d;
+      --accent: #2563eb;
+      --accent-2: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: #d8e0f0;
+      --shadow: 0 10px 26px rgba(20, 28, 51, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+
+    button.theme-toggle {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    button.theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .video-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .video-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .video-card small {
+      display: block;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .video-card span {
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .kpi span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(96, 165, 250, 0.16);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .pillar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .pillar h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .box-good {
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .box-warn {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .box-risk {
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .box-good h3 { color: var(--accent-2); margin-top: 0; font-size: 1rem; }
+    .box-warn h3 { color: var(--warn); margin-top: 0; font-size: 1rem; }
+    .box-risk h3 { color: var(--danger); margin-top: 0; font-size: 1rem; }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="top-bar">
+        <span class="badge">Resumo + Análise Crítica • Carreira Dev</span>
+        <button class="theme-toggle" id="themeBtn" type="button">Alternar tema</button>
+      </div>
+      <h1>Startups Early Stage, AI Engineering e Vagas em Dólar (2026–2027)</h1>
+      <p class="subtitle">
+        Síntese completa dos dois vídeos de <strong>Lucas Albuquerque</strong> (CTO da startup americana <em>Hubble</em> e criador da <em>DEVSMAFIA</em>), publicados em 24/11/2026.
+      </p>
+      <div class="video-links">
+        <a class="video-card" href="https://youtu.be/e_JEt8l3iHo" target="_blank" rel="noopener noreferrer">
+          <small>Vídeo 1 • 12:42</small>
+          <span>DEVS: O Mercado de US$ 6 a 10 MIL por Mês Que Você Está Ignorando</span>
+        </a>
+        <a class="video-card" href="https://youtu.be/zojuTJWx_GE" target="_blank" rel="noopener noreferrer">
+          <small>Vídeo 2 • 6:11</small>
+          <span>DEVS: É Aqui Que Estão as Vagas de 2027</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <strong>US$ 6k – 10k/mês</strong>
+        <span>Faixa salarial citada (US$ 6k–8k mais realista; 9k–10k acima)</span>
+      </div>
+      <div class="kpi">
+        <strong>US$ 500k – 2M</strong>
+        <span>Captação típica de uma startup americana <em>early stage</em></span>
+      </div>
+      <div class="kpi">
+        <strong>5 a 15 pessoas</strong>
+        <span>Tamanho dos times (comumente 6–7 pessoas no <em>founding team</em>)</span>
+      </div>
+      <div class="kpi">
+        <strong>US$ 102 bilhões</strong>
+        <span>Investimento em IA no Q3/2026 (Crunchbase Global Funding Report)</span>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2><span class="num">1</span> Por que esse mercado existe (Arbitragem Geográfica)</h2>
+      <ul>
+        <li><strong>Startups <em>early stage</em></strong> (pré-seed/seed via investidor anjo ou VC) precisam provar rapidamente que o produto se paga e gera tração para captar a próxima rodada (como o exemplo pessoal citado: de US$ 300 mil até uma rodada de US$ 4 milhões).</li>
+        <li>Todo mês há <em>investor reports</em> cobrando métricas como <strong>gastos, lucro e CAC</strong> (custo de aquisição de cliente).</li>
+        <li>Um salário de <strong>US$ 6 mil a US$ 10 mil/mês</strong> não é competitivo para um engenheiro sênior morando nos EUA, mas representa um salto expressivo para quem ganha R$ 8 mil a R$ 15 mil no Brasil.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Cargos e Posições Mais Comuns</h2>
+      <p>Segundo os vídeos, as <em>hard skills</em> são muito parecidas; o título da vaga muda conforme o escopo do produto:</p>
+      <div class="pill-list">
+        <span class="pill">AI Engineer</span>
+        <span class="pill">Founding Engineer</span>
+        <span class="pill">Founding AI Engineer</span>
+        <span class="pill">Product Engineer</span>
+        <span class="pill">Product AI Engineer</span>
+        <span class="pill">Forward Deployed Engineer</span>
+      </div>
+      <p>O engenheiro atua junto ao <em>founding team</em> (CEO, CTO, Founding CMO e vendas / <em>founding GTM</em>) para construir, testar hipóteses no mercado e pivotar rápido.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> Como Funciona o Recrutamento Terceirizado</h2>
+      <ul>
+        <li>Grande parte dessas contratações passa por <strong>agências e recrutadores terceirizados</strong> (muitos brasileiros recrutando para os EUA).</li>
+        <li><strong>Comissão por sucesso:</strong> o recrutador recebe o equivalente a <strong>20% a 30% do salário anual</strong> (pago pela empresa contratante), apenas se você for contratado.</li>
+        <li><strong>Filtro por <em>match</em> direto:</strong> se a vaga pede <code>LangChain</code>, <code>LangGraph</code>, <code>LangSmith</code> e experiência com agentes de IA, e você não tem isso no perfil/currículo, <strong>12–15 anos em stacks tradicionais</strong> (Java, PHP, Node) pouco ajudam na triagem inicial.</li>
+        <li>Nos exemplos citados, muitas vagas pedem ~4 anos de experiência (com casos citados de mentorados com 2 anos ganhando US$ 6k–8k).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span> Os 3 Pilares Exigidos Pelas Startups</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>1. Domínio de Negócio</h3>
+          <p>Entender CAC, custo de infra, lucro, <em>break-even</em>, nº de usuários e transações. Na entrevista, avaliam o quanto você entende do negócio da empresa em que trabalha <strong>hoje</strong>.</p>
+        </div>
+        <div class="pillar">
+          <h3>2. AI Engineering &amp; Agentes</h3>
+          <p>Construir produtos com IA, dominar <strong>Spec-Driven Development</strong>, criar um bom <strong>harness</strong> e usar agentes para automatizar fluxos de trabalho e rotina pessoal.</p>
+        </div>
+        <div class="pillar">
+          <h3>3. Fundamentos (Sem "Vibe Coding")</h3>
+          <p>Não basta gerar código com IA: todos os processos cobram <strong>System Design</strong> e <strong>entrevista de fundamentos</strong> para defender tudo o que foi implementado.</p>
+        </div>
+      </div>
+
+      <div class="box-risk">
+        <h3>Riscos e Trade-offs Explícitos</h3>
+        <ul>
+          <li><strong>Runway curto (1–2 anos):</strong> se o produto não provar tração, a empresa pode falir.</li>
+          <li><strong>Rotina pesada:</strong> pressão alta, corrida contra o tempo, lançar rápido, errar e refazer até encontrar <em>product-market fit</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span> Análise Crítica (Sinal vs. Ruído)</h2>
+      <div class="split">
+        <div class="box-good">
+          <h3>O que é sólido e real</h3>
+          <ul>
+            <li>Arbitragem geográfica de US$ 6k–8k/mês faz total sentido econômico para startups americanas enxutas.</li>
+            <li>Visão de negócio e postura de <em>Product/Founding Engineer</em> diferenciam muito em times de 5–15 pessoas.</li>
+            <li>Alerta acertado contra <em>vibe coding</em>: <strong>System Design</strong> e fundamentos continuam sendo filtro real.</li>
+            <li>Explicação precisa de como <em>contingency recruiters</em> filtram por palavras-chave e stacks de IA.</li>
+          </ul>
+        </div>
+        <div class="box-warn">
+          <h3>Pontos de atenção e viés</h3>
+          <ul>
+            <li><strong>Funil de vendas:</strong> ambos os vídeos promovem a mentoria paga (<code>devsmafia.com/mentoria</code>), usando urgência e casos excepcionais como regra.</li>
+            <li><strong>Nuance dos US$ 102B:</strong> o dado do Crunchbase Q3/2026 é real (~64% dos US$ 159B globais de VC), mas puxado por <strong>27 mega-rodadas de US$ 1B+</strong>, não só por startups <em>early stage</em>.</li>
+            <li><strong>Filtros subestimados:</strong> inglês fluente sob pressão com founders/clientes é eliminatório, e automação pessoal com agentes ≠ <strong>AI Engineering de produção</strong> (<em>evals</em>, latência, custo, guardrails).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">6</span> Checklist Prático de Ação</h2>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="c1" />
+          <label for="c1">Mapear métricas do negócio atual (problema resolvido, receita/usuários, transações e custo de infra).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="c2" />
+          <label for="c2">Construir projetos reais de <strong>AI Engineering</strong> (agentes, orquestração, <em>evals</em> e observabilidade).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="c3" />
+          <label for="c3">Aplicar <strong>Spec-Driven Development</strong> com IA mantendo domínio técnico completo do código.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="c4" />
+          <label for="c4">Treinar <strong>System Design</strong> e defesa de fundamentos técnicos em inglês.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="c5" />
+          <label for="c5">Atualizar LinkedIn e currículo em inglês destacando impacto de produto e palavras-chave de IA.</label>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Gerado a partir da análise direta dos vídeos de Lucas Albuquerque (24/11/2026) • Documento offline
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("themeBtn");
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+  </script>
+</body>
+</html>

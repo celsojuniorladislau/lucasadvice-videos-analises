@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dá pra ganhar em dólar sendo um dev meia boca? — Documentação Completa</title>
+  <script>
+    (function () {
+      var THEME_KEY = "da_pra_ganhar_em_dolar_sendo_dev_meia_boca_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color 0.15s var(--ease); }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .topbar.scrolled { background: var(--header-bg-scrolled); box-shadow: var(--header-shadow); }
+
+    .topbar-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0.75rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-weight: 800; font-size: 0.95rem; color: var(--text); letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; color: var(--text); }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent); color: #fff;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .yt-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.84rem; font-weight: 600; padding: 0.4rem 0.75rem;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .yt-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .theme-group {
+      display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px; gap: 2px;
+    }
+    .theme-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+      padding: 0.32rem 0.65rem; border-radius: 999px; cursor: pointer;
+    }
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .page {
+      max-width: var(--max-w); margin: 0 auto; padding: 2rem 1.25rem 4.5rem;
+      display: grid; grid-template-columns: 255px minmax(0, 1fr); gap: 2.25rem; align-items: start;
+    }
+
+    .sidebar {
+      position: sticky; top: 84px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.15rem; box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px); overflow-y: auto;
+    }
+    .sidebar-title {
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem;
+    }
+    .toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.18rem; }
+    .toc a {
+      display: block; font-size: 0.84rem; font-weight: 500; color: var(--muted);
+      padding: 0.38rem 0.6rem; border-radius: 8px; border-left: 2px solid transparent;
+    }
+    .toc a:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
+    .toc a.active { background: var(--accent-tint); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+
+    .sidebar-progress { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .sidebar-progress-head {
+      display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 0.45rem;
+    }
+    .mini-track { height: 7px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; width: 0%; background: var(--ok); border-radius: 999px; transition: width 0.25s var(--ease); }
+
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 1.75rem; }
+
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 2rem; box-shadow: var(--card-shadow); position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono);
+      font-size: 0.78rem; font-weight: 600; color: var(--accent); background: var(--accent-tint);
+      padding: 0.28rem 0.65rem; border-radius: 999px; margin-bottom: 0.9rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.75rem; font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.18; letter-spacing: -0.03em; font-weight: 800;
+    }
+    .hero-sub { margin: 0 0 1.35rem; color: var(--muted); font-size: 1.02rem; max-width: 68ch; }
+
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem;
+      padding-top: 1.15rem; border-top: 1px solid var(--border);
+    }
+    .meta-item {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+    .meta-label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .meta-value { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); margin-top: 0.15rem; }
+
+    section.card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem 1.85rem; box-shadow: var(--card-shadow);
+    }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;
+    }
+    .section-title { margin: 0; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.28; }
+
+    .ts-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono);
+      font-size: 0.78rem; font-weight: 600; color: var(--accent); background: var(--accent-tint);
+      border: 1px solid transparent; padding: 0.25rem 0.6rem; border-radius: 999px; white-space: nowrap;
+    }
+    .ts-badge:hover { border-color: var(--accent); text-decoration: none; }
+
+    p { margin: 0 0 0.95rem; }
+    p:last-child { margin-bottom: 0; }
+    h3 { font-size: 1.04rem; font-weight: 700; margin: 1.25rem 0 0.55rem; letter-spacing: -0.01em; }
+    ul, ol { margin: 0.4rem 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.42rem; }
+
+    .quote {
+      margin: 1rem 0; padding: 1rem 1.15rem; border-left: 4px solid var(--accent);
+      background: var(--accent-tint); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.95rem;
+    }
+    .quote.ok { border-left-color: var(--ok); background: var(--ok-tint); }
+    .quote.warn { border-left-color: var(--warn); background: var(--warn-tint); }
+
+    .table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+    th, td { padding: 0.78rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    .tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin: 1rem 0; }
+    .mini-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; }
+    .mini-card.highlight { background: var(--accent-tint); border-color: var(--accent); }
+    .mini-card .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; font-family: var(--font-mono);
+      text-transform: uppercase; padding: 0.15rem 0.48rem; border-radius: 6px; margin-bottom: 0.5rem;
+    }
+    .tag-bad { background: var(--danger-tint); color: var(--danger); }
+    .tag-good { background: var(--ok-tint); color: var(--ok); }
+    .tag-info { background: var(--accent-tint); color: var(--accent); }
+    .mini-card h4 { margin: 0 0 0.4rem; font-size: 0.98rem; font-weight: 700; }
+    .mini-card p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.9rem 0 1rem; }
+    .tab-btn {
+      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 700; padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted); cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+    .tab-panel { display: none; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.15rem 1.25rem; }
+    .tab-panel.active { display: block; }
+
+    /* Diagram SVG container */
+    .diagram-box {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 620px;
+    }
+
+    /* Interactive Funnel Simulator */
+    .sim-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .sim-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .sim-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .sim-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+    }
+    .sim-stat span { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .sim-stat strong { display: block; font-size: 1.15rem; font-family: var(--font-mono); color: var(--accent); margin-top: 0.15rem; }
+
+    /* Accordion */
+    .diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+    details.diag { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem 0.95rem; }
+    details.diag[open] { border-color: var(--accent); background: var(--surface); }
+    details.diag summary {
+      font-weight: 700; font-size: 0.92rem; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    details.diag summary::-webkit-details-marker { display: none; }
+    details.diag summary::after { content: "+"; font-family: var(--font-mono); font-size: 1rem; color: var(--accent); font-weight: 700; }
+    details.diag[open] summary::after { content: "−"; }
+    details.diag p { margin: 0.65rem 0 0; font-size: 0.86rem; color: var(--muted); }
+
+    /* Checklists */
+    .check-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      margin-bottom: 0.9rem; padding: 0.75rem 1rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .check-stats { font-size: 0.88rem; font-weight: 700; }
+    .btn-ghost {
+      font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.7rem;
+      border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .checklist { list-style: none; padding: 0; margin: 0.6rem 0 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.7rem 0.9rem;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+    }
+    .check-item:hover { border-color: var(--accent); }
+    .check-item input[type="checkbox"] { margin-top: 0.22rem; width: 17px; height: 17px; accent-color: var(--ok); cursor: pointer; flex-shrink: 0; }
+    .check-item.done { border-color: var(--ok); background: var(--ok-tint); }
+    .check-item.done .check-title { text-decoration: line-through; opacity: 0.82; }
+    .check-title { display: block; font-weight: 700; font-size: 0.92rem; }
+    .check-desc { display: block; font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .crit-box { border-radius: var(--radius-sm); padding: 1.15rem 1.25rem; border: 1px solid var(--border); background: var(--surface-alt); }
+    .crit-box.pros { border-top: 3px solid var(--ok); }
+    .crit-box.cons { border-top: 3px solid var(--warn); }
+    .crit-box h3 { margin-top: 0; font-size: 1rem; }
+    .crit-box ul { margin-bottom: 0; font-size: 0.9rem; }
+
+    .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+    .ref-card {
+      display: block; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem; color: var(--text); transition: border-color 0.15s, transform 0.15s;
+    }
+    .ref-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .ref-card strong { display: block; font-size: 0.92rem; color: var(--accent); margin-bottom: 0.2rem; }
+    .ref-card span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+    footer {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem 3rem; color: var(--muted);
+      font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .page { grid-template-columns: 1fr; gap: 1.25rem; }
+      .sidebar { position: static; max-height: none; }
+      .tri-grid, .split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero, section.card { padding: 1.3rem 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">USD</span>
+        <span>Vaga em Dólar — Estratégia Inicial</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/EB3DE1nN63Q" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <p class="sidebar-title">Sumário</p>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral &amp; Tese</a></li>
+        <li><a href="#manada">2. Manada vs. Oportunidade</a></li>
+        <li><a href="#barra-tecnica">3. Barra Técnica &amp; 1º Eng.</a></li>
+        <li><a href="#stealth">4. Startups em Stealth</a></li>
+        <li><a href="#solo-engineer">5. Solo Engineer &amp; Fuso</a></li>
+        <li><a href="#sair-do-limbo">6. Estratégia Sair do Limbo</a></li>
+        <li><a href="#consultorias">7. Por que Não Consultoria</a></li>
+        <li><a href="#mapa-estrategico">8. Mapa &amp; Simulador</a></li>
+        <li><a href="#checklist">9. Checklist Prático</a></li>
+        <li><a href="#analise-critica">10. Análise Crítica</a></li>
+        <li><a href="#referencias">11. Referências</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Seu Progresso</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="hero" id="visao-geral">
+        <span class="eyebrow">DOCUMENTAÇÃO ESTRATÉGICA DO VÍDEO</span>
+        <h1>Dá pra ganhar em dólar sendo um dev meia boca?</h1>
+        <p class="hero-sub">
+          Documentação estruturada e análise crítica do vídeo de <strong>Lucas Albuquerque</strong> sobre como devs com urgência financeira ou pouco tempo para processos longos podem entrar no mercado internacional (ou sair do desemprego no Brasil) mirando startups em <em>stealth mode</em> e vagas de <em>Solo Engineer</em> como ponte para vagas maiores.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicação</span>
+            <span class="meta-value">11/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">05m05s</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Estratégia Central</span>
+            <span class="meta-value">1º Engenheiro / Stealth</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO 2 -->
+      <section class="card" id="manada">
+        <div class="section-head">
+          <h2 class="section-title">2. Onde Está a “Manada” vs. Onde Está a Oportunidade</h2>
+          <a class="ts-badge" href="https://youtu.be/EB3DE1nN63Q?t=0" target="_blank" rel="noopener noreferrer">⏱ 00:00 – 01:33</a>
+        </div>
+        <p>
+          A maior parte das vagas internacionais visíveis está em startups que aplicam <strong>4, 5 ou 6 etapas</strong> técnicas exigentes (<em>Coding Challenge</em>, <em>Harness Engineering</em>, <em>System Design</em> e revisões profundas). Quem chega pressionado pelo tempo financeiro muitas vezes ainda não tem essa preparação completa.
+        </p>
+        <div class="quote warn">
+          <strong>Dois avisos importantes do autor:</strong> (1) você <em>não</em> deve parar de se preparar e tentar processos maiores, pois vai precisar deles no longo prazo; (2) entrar por uma rota mais acessível não significa ser um “nó cego” ou puro <em>vibe coder</em>.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3 -->
+      <section class="card" id="barra-tecnica">
+        <div class="section-head">
+          <h2 class="section-title">3. A Lógica da Barra Técnica e o Papel de 1º Engenheiro</h2>
+          <a class="ts-badge" href="https://youtu.be/EB3DE1nN63Q?t=93" target="_blank" rel="noopener noreferrer">⏱ 01:33 – 02:29</a>
+        </div>
+        <p>
+          A régua técnica de uma empresa costuma ser definida pelos engenheiros seniores que já trabalham nela. Quando você mira uma startup nascente onde será o <strong>1º engenheiro</strong> (ou 2º), não há equipe técnica prévia impondo uma barra alta — o foco do fundador é ter alguém que tire o produto do papel.
+        </p>
+
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-info">Entrada</span>
+            <h4>US$ 1.000 / mês</h4>
+            <p>Citado como ~R$ 6.000/mês. Já resolve o aperto financeiro imediato de quem está sem renda ou ganhando pouco no Brasil.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">Intermediário</span>
+            <h4>US$ 2.500 / mês</h4>
+            <p>Faixa realista em fundadores em início de operação que já possuem pequena reserva ou faturamento inicial.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">Teto citado</span>
+            <h4>US$ 3.000 – 4.000 / mês</h4>
+            <p>Possível em startups em <em>stealth mode</em> com um pouco mais de capital inicial buscando o primeiro dev dedicado.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4 -->
+      <section class="card" id="stealth">
+        <div class="section-head">
+          <h2 class="section-title">4. Startups em <em>Stealth Mode</em> e Volume de Abordagem</h2>
+          <a class="ts-badge" href="https://youtu.be/EB3DE1nN63Q?t=149" target="_blank" rel="noopener noreferrer">⏱ 02:29 – 03:07</a>
+        </div>
+        <p>
+          Fundadores em <strong>stealth mode</strong> estão construindo suas empresas antes do lançamento público. Muitos não têm dinheiro nenhum — por isso a conversão individual é baixa e exige escala:
+        </p>
+        <ul>
+          <li><strong>Volume recomendado:</strong> abordar <strong>no mínimo ~5.000 fundadores</strong> para filtrar quem realmente tem capital para pagar US$ 1.000 a US$ 3.000/mês.</li>
+          <li><strong>Automação com AI Agent:</strong> como desenvolvedor, você pode construir um agente de IA para garimpar perfis em <em>stealth</em> no LinkedIn e ajudar na prospecção.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 5 -->
+      <section class="card" id="solo-engineer">
+        <div class="section-head">
+          <h2 class="section-title">5. Vagas de <em>Solo Engineer</em>, Fuso Horário e Outreach</h2>
+          <a class="ts-badge" href="https://youtu.be/EB3DE1nN63Q?t=187" target="_blank" rel="noopener noreferrer">⏱ 03:07 – 03:54</a>
+        </div>
+        <p>
+          Mesmo fora do rótulo <em>stealth</em>, empresas pequenas recém-iniciadas precisam de um <strong>Solo Engineer</strong>:
+        </p>
+        <ul>
+          <li><strong>Alcance global com filtro de fuso:</strong> mire EUA, Europa e mundo todo, desde que o <strong>fuso horário (time zone)</strong> seja compatível com a sua rotina.</li>
+          <li><strong>Canais diretos:</strong> DM no <strong>LinkedIn</strong> e <strong>Cold E-mail</strong> (descobrindo endereços corporativos/pessoais dos fundadores).</li>
+          <li><strong>Vantagem competitiva:</strong> sem liderança técnica prévia, a decisão é direta com o fundador e guiada por entrega prática.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 6 -->
+      <section class="card" id="sair-do-limbo">
+        <div class="section-head">
+          <h2 class="section-title">6. Estratégia “Sair do Limbo” (Brasil + Escada de Carreira)</h2>
+          <a class="ts-badge" href="https://youtu.be/EB3DE1nN63Q?t=234" target="_blank" rel="noopener noreferrer">⏱ 03:54 – 04:26</a>
+        </div>
+        <p>
+          Se você está <strong>desempregado no Brasil</strong>, o mesmo princípio se aplica localmente: entre em uma empresa pequena, <em>stealth</em>, vaga <em>solo</em> ou mesmo uma empresa média com barra técnica menor para <strong>sair do limbo</strong>, voltar a ter renda e ganhar fôlego emocional/financeiro para mirar os <em>“big fishes”</em> (vagas grandes).
+        </p>
+      </section>
+
+      <!-- SEÇÃO 7 -->
+      <section class="card" id="consultorias">
+        <div class="section-head">
+          <h2 class="section-title">7. Por que Consultorias Não São o Atalho</h2>
+          <a class="ts-badge" href="https://youtu.be/EB3DE1nN63Q?t=266" target="_blank" rel="noopener noreferrer">⏱ 04:26 – 05:05</a>
+        </div>
+        <p>
+          Compare as rotas de entrada citadas no vídeo clicando nas abas abaixo:
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Comparador de rotas de entrada">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="stealth">Startup Stealth / Solo</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="consultoria">Consultoria (ex.: BairesDev)</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="big">Startup Estruturada (4–6 etapas)</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="stealth" role="tabpanel">
+          <h3>Startup em Stealth / Solo Engineer — Rota Rápida</h3>
+          <p><strong>Decisor:</strong> direto com o fundador (sem equipe técnica estabelecida). <strong>Faixa:</strong> US$ 1k–4k/mês. <strong>Desafio:</strong> exige alto volume de prospecção (~5.000 abordagens) e discernimento para filtrar quem tem verba.</p>
+        </div>
+        <div class="tab-panel" data-panel="consultoria" role="tabpanel">
+          <h3>Consultorias Internacionais — Mais Difícil do que Parece</h3>
+          <p><strong>Decisor:</strong> processo interno longo da consultoria (ex.: BairesDev) <em>mais</em> entrevista técnica com o cliente final. Para quem está com urgência e base técnica incompleta, costuma ser mais lento e difícil que falar direto com um founder pequeno.</p>
+        </div>
+        <div class="tab-panel" data-panel="big" role="tabpanel">
+          <h3>Startups Estruturadas (“Big Fishes”) — Destino de Médio Prazo</h3>
+          <p><strong>Decisor:</strong> time de engenharia sênior cobrando <em>Coding Challenge</em>, <em>Harness Engineering</em> e <em>System Design</em> em 4–6 etapas. Exige estudo consistente; use a vaga inicial como plataforma para chegar aqui.</p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8 -->
+      <section class="card" id="mapa-estrategico">
+        <div class="section-head">
+          <h2 class="section-title">8. Mapa Estratégico &amp; Simulador de Prospecção</h2>
+          <span class="ts-badge">🗺 Fluxo &amp; Matemática</span>
+        </div>
+        <p>
+          Fluxo completo da estratégia de ponte descrita no vídeo — do momento de urgência até as vagas mais competitivas:
+        </p>
+
+        <div class="diagram-box" role="img" aria-label="Fluxograma estratégico: sair do limbo até vagas maiores">
+          <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+              </marker>
+            </defs>
+
+            <!-- Node 1 -->
+            <rect x="16" y="88" width="165" height="84" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+            <text x="98" y="118" text-anchor="middle" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">1. Urgência / Pouco Tempo</text>
+            <text x="98" y="138" text-anchor="middle" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Ainda sem base para</text>
+            <text x="98" y="154" text-anchor="middle" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">4–6 etapas técnicas</text>
+
+            <line x1="181" y1="130" x2="219" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- Node 2 -->
+            <rect x="224" y="88" width="185" height="84" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="316" y="116" text-anchor="middle" fill="var(--accent)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">2. Stealth / Solo Eng.</text>
+            <text x="316" y="136" text-anchor="middle" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">~5.000 abordagens diretas</text>
+            <text x="316" y="152" text-anchor="middle" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">LinkedIn + Cold E-mail (Fuso OK)</text>
+
+            <line x1="409" y1="130" x2="447" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- Node 3 -->
+            <rect x="452" y="88" width="175" height="84" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.8" />
+            <text x="539" y="116" text-anchor="middle" fill="var(--ok)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">3. Sai do Limbo</text>
+            <text x="539" y="136" text-anchor="middle" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">US$ 1k–4k/mês (ou BR)</text>
+            <text x="539" y="152" text-anchor="middle" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Gera caixa + entrega real</text>
+
+            <line x1="627" y1="130" x2="665" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- Node 4 -->
+            <rect x="670" y="88" width="174" height="84" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+            <text x="757" y="116" text-anchor="middle" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">4. Vagas Grandes</text>
+            <text x="757" y="136" text-anchor="middle" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Estuda System Design,</text>
+            <text x="757" y="152" text-anchor="middle" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Harness &amp; Coding</text>
+
+            <!-- Warning callout below -->
+            <rect x="224" y="200" width="403" height="46" rx="8" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.2" />
+            <text x="425" y="220" text-anchor="middle" fill="var(--warn)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Evite desviar por consultorias (funil duplo: consultoria + cliente)</text>
+            <text x="425" y="236" text-anchor="middle" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">E não pare de treinar para processos técnicos mais longos enquanto trabalha</text>
+          </svg>
+        </div>
+
+        <h3>Simulador de Ritmo de Abordagem (Meta: 5.000 Contatos)</h3>
+        <div class="sim-box">
+          <div class="sim-controls">
+            <div class="sim-field">
+              <label for="dailyMsgs">Abordagens por dia <span id="dailyMsgsVal">50/dia</span></label>
+              <input type="range" id="dailyMsgs" min="10" max="200" step="5" value="50" />
+            </div>
+            <div class="sim-field">
+              <label for="replyRate">Taxa de resposta útil (%) <span id="replyRateVal">2.0%</span></label>
+              <input type="range" id="replyRate" min="0.5" max="8" step="0.5" value="2" />
+            </div>
+            <div class="sim-field">
+              <label for="targetMsgs">Meta total de envios <span id="targetMsgsVal">5.000</span></label>
+              <input type="range" id="targetMsgs" min="1000" max="10000" step="500" value="5000" />
+            </div>
+          </div>
+          <div class="sim-results">
+            <div class="sim-stat">
+              <span>Tempo até a meta</span>
+              <strong id="simDays">100 dias</strong>
+            </div>
+            <div class="sim-stat">
+              <span>Conversas estimadas</span>
+              <strong id="simReplies">100</strong>
+            </div>
+            <div class="sim-stat">
+              <span>Com verba (~15% das conversas)</span>
+              <strong id="simFunded">15</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 9 -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">9. Checklist Prático de Execução</h2>
+          <span class="ts-badge">✅ Plano de Ação</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 6 itens concluídos</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c1-target" />
+              <span>
+                <span class="check-title">Mapear fundadores em <em>stealth</em> e vagas <em>Solo Engineer</em></span>
+                <span class="check-desc">Filtrar EUA, Europa e Brasil respeitando compatibilidade de fuso horário.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c2-pitch" />
+              <span>
+                <span class="check-title">Escrever abordagem curta focada em entrega rápida</span>
+                <span class="check-desc">Mostrar em 4–5 linhas o que você já construiu e como ajuda o fundador a lançar o MVP.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c3-outreach" />
+              <span>
+                <span class="check-title">Estruturar cadência segura de LinkedIn + Cold E-mail</span>
+                <span class="check-desc">Construir volume com consistência rumo aos milhares de contatos sem queimar conta por spam bruto.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c4-contract" />
+              <span>
+                <span class="check-title">Validar orçamento e contrato antes de começar</span>
+                <span class="check-desc">Confirmar faixa (US$ 1k–4k/mês), escopo e pagamentos semanais/quinzenais para reduzir risco de calote.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c5-quality" />
+              <span>
+                <span class="check-title">Manter responsabilidade técnica como 1º engenheiro</span>
+                <span class="check-desc">Mesmo sem code review interno, cuidar de autenticação, backups, testes básicos e pagamentos.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="c6-upgrade" />
+              <span>
+                <span class="check-title">Reservar bloco semanal para estudar para vagas maiores</span>
+                <span class="check-desc">Com a renda estabilizada, evoluir em System Design, Harness Engineering e Coding Challenges.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 10 -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">10. Análise Crítica &amp; Cuidados Operacionais</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Pragmatismo para quem precisa de caixa:</strong> mostra um caminho real sem esperar 6 meses para enfrentar funis de 6 etapas.</li>
+              <li><strong>Análise correta de consultorias:</strong> explica por que BairesDev e similares têm dupla barreira (consultoria + cliente).</li>
+              <li><strong>Visão de escada:</strong> deixa claro que US$ 1k–3k é ponte para estabilizar e estudar, não ponto final.</li>
+            </ul>
+          </div>
+          <div class="crit-box cons">
+            <h3>Riscos &amp; Lacunas</h3>
+            <ul>
+              <li><strong>Risco de bloqueio nos 5.000 envios:</strong> bots agressivos no LinkedIn derrubam a conta; prefira cadência segura + cold e-mail bem aquecido.</li>
+              <li><strong>Responsabilidade de Solo Engineer:</strong> sem ninguém revisando seu código, erros de segurança/dados caem 100% nas suas costas.</li>
+              <li><strong>Risco de inadimplência em stealth:</strong> fundadores sem funding podem cancelar de repente; prefira pagamentos quinzenais ou adiantados.</li>
+              <li><strong>Sem template prático:</strong> o vídeo não mostra exemplo de mensagem nem critérios para filtrar founders com capital.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Perguntas de Cautela Antes de Aceitar uma Oferta Stealth</h3>
+        <div class="diag-grid">
+          <details class="diag" open>
+            <summary>O fundador tem fonte de receita ou reserva?</summary>
+            <p>Verifique histórico profissional no LinkedIn (ex-founder, ex-executivo, consultor, ou empresa já faturando) para evitar trabalhar de graça em ideia sem verba.</p>
+          </details>
+          <details class="diag">
+            <summary>Qual é a periodicidade de pagamento?</summary>
+            <p>Em startups muito iniciais e desconhecidas, combine pagamento semanal ou quinzenal (ou 50% inicial) via Wise, Deel, Payoneer ou Stripe/Invoice.</p>
+          </details>
+          <details class="diag">
+            <summary>Como proteger sua conta no outreach?</summary>
+            <p>Respeite limites semanais de convites no LinkedIn e use domínio secundário aquecido para cold e-mails em volume alto.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 11 -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">11. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/EB3DE1nN63Q" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>Dá pra ganhar em dólar sendo um dev meia boca? — Lucas Albuquerque</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/mentoria" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria Devs Mafia</strong>
+            <span>Link citado no vídeo e na descrição: devsmafia.com/mentoria</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram do Autor</strong>
+            <span>@lucasadvice (citado na descrição do vídeo)</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição e análise visual do vídeo.</span>
+    <span>Arquivo complementar: <code>da-pra-ganhar-em-dolar-sendo-dev-meia-boca.md</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      var THEME_KEY = "da_pra_ganhar_em_dolar_sendo_dev_meia_boca_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { if (entry.isIntersecting) activeId = entry.target.id; });
+          tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + activeId); });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === target)); });
+          tabPanels.forEach(function (p) { p.classList.toggle("active", p.dataset.panel === target); });
+        });
+      });
+
+      // Outreach Simulator
+      var dailyEl = document.getElementById("dailyMsgs");
+      var rateEl = document.getElementById("replyRate");
+      var targetEl = document.getElementById("targetMsgs");
+      function updateSim() {
+        if (!dailyEl || !rateEl || !targetEl) return;
+        var daily = Number(dailyEl.value);
+        var rate = Number(rateEl.value);
+        var target = Number(targetEl.value);
+        document.getElementById("dailyMsgsVal").textContent = daily + "/dia";
+        document.getElementById("replyRateVal").textContent = rate.toFixed(1) + "%";
+        document.getElementById("targetMsgsVal").textContent = target.toLocaleString("pt-BR");
+        var days = Math.ceil(target / daily);
+        var replies = Math.round(target * (rate / 100));
+        var funded = Math.max(1, Math.round(replies * 0.15));
+        document.getElementById("simDays").textContent = days + " dias";
+        document.getElementById("simReplies").textContent = String(replies);
+        document.getElementById("simFunded").textContent = String(funded);
+      }
+      [dailyEl, rateEl, targetEl].forEach(function (el) {
+        if (el) el.addEventListener("input", updateSim);
+      });
+      updateSim();
+
+      // Checklists
+      var CHECK_KEY = "da_pra_ganhar_em_dolar_sendo_dev_meia_boca_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() { try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}"); } catch (_) { return {}; } }
+      function saveState(state) { try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {} }
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

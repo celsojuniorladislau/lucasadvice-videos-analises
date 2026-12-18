@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Zero ao Primeiro Emprego como Dev — Documentação Completa do Vídeo</title>
+  <script>
+    (function () {
+      var THEME_KEY = "ele_nunca_tinha_trabalhado_como_dev_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.38rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote-cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 3-col grid */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Risk / Pillar cards */
+    .risk-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .risk-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .risk-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .risk-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive 6-Pillar Pipeline Explorer */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Diagnostic / Interview Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Roadmap & Interactive Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .layers-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">01</span>
+        <span>Primeiro Emprego Dev</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/EkuyBm-KQ6Y" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da página">
+      <h2 class="sidebar-title">Nesta documentação</h2>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral" class="active">1. Visão Geral e Tese</a></li>
+        <li><a href="#base-linkedin">2. Base: LinkedIn e PDF</a></li>
+        <li><a href="#vagas-ocultas">3. Vagas Ocultas &amp; Rede</a></li>
+        <li><a href="#rotina-20">4. Rotina 20 Conexões/Dia</a></li>
+        <li><a href="#conteudo">5. Conteúdo no LinkedIn</a></li>
+        <li><a href="#entrevista">6. Entrevista &amp; 23 Perguntas</a></li>
+        <li><a href="#trilha-tecnica">7. Roadmap Backend + AI Eng</a></li>
+        <li><a href="#ai-agent">8. AI Agent de Vagas</a></li>
+        <li><a href="#projetos">9. Empresa + 3 Projetos</a></li>
+        <li><a href="#pipeline">10. Pipeline dos 6 Pilares</a></li>
+        <li><a href="#checklist">11. Checklist Acionável</a></li>
+        <li><a href="#analise-critica">12. Análise Crítica</a></li>
+        <li><a href="#referencias">13. Referências e Links</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Progresso do Plano</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <header class="hero">
+        <div class="eyebrow">DOCUMENTAÇÃO EXAUSTIVA · YOUTUBE EkuyBm-KQ6Y</div>
+        <h1>Ele nunca tinha trabalhado como dev. Foi assim que conseguiu a vaga</h1>
+        <p class="hero-sub">
+          O plano completo usado por um mentorado sem experiência prévia para conquistar sua primeira oferta:
+          base no LinkedIn + currículo em PDF, rotina diária de conexões, produção de conteúdo, preparação para entrevistas,
+          trilha <code>roadmap.sh</code> (Backend + AI Engineer), AI Agent de candidaturas e portfólio de 3 projetos.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicado em</span>
+            <span class="meta-value">06/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">13m06s (786s)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Foco Central</span>
+            <span class="meta-value">Do Zero à Oferta</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO 1 -->
+      <section class="card" id="visao-geral">
+        <div class="section-head">
+          <h2 class="section-title">1. Visão Geral e Tese Central</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=0" target="_blank" rel="noopener noreferrer">▶ 00:00 – 01:30</a>
+        </div>
+        <p>
+          O vídeo nasce de um caso real recente: na mesma semana da gravação, um mentorado que <strong>nunca havia trabalhado como desenvolvedor</strong> recebeu sua primeira oferta de emprego. Lucas estrutura o passo a passo completo para quem não pode pagar mentoria individual, mas precisa entrar no mercado ou migrar para vagas melhores (incluindo vagas em dólar).
+        </p>
+        <div class="quote">
+          <strong>Tese central:</strong> quem nunca trabalhou na área costuma travar não apenas pela trilha técnica, mas porque ignora como o mercado realmente distribui vagas, como se apresentar antes da prova técnica e como empacotar projetos de IA de forma relevante para recrutadores e founders.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2 -->
+      <section class="card" id="base-linkedin">
+        <div class="section-head">
+          <h2 class="section-title">2. Base Obrigatória: LinkedIn e Currículo em PDF</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=90" target="_blank" rel="noopener noreferrer">▶ 01:30 – 02:02</a>
+        </div>
+        <p>
+          Antes de pensar em automação ou projetos avançados, o candidato precisa ter dois ativos básicos bem montados:
+        </p>
+        <ul>
+          <li><strong>Perfil no LinkedIn</strong> completo e estruturado — mesmo que você não goste da plataforma ou nunca tenha recebido abordagem por lá.</li>
+          <li><strong>Currículo em PDF</strong> pronto para envio rápido em processos e automações.</li>
+        </ul>
+        <p>
+          Lucas destaca que há uma aula gratuita no próprio canal ensinando a construir esses dois itens do zero. Porém, ele alerta de imediato: <strong>apenas ter LinkedIn e currículo prontos não traz entrevistas</strong>.
+        </p>
+      </section>
+
+      <!-- SEÇÃO 3 -->
+      <section class="card" id="vagas-ocultas">
+        <div class="section-head">
+          <h2 class="section-title">3. Vagas Ocultas e por que a Rede Importa</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=122" target="_blank" rel="noopener noreferrer">▶ 02:02 – 04:01</a>
+        </div>
+        <p>
+          Apoiado em sua experiência com cerca de <strong>40 mil seguidores</strong> no LinkedIn, atuação como <strong>CTO da Hubble</strong>, dono da <strong>BNW</strong> (produção de conteúdo para executivos no LinkedIn) e fundador anterior de uma <strong>startup de recrutamento</strong>, Lucas explica a dinâmica invisível do mercado:
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Comparativo de mercado e perfil">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="mercado">Mercado Aberto vs. Vagas Ocultas</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="posicionamento">Vender Produto vs. Vender Você</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="mercado">
+          <p><strong>Por que muitas vagas nunca aparecem na aba "Jobs" do LinkedIn?</strong></p>
+          <ol>
+            <li>O <em>founder</em> da empresa entrega a vaga diretamente para uma <strong>empresa de recrutamento / recrutadora</strong>.</li>
+            <li>Como o mercado de recrutamento é altamente concorrido, a consultoria <strong>não publica a vaga abertamente</strong> na aba de Jobs para evitar que outras empresas de recrutamento descubram o cliente e passem a prospectá-lo.</li>
+            <li>Quem só aplica pelo botão público de vagas perde acesso a essa camada oculta — por isso conectar-se com recrutadores é obrigatório.</li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" data-panel="posicionamento">
+          <p><strong>Qual é o objetivo do desenvolvedor no LinkedIn?</strong></p>
+          <ul>
+            <li><strong>Empresário:</strong> usa a rede para vender seu produto ou serviço.</li>
+            <li><strong>Desenvolvedor:</strong> usa a rede para <strong>vender a si mesmo</strong> para quem decide ou filtra contratações (recrutadores, CEOs e CTOs).</li>
+            <li>Um perfil recém-criado e vazio não atrai buscas nem abordagens organicamente; é preciso construir massa crítica de conexões e atividade.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4 -->
+      <section class="card" id="rotina-20">
+        <div class="section-head">
+          <h2 class="section-title">4. Rotina Diária de Conexões: A Regra dos 20/Dia</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=241" target="_blank" rel="noopener noreferrer">▶ 04:01 – 04:49</a>
+        </div>
+        <p>
+          Para ganhar tração sem sofrer bloqueio de conta no LinkedIn, a meta recomendada é adicionar <strong>20 pessoas por dia</strong> com divisão intencional:
+        </p>
+
+        <div class="tri-grid">
+          <div class="mini-card highlight">
+            <span class="tag tag-good">10 / dia</span>
+            <h4>Recrutadores</h4>
+            <p>Principal porta de entrada para entrevistas e acesso direto às vagas ocultas que não vão para a aba Jobs.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">5 / dia</span>
+            <h4>Desenvolvedores (Devs)</h4>
+            <p>Público que consome, interage e dá tração inicial ao conteúdo técnico que você publica na rede.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-info">5 / dia</span>
+            <h4>CEOs e CTOs</h4>
+            <p>Divididos entre 3 CEOs + 2 CTOs (ou alternando entre os dias) para alcançar decisores diretos de startups.</p>
+          </div>
+        </div>
+
+        <p>
+          Com constância semanal, a rede cresce para <strong>1.000, 2.000, 3.000+ conexões</strong>, tirando o perfil da invisibilidade.
+        </p>
+      </section>
+
+      <!-- SEÇÃO 5 -->
+      <section class="card" id="conteudo">
+        <div class="section-head">
+          <h2 class="section-title">5. Produção de Conteúdo no LinkedIn</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=289" target="_blank" rel="noopener noreferrer">▶ 04:49 – 06:06</a>
+        </div>
+        <p>
+          O objetivo <strong>não é virar influencer</strong>, mas sinalizar atividade e autoridade técnica para o algoritmo de busca do LinkedIn e ferramentas de recrutamento.
+        </p>
+        <ul>
+          <li><strong>Frequência mínima:</strong> postar <strong>3 a 4 vezes por semana</strong>.</li>
+          <li><strong>Pauta 1 — O que você estuda:</strong> transformar os tópicos de Backend, AI Engineering e projetos em posts objetivos de aprendizado.</li>
+          <li><strong>Pauta 2 — Sua vida e suas histórias:</strong> compartilhar momentos do dia, transição de carreira e bastidores reais (<em>"tudo é conteúdo"</em>).</li>
+        </ul>
+        <div class="quote source">
+          “Ninguém curtiu? Tudo bem. O LinkedIn premia o seu perfil na busca quando você está postando. Todos os meus mentorados que postam no LinkedIn recebem mais abordagens.”
+          <span class="quote-cite">— Lucas Albuquerque (05:15 – 05:55)</span>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6 -->
+      <section class="card" id="entrevista">
+        <div class="section-head">
+          <h2 class="section-title">6. Preparação para Entrevista: Se Apresentar Antes da Técnica</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=366" target="_blank" rel="noopener noreferrer">▶ 06:06 – 08:11</a>
+        </div>
+        <p>
+          Candidatos iniciantes costumam ter hiperfoco apenas na parte técnica, mas a etapa de <strong>se apresentar</strong> vem antes da entrevista técnica. No vídeo, Lucas exibe uma lista de <strong>23 perguntas</strong> que seus mentorados estudam e destaca <strong>4 delas</strong> para treino imediato com o framework único:
+          <strong>Contexto → Problema → Solução</strong>.
+        </p>
+
+        <div class="diag-grid">
+          <details class="diag" open>
+            <summary>1. "Me fale sobre você."</summary>
+            <p><strong>Como aplicar Contexto → Problema → Solução:</strong> dê o contexto da sua vida e como chegou à engenharia de software, apresente os problemas reais que precisou resolver nessa trajetória e explique como os solucionou.</p>
+          </details>
+          <details class="diag">
+            <summary>2. "O que você entendeu sobre o que estamos construindo?"</summary>
+            <p><strong>Como responder:</strong> demonstre pesquisa prévia sobre o produto/negócio (Contexto), identifique a dor que a empresa resolve para o usuário (Problema) e conecte como sua atuação técnica contribui (Solução).</p>
+          </details>
+          <details class="diag">
+            <summary>3. "Quais são os seus valores?"</summary>
+            <p><strong>Como responder:</strong> evite adjetivos genéricos; ilustre cada valor com um contexto vivido, um dilema/problema enfrentado e a decisão prática que você tomou como solução.</p>
+          </details>
+          <details class="diag">
+            <summary>4. "Como você se sente numa empresa criada do zero, sem processo definido? O que atrai e o que assusta?"</summary>
+            <p><strong>Por que é difícil (07:30):</strong> startups novas surgem o tempo todo (especialmente em vagas em dólar, onde você pode entrar no <em>founding team</em>). Pratique antes para equilibrar autonomia/impacto com maturidade diante da ambiguidade.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 7 -->
+      <section class="card" id="trilha-tecnica">
+        <div class="section-head">
+          <h2 class="section-title">7. Trilha Técnica: Backend + AI Engineering via roadmap.sh</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=491" target="_blank" rel="noopener noreferrer">▶ 08:11 – 10:40</a>
+        </div>
+        <p>
+          No slide de <code>08:30</code>, o autor lista os <strong>6 temas</strong> que seus mentorados estudam na plataforma da Devs Mafia:
+          <code>AI Agents</code>, <code>Back-End</code>, <code>Front-End</code>, <code>AI Engineering</code>, <code>Harness Engineering</code> e <code>Entrevistas</code>.
+        </p>
+        <p>
+          Para quem estuda de forma gratuita, a recomendação é seguir o site <a href="https://roadmap.sh/" target="_blank" rel="noopener noreferrer"><strong>roadmap.sh</strong></a> nesta ordem exata:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ordem</th>
+                <th>Trilha no roadmap.sh</th>
+                <th>Objetivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1º Passo</strong></td>
+                <td><code>Backend Developer</code> (ou <code>Full Stack</code>)</td>
+                <td>Consolidar fundamentos de servidores, bancos de dados, APIs e arquitetura lendo cada tópico do roadmap.</td>
+              </tr>
+              <tr>
+                <td><strong>2º Passo</strong></td>
+                <td><code>AI Engineer</code></td>
+                <td>Diferencial obrigatório para sair da "mesma caixinha" dos candidatos tradicionais e voltar ao jogo das entrevistas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="quote warn">
+          <strong>Alerta do autor (10:15):</strong> tanto quem busca o 1º emprego quanto quem já trabalha e busca vagas em dólar costuma estar na mesma caixinha de quem não domina <strong>AI Engineering</strong> — hoje, segundo ele, esse conhecimento é o que devolve o dev ao mercado.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8 -->
+      <section class="card" id="ai-agent">
+        <div class="section-head">
+          <h2 class="section-title">8. Automação da Busca: AI Agent que Aplica por Você</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=640" target="_blank" rel="noopener noreferrer">▶ 10:40 – 11:30</a>
+        </div>
+        <p>
+          Após concluir os estudos técnicos e estruturar LinkedIn + currículo, você já tem base suficiente para construir seu próprio <strong>AI Agent de busca e aplicação de vagas</strong>.
+        </p>
+        <ul>
+          <li><strong>Contexto fornecido ao agente:</strong> experiência, stack e tipo de vaga desejada (exibido no slide: <em>"Procure vagas de desenvolvedor IA pra mim. Essa é a minha experiência: ..."</em>).</li>
+          <li><strong>Função diária:</strong> varrer lugares com vagas abertas e aplicar automaticamente, atuando como um <strong>"vendedor de si mesmo"</strong> todos os dias.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 9 -->
+      <section class="card" id="projetos">
+        <div class="section-head">
+          <h2 class="section-title">9. A Parte Cruel dos Projetos: Empresa + 3 Projetos de IA</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=690" target="_blank" rel="noopener noreferrer">▶ 11:30 – 12:30</a>
+        </div>
+        <p>
+          Na seção final de execução, Lucas apresenta uma visão direta para quem busca o primeiro emprego, está desempregado ou trabalha em uma empresa que ainda não usa IA:
+        </p>
+        <div class="quote warn">
+          “Nenhuma empresa está nem aí para projetos pessoais. As empresas só ligam para projetos que você fez dentro da empresa que você trabalhava.”
+          <span class="quote-cite">— Lucas Albuquerque (11:45)</span>
+        </div>
+        <ul>
+          <li><strong>Estratégia recomendada:</strong> crie uma <strong>empresa própria</strong> e desenvolva <strong>3 projetos de AI Engineering</strong> para compor seu currículo.</li>
+          <li><strong>Stack alvo:</strong> alinhe os 3 projetos à stack moderna exigida hoje por empresas AI-native (citando como referência a stack usada na <strong>Hubble</strong> e o que o mercado de <strong>São Francisco</strong> procura).</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 10 -->
+      <section class="card" id="pipeline">
+        <div class="section-head">
+          <h2 class="section-title">10. Pipeline Cheio de Entrevistas: Os 6 Pilares</h2>
+          <a class="ts-badge" href="https://youtu.be/EkuyBm-KQ6Y?t=750" target="_blank" rel="noopener noreferrer">▶ 12:30 – 13:06</a>
+        </div>
+        <p>
+          Explore abaixo os <strong>6 pilares do pipeline</strong> exibidos no slide final do vídeo (<code>12:30</code>) para revisar o fluxo completo:
+        </p>
+
+        <div class="layers-layout">
+          <div class="layer-nav" role="tablist" aria-label="Pilares do Pipeline">
+            <button class="layer-btn active" type="button" data-layer="1">
+              <span class="layer-num">1</span>
+              <span class="layer-btn-label">LinkedIn + Currículo</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="2">
+              <span class="layer-num">2</span>
+              <span class="layer-btn-label">Rede e Conteúdo</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="3">
+              <span class="layer-num">3</span>
+              <span class="layer-btn-label">As 23 Perguntas</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="4">
+              <span class="layer-num">4</span>
+              <span class="layer-btn-label">Backend + AI Eng</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="5">
+              <span class="layer-num">5</span>
+              <span class="layer-btn-label">AI Agent de Vagas</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="6">
+              <span class="layer-num">6</span>
+              <span class="layer-btn-label">3 Projetos de IA</span>
+            </button>
+          </div>
+
+          <div class="layer-detail">
+            <div class="layer-pane active" data-layer-pane="1">
+              <h3>Pilar 1: LinkedIn + Currículo em PDF</h3>
+              <p>A fundação mínima para qualquer candidatura. Sem perfil profissional bem montado e PDF pronto, conexões e automações não convertem em entrevistas.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="2">
+              <h3>Pilar 2: Rede (20/dia) e Conteúdo (3–4x/sem)</h3>
+              <p>Adicionar 10 recrutadores + 5 devs + 5 CEOs/CTOs por dia para acessar vagas ocultas e publicar aprendizados/histórias para subir no ranqueamento de busca do LinkedIn.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="3">
+              <h3>Pilar 3: As 23 Perguntas + Framework CPS</h3>
+              <p>Treinar apresentação pessoal e alinhamento cultural antes da etapa técnica, respondendo todas as perguntas no modelo <code>Contexto → Problema → Solução</code>.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="4">
+              <h3>Pilar 4: Backend + AI Engineering (roadmap.sh)</h3>
+              <p>Construir base sólida de Back-end (ou Full Stack) e imediatamente avançar para AI Engineering, saindo da vala comum dos candidatos tradicionais.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="5">
+              <h3>Pilar 5: AI Agent de Vagas</h3>
+              <p>Aplicar o conhecimento recém-adquirido para criar um agente com seu contexto que busca oportunidades e aplica diariamente como um vendedor pessoal.</p>
+            </div>
+            <div class="layer-pane" data-layer-pane="6">
+              <h3>Pilar 6: Empresa Própria + 3 Projetos de IA</h3>
+              <p>Substituir projetos pessoais ignorados por 3 projetos robustos de AI Engineering dentro de uma empresa própria, alinhados à stack que startups AI-native buscam.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 11 -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">11. Checklist Prático de Execução</h2>
+          <span class="ts-badge">🛠 Salvo no navegador</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 9 itens concluídos (0%)</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist" data-group="plan">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-linkedin-pdf" />
+              <span>
+                <span class="check-title">1. Estruturar LinkedIn e Currículo em PDF</span>
+                <span class="check-desc">Base obrigatória antes de iniciar conexões ativas e candidaturas.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-conexoes-20" />
+              <span>
+                <span class="check-title">2. Rotina de 20 conexões/dia no LinkedIn</span>
+                <span class="check-desc">10 recrutadores + 5 devs + 5 CEOs/CTOs diariamente para atingir vagas ocultas.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-posts-semana" />
+              <span>
+                <span class="check-title">3. Publicar 3 a 4 posts/semana no LinkedIn</span>
+                <span class="check-desc">Compartilhar estudos e histórias reais para melhorar ranqueamento nas buscas.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-perguntas-cps" />
+              <span>
+                <span class="check-title">4. Treinar as 4 perguntas-chave com Contexto → Problema → Solução</span>
+                <span class="check-desc">Incluir a pergunta sobre trabalhar em startup do zero sem processos definidos.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-roadmap-backend" />
+              <span>
+                <span class="check-title">5. Concluir roadmap de Back-end (ou Full Stack) no roadmap.sh</span>
+                <span class="check-desc">Estudar bancos de dados, APIs, autenticação e fundamentos de sistema.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-roadmap-ai" />
+              <span>
+                <span class="check-title">6. Concluir roadmap de AI Engineer no roadmap.sh</span>
+                <span class="check-desc">Dominar engenharia de IA para se diferenciar da maioria dos candidatos.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-empresa-3-projetos" />
+              <span>
+                <span class="check-title">7. Criar empresa própria e construir 3 projetos de AI Engineering</span>
+                <span class="check-desc">Usar stack moderna de mercado e registrar os projetos no currículo.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-ai-agent" />
+              <span>
+                <span class="check-title">8. Construir um AI Agent que aplica em vagas por você</span>
+                <span class="check-desc">Configurar seu contexto profissional para busca e aplicação contínua.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="chk-pipeline-entrevistas" />
+              <span>
+                <span class="check-title">9. Manter o pipeline ativo de entrevistas e iterar</span>
+                <span class="check-desc">Combinar abordagens via LinkedIn + aplicações do agente até converter a oferta.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 12 -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">12. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Visão ponta a ponta:</strong> une posicionamento, rede, entrevista comportamental, estudo técnico e automação da busca.</li>
+              <li><strong>Insight prático de vagas ocultas:</strong> explica claramente por que recrutadores não publicam todas as vagas na aba Jobs.</li>
+              <li><strong>Framework replicável (CPS):</strong> <em>Contexto → Problema → Solução</em> dá estrutura imediata para quem trava em entrevistas.</li>
+              <li><strong>Alternativa gratuita real:</strong> indica <code>roadmap.sh</code> como caminho aberto para quem não pode pagar mentoria.</li>
+            </ul>
+          </div>
+
+          <div class="crit-box cons">
+            <h3>Lacunas, Viés e Trade-offs</h3>
+            <ul>
+              <li><strong>Cuidado ético ao "criar empresa":</strong> apresente sua empresa/projetos com total transparência como estúdio próprio ou produto independente — nunca simule vínculo fictício.</li>
+              <li><strong>Risco de spam no AI Agent:</strong> aplicações automáticas sem curadoria e personalização reduzem taxa de conversão e podem violar termos de plataformas.</li>
+              <li><strong>As 23 perguntas não vêm em texto:</strong> apenas 4 são lidas no vídeo; as demais aparecem brevemente na tela.</li>
+              <li><strong>Prazo real vs. resumo de 13 min:</strong> vencer Backend + AI Engineer + 3 projetos leva meses de execução consistente.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>Veredito:</strong> Roteiro muito direto e acionável para destravar entrevistas quando o candidato já estuda código mas está invisível no mercado. Execute com transparência nos projetos da empresa própria e curadoria na automação de vagas.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 13 -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">13. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/EkuyBm-KQ6Y" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>Ele nunca tinha trabalhado como dev. Foi assim que conseguiu a vaga</span>
+          </a>
+          <a class="ref-card" href="https://roadmap.sh/" target="_blank" rel="noopener noreferrer">
+            <strong>roadmap.sh</strong>
+            <span>Trilhas gratuitas de Back-end, Full Stack e AI Engineer citadas no vídeo</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=EkuyBm-KQ6Y" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria Devs Mafia</strong>
+            <span>Acompanhamento individual mencionado por Lucas Albuquerque</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram (@lucasadvice)</strong>
+            <span>Perfil oficial citado na descrição do vídeo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição, metadados e slides do vídeo.</span>
+    <span>Arquivo complementar: <code>ele-nunca-tinha-trabalhado-como-dev.md</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "ele_nunca_tinha_trabalhado_como_dev_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Interactive Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", String(b.dataset.tab === target));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.panel === target);
+          });
+        });
+      });
+
+      // 5. 6-Pillar Pipeline Explorer
+      var layerBtns = document.querySelectorAll(".layer-btn");
+      var layerPanes = document.querySelectorAll(".layer-pane");
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.layer;
+          layerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.layer === id);
+          });
+          layerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.layerPane === id);
+          });
+        });
+      });
+
+      // 6. Persistent Checklists
+      var CHECK_KEY = "ele_nunca_tinha_trabalhado_como_dev_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

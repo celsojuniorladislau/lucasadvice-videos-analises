@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness Engineering — Documentação Completa do Vídeo</title>
+  <script>
+    (function () {
+      var THEME_KEY = "harness_engineering_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.38rem 0.6rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    .quote-cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Dilemma 3-col grid */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card.highlight {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad {
+      background: var(--danger-tint);
+      color: var(--danger);
+    }
+
+    .tag-good {
+      background: var(--ok-tint);
+      color: var(--ok);
+    }
+
+    .tag-info {
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Interactive Tabs (Triad) */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Stripe failure cards */
+    .risk-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .risk-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .risk-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .risk-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Interactive 5-Layer Harness Explorer */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .layer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .layer-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .layer-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .layer-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .layer-btn.active .layer-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .layer-btn-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .layer-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .layer-pane {
+      display: none;
+    }
+
+    .layer-pane.active {
+      display: block;
+    }
+
+    .layer-pane h3 {
+      margin-top: 0;
+    }
+
+    /* Diagnostic Accordion */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    details.diag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    details.diag[open] {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    details.diag summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.diag summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.diag summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details.diag[open] summary::after {
+      content: "−";
+    }
+
+    details.diag p {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Roadmap & Interactive Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros {
+      border-top: 3px solid var(--ok);
+    }
+
+    .crit-box.cons {
+      border-top: 3px solid var(--warn);
+    }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Diagrams & Video Frames Gallery + Lightbox */
+    .diagram-box {
+      margin: 1.25rem 0;
+      padding: 1.1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .diagram-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .diagram-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .diagram-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .inline-frame {
+      margin: 1.1rem 0 0.25rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .inline-frame .frame-thumb-btn {
+      height: 100%;
+    }
+
+    .inline-frame-body {
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .inline-frame-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .inline-frame-label {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .inline-frame-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .inline-frame-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .frame-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+
+    .frame-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .frame-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: #0b1120;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .frame-thumb-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .frame-thumb-btn:hover img,
+    .frame-thumb-btn:focus-visible img {
+      transform: scale(1.03);
+    }
+
+    .frame-zoom-pill {
+      position: absolute;
+      right: 0.55rem;
+      bottom: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+
+    .frame-card-body {
+      padding: 0.85rem 0.95rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      flex: 1;
+    }
+
+    .frame-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .frame-idx {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .frame-card-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .frame-card-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(6, 10, 20, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: min(960px, 100%);
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .lightbox-counter {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lb-btn {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.35rem 0.68rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .lb-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-media {
+      background: #060a14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lightbox-media img {
+      display: block;
+      max-width: 100%;
+      max-height: 66vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-foot {
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .lightbox-meta h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+    }
+
+    .lightbox-meta p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .layers-layout,
+      .inline-frame {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">HE</span>
+        <span>Harness Engineering</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/Z84nvb_ucKk" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <p class="sidebar-title">Sumário</p>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral &amp; Tese</a></li>
+        <li><a href="#entrevistas">2. Entrevistas nos EUA</a></li>
+        <li><a href="#falso-dilema">3. O Falso Dilema</a></li>
+        <li><a href="#openai">4. Origem: OpenAI (2026)</a></li>
+        <li><a href="#triade">5. Prompt vs Context vs Harness</a></li>
+        <li><a href="#stripe">6. Caso Fintech &amp; Stripe</a></li>
+        <li><a href="#cinco-camadas">7. As 5 Camadas na Prática</a></li>
+        <li><a href="#mentalidade">8. Corrigir o Sistema</a></li>
+        <li><a href="#papel-engenheiro">9. Novo Papel &amp; Livro</a></li>
+        <li><a href="#roadmap-2027">10. Estudar para 2027</a></li>
+        <li><a href="#checklist">11. Checklist Prático</a></li>
+        <li><a href="#analise-critica">12. Análise Crítica</a></li>
+        <li><a href="#referencias">13. Referências</a></li>
+        <li><a href="#capturas-video">14. Capturas do Vídeo</a></li>
+      </ul>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Seu Progresso</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <header class="hero" id="visao-geral">
+        <span class="eyebrow">DOCUMENTAÇÃO TÉCNICA DO VÍDEO</span>
+        <h1>Esqueça Vibe Coding. Aprenda Harness Engineering.</h1>
+        <p class="hero-sub">
+          Documentação estruturada, completa e crítica do vídeo de <strong>Lucas Albuquerque</strong> sobre a transição da escrita manual de código e do <em>Vibe Coding</em> para o projeto de ambientes determinísticos onde agentes de IA desenvolvem, testam, validam e entregam software confiável.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicação</span>
+            <span class="meta-value">03/12/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">12m54s</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Base Conceitual</span>
+            <span class="meta-value">OpenAI Harness Eng. (fev/2026)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO 2 -->
+      <section class="card" id="entrevistas">
+        <div class="section-head">
+          <h2 class="section-title">2. O Cenário Atual nas Entrevistas Internacionais</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=0" target="_blank" rel="noopener noreferrer">⏱ 00:00 – 01:47</a>
+        </div>
+        <p>
+          O vídeo abre com a experiência dos mentorados do autor que participam semanalmente de entrevistas para empresas dos Estados Unidos. Na etapa do <strong>coding challenge</strong>, segundo Lucas, o mercado AI-native não espera mais que o candidato escreva todo código manualmente — mas também rejeita o <em>vibe coder</em> superficial.
+        </p>
+
+        <div class="quote">
+          “Caramba, eu nem olho mais para código. Eu só faço ali um bom harness e vamos embora.”
+          <span class="quote-cite">— Comentário relatado por Lucas sobre um entrevistador de uma startup de IA de voz em São Francisco durante revisão de coding challenge</span>
+        </div>
+
+        <h3>O que ainda é cobrado logo após o coding challenge</h3>
+        <p>
+          Mesmo usando agentes para implementar, <strong>entender profundamente o que foi construído continua obrigatório</strong>, pois o processo seletivo segue com:
+        </p>
+        <ul>
+          <li><strong>Coding challenge:</strong> execução apoiada em harness e validações;</li>
+          <li><strong>Apresentação e revisão técnica:</strong> defender escolhas, trade-offs e funcionamento do código entregue;</li>
+          <li><strong>System Design:</strong> arquitetura, escala e decisões sistêmicas.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 3 -->
+      <section class="card" id="falso-dilema">
+        <div class="section-head">
+          <h2 class="section-title">3. O Falso Dilema do Mercado</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=107" target="_blank" rel="noopener noreferrer">⏱ 01:47 – 02:35</a>
+        </div>
+        <p>
+          Na visão do autor, há uma discussão polarizada e equivocada na indústria porque ambos os extremos interpretam mal a mudança em curso:
+        </p>
+        <div class="tri-grid">
+          <div class="mini-card">
+            <span class="tag tag-bad">Extremo 1</span>
+            <h4>Só código na mão</h4>
+            <p>Defende continuar codando tudo manualmente. Ignora a mudança de camada e perde velocidade frente a times estruturados com agentes.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-bad">Extremo 2</span>
+            <h4>Só Vibe Coding</h4>
+            <p>Acredita que basta abrir o Claude Code, digitar um prompt e sair entregando. Quebra ao encontrar requisitos reais de produção.</p>
+          </div>
+          <div class="mini-card highlight">
+            <span class="tag tag-good">Síntese</span>
+            <h4>Harness Engineering</h4>
+            <p>Constrói o ambiente operacional (contexto, ferramentas, guardrails, testes e loops) no qual agentes entregam software confiável.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4 -->
+      <section class="card" id="openai">
+        <div class="section-head">
+          <h2 class="section-title">4. A Origem: O Experimento da OpenAI (Fev/2026)</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=155" target="_blank" rel="noopener noreferrer">⏱ 02:35 – 03:12</a>
+        </div>
+        <p>
+          O vídeo cita como marco o artigo publicado pela OpenAI em <strong>11 de fevereiro de 2026</strong>, escrito por <strong>Ryan Lopopolo</strong> (Member of the Technical Staff): <em>“Harness engineering: leveraging Codex in an agent-first world”</em>.
+        </p>
+
+        <div class="quote source">
+          “Over the past five months, our team has been running an experiment: building and shipping an internal beta of a software product with 0 lines of manually-written code.”
+          <span class="quote-cite">— OpenAI, 11 fev 2026 · openai.com/index/harness-engineering</span>
+        </div>
+
+        <p>
+          Mesmo com <strong>0 linhas escritas manualmente</strong>, os engenheiros não foram eliminados — o trabalho mudou de camada para quatro frentes principais:
+        </p>
+        <ol>
+          <li><strong>Estruturação do ambiente</strong> do repositório para agentes;</li>
+          <li><strong>Definição clara de objetivos</strong> e critérios de aceite;</li>
+          <li><strong>Criação de mecanismos de validação</strong> determinísticos;</li>
+          <li><strong>Correção das limitações</strong> encontradas pelos agentes durante a execução.</li>
+        </ol>
+
+        <figure class="inline-frame">
+          <button class="frame-thumb-btn" type="button" data-frame-open="0" aria-label="Ampliar captura: Artigo base da OpenAI Harness engineering">
+            <img src="frames/01-openai-harness-engineering.png" alt="Artigo base da OpenAI: Harness engineering (11 fev 2026)" loading="lazy" />
+            <span class="frame-zoom-pill">🔍 Ampliar</span>
+          </button>
+          <figcaption class="inline-frame-body">
+            <div class="inline-frame-top">
+              <span class="inline-frame-label">Slide do vídeo</span>
+              <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=162" target="_blank" rel="noopener noreferrer">⏱ 02:42</a>
+            </div>
+            <p class="inline-frame-title">Artigo base da OpenAI: Harness engineering (11 fev 2026)</p>
+            <p class="inline-frame-desc">Publicação de Ryan Lopopolo apresentando o experimento com 0 linhas escritas manualmente via Codex.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SEÇÃO 5 -->
+      <section class="card" id="triade">
+        <div class="section-head">
+          <h2 class="section-title">5. A Tríade: Prompt vs. Context vs. Harness Engineering</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=192" target="_blank" rel="noopener noreferrer">⏱ 03:12 – 04:15</a>
+        </div>
+        <p>
+          Clique em cada nível para comparar o foco e a responsabilidade de cada disciplina:
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Comparador de disciplinas">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="prompt">1. Prompt Engineering</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="context">2. Context Engineering</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="harness">3. Harness Engineering</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="prompt" role="tabpanel">
+          <h3>Prompt Engineering — Como comunicar a intenção</h3>
+          <p>Trata de <strong>como você formula a instrução</strong> para o modelo: clareza da intenção, decomposição da tarefa, restrições textuais e descrição do resultado esperado.</p>
+          <p><em>Limite:</em> um ótimo prompt isolado não garante que o modelo conheça a base real nem que consiga provar que o código funciona.</p>
+        </div>
+
+        <div class="tab-panel" data-panel="context" role="tabpanel">
+          <h3>Context Engineering — Quais informações estão disponíveis</h3>
+          <p>Trata de <strong>quais dados chegam ao modelo</strong> na hora da execução: documentação, regras de negócio, arquitetura, histórico, memória e informações recuperadas de fontes externas.</p>
+          <p><em>Limite:</em> mesmo com bom contexto, o modelo ainda é probabilístico e pode cometer erros se não houver ferramentas e verificação externa.</p>
+        </div>
+
+        <div class="tab-panel" data-panel="harness" role="tabpanel">
+          <h3>Harness Engineering — Toda a infraestrutura ao redor do agente</h3>
+          <p>Trata do <strong>sistema operacional de engenharia</strong> que envolve o agente: quais ferramentas ele pode usar, quais ações pode executar, como recebe feedback, como validamos deterministicamente o resultado, quais restrições precisa respeitar e quando deve parar para pedir intervenção humana.</p>
+          <p><strong>Resumo:</strong> pedir <em>“implemente essa feature”</em> ≠ construir um ambiente onde a IA consegue <em>implementar, testar, validar e corrigir</em> essa feature.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Camada</th>
+                <th>Pergunta Central</th>
+                <th>Artefatos Típicos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prompt Engineering</strong></td>
+                <td>Como comunico a intenção?</td>
+                <td>Instruções, objetivos, formato de saída, critérios de tarefa</td>
+              </tr>
+              <tr>
+                <td><strong>Context Engineering</strong></td>
+                <td>O que o modelo enxerga?</td>
+                <td>Docs, regras de negócio, arquitetura, histórico, memória, RAG</td>
+              </tr>
+              <tr>
+                <td><strong>Harness Engineering</strong></td>
+                <td>Em qual ambiente o agente opera?</td>
+                <td>Ferramentas, MCP, guardrails, testes, linters, CI/CD, feedback loops, gates humanos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-head">
+            <h3 class="diagram-title">Diagrama Arquitetural — Camadas Concêntricas da Tríade</h3>
+            <span class="diagram-sub">Prompt ⊂ Context ⊂ Harness</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 860 430" width="100%" role="img" aria-label="Diagrama em camadas concêntricas mostrando Prompt Engineering dentro de Context Engineering, ambos dentro de Harness Engineering">
+            <!-- Camada Externa: Harness Engineering -->
+            <rect x="20" y="16" width="820" height="398" rx="22" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="2" />
+            <rect x="40" y="34" width="218" height="28" rx="14" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5" />
+            <text x="149" y="52" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--ok)">3. HARNESS ENGINEERING</text>
+            <text x="274" y="53" font-family="var(--font-sans)" font-size="14" font-weight="700" fill="var(--text)">Infraestrutura e sistema operacional ao redor do agente</text>
+            <text x="430" y="397" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--muted)">Ferramentas · MCP · Guardrails · Validação Determinística · Feedback Loops · Gates Humanos</text>
+
+            <!-- Camada Intermediária: Context Engineering -->
+            <rect x="74" y="76" width="712" height="288" rx="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+            <rect x="74" y="76" width="712" height="288" rx="18" fill="var(--accent-tint)" />
+            <rect x="96" y="94" width="218" height="28" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+            <text x="205" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">2. CONTEXT ENGINEERING</text>
+            <text x="330" y="113" font-family="var(--font-sans)" font-size="14" font-weight="700" fill="var(--text)">O que o modelo enxerga durante a execução</text>
+            <text x="430" y="346" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--muted)">AGENTS.md / CLAUDE.md · ADRs · Regras de Domínio · Arquitetura · Memória · RAG</text>
+
+            <!-- Núcleo: Prompt Engineering -->
+            <rect x="136" y="140" width="588" height="174" rx="14" fill="var(--surface)" stroke="var(--warn)" stroke-width="2" />
+            <rect x="158" y="158" width="210" height="28" rx="14" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.5" />
+            <text x="263" y="176" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--warn)">1. PROMPT ENGINEERING</text>
+            <text x="384" y="177" font-family="var(--font-sans)" font-size="14" font-weight="700" fill="var(--text)">Como comunico minha intenção</text>
+
+            <text x="430" y="226" text-anchor="middle" font-family="var(--font-sans)" font-size="14.5" font-weight="700" fill="var(--text)">Instrução clara · Decomposição da tarefa · Formato e critérios de saída</text>
+            <rect x="188" y="248" width="484" height="36" rx="9" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
+            <text x="430" y="271" text-anchor="middle" font-family="var(--font-sans)" font-size="12.5" font-weight="600" fill="var(--muted)">Isolado (Vibe Coding): resultado probabilístico sem validação determinística</text>
+          </svg>
+        </div>
+
+        <figure class="inline-frame">
+          <button class="frame-thumb-btn" type="button" data-frame-open="1" aria-label="Ampliar captura: Pedir uma feature vs construir o ambiente">
+            <img src="frames/02-pedir-vs-construir-ambiente.png" alt="Pedir uma feature vs construir o ambiente para o agente" loading="lazy" />
+            <span class="frame-zoom-pill">🔍 Ampliar</span>
+          </button>
+          <figcaption class="inline-frame-body">
+            <div class="inline-frame-top">
+              <span class="inline-frame-label">Slide do vídeo</span>
+              <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=242" target="_blank" rel="noopener noreferrer">⏱ 04:02</a>
+            </div>
+            <p class="inline-frame-title">Pedir uma feature vs. construir o ambiente para o agente</p>
+            <p class="inline-frame-desc">Contraste entre apenas pedir "Implemente essa funcionalidade" e projetar o sistema onde a IA valida e corrige a entrega.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SEÇÃO 6 -->
+      <section class="card" id="stripe">
+        <div class="section-head">
+          <h2 class="section-title">6. Por que Vibe Coding Não Basta — Estudo de Caso Fintech/Stripe</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=255" target="_blank" rel="noopener noreferrer">⏱ 04:15 – 05:23</a>
+        </div>
+        <p>
+          No exemplo do vídeo, um desenvolvedor em uma fintech usa Claude Code para criar uma integração de pagamentos com a Stripe, testa o caminho feliz, vê funcionar e abre o PR. O problema está no que o caminho feliz esconde:
+        </p>
+
+        <div class="risk-list">
+          <div class="risk-item">
+            <strong>1. Idempotência</strong>
+            <span>O que impede cobrança duplicada se uma requisição sofrer retry por falha de rede? (<code>Idempotency-Key</code>)</span>
+          </div>
+          <div class="risk-item">
+            <strong>2. Webhook duplicado</strong>
+            <span>O que acontece se a Stripe entregar o mesmo evento de webhook duas vezes?</span>
+          </div>
+          <div class="risk-item">
+            <strong>3. Falha pós-pagamento</strong>
+            <span>O que ocorre se o servidor falhar depois que o pagamento já foi processado no provedor?</span>
+          </div>
+          <div class="risk-item">
+            <strong>4. Eventos fora de ordem</strong>
+            <span>A própria Stripe alerta que não garante a entrega de webhooks na ordem em que foram gerados.</span>
+          </div>
+          <div class="risk-item">
+            <strong>5. Autorização (IDOR)</strong>
+            <span>O que impede que um usuário consulte ou manipule uma transação de outro usuário?</span>
+          </div>
+        </div>
+
+        <div class="quote source">
+          “The API supports idempotency for safely retrying requests without accidentally performing the same operation twice.” / “Stripe doesn't guarantee the delivery of events in the order that they're generated.”
+          <span class="quote-cite">— Stripe Docs exibida nos slides · docs.stripe.com/api/idempotent_requests</span>
+        </div>
+
+        <div class="quote warn">
+          <strong>Mensagem central:</strong> Gerar código ficou barato. Garantir que esse código funciona corretamente em produção continua sendo um problema de engenharia de software — independente de ter sido escrito por humanos, Claude Code ou Codex.
+        </div>
+
+        <figure class="inline-frame">
+          <button class="frame-thumb-btn" type="button" data-frame-open="2" aria-label="Ampliar captura: Caso Stripe Idempotent requests">
+            <img src="frames/03-stripe-idempotent-requests.png" alt="Caso Stripe: idempotência e problemas reais de engenharia" loading="lazy" />
+            <span class="frame-zoom-pill">🔍 Ampliar</span>
+          </button>
+          <figcaption class="inline-frame-body">
+            <div class="inline-frame-top">
+              <span class="inline-frame-label">Slide do vídeo</span>
+              <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=300" target="_blank" rel="noopener noreferrer">⏱ 05:00</a>
+            </div>
+            <p class="inline-frame-title">Caso Stripe: idempotência e problemas reais de engenharia</p>
+            <p class="inline-frame-desc">Documentação oficial da Stripe sobre <code>Idempotency-Key</code> ilustrando falhas que o caminho feliz do Vibe Coding não cobre.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SEÇÃO 7 -->
+      <section class="card" id="cinco-camadas">
+        <div class="section-head">
+          <h2 class="section-title">7. Harness Engineering na Prática: As 5 Camadas</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=323" target="_blank" rel="noopener noreferrer">⏱ 05:23 – 07:48</a>
+        </div>
+        <p>
+          Para elevar a probabilidade de uma implementação correta sem depender apenas da capacidade crua do modelo, o ambiente é estruturado em <strong>5 camadas</strong>. Explore cada uma abaixo:
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-head">
+            <h3 class="diagram-title">Diagrama Arquitetural — Ciclo Fechado das 5 Camadas do Harness Engineering</h3>
+            <span class="diagram-sub">Execução · Gate · Autocorreção · Evolução do Sistema</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 920 420" width="100%" role="img" aria-label="Fluxograma do ciclo fechado das 5 camadas do Harness Engineering desde Documentação até Pull Request ou retorno para corrigir o Harness">
+            <defs>
+              <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+              </marker>
+              <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)" />
+              </marker>
+              <marker id="arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)" />
+              </marker>
+            </defs>
+
+            <!-- Camada 1 -->
+            <rect x="30" y="28" width="152" height="122" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+            <rect x="42" y="40" width="26" height="22" rx="6" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1" />
+            <text x="55" y="55" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">1</text>
+            <text x="106" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Documentação</text>
+            <text x="106" y="99" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">&amp; Contexto</text>
+            <text x="106" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="10.8" fill="var(--muted)">AGENTS.md · ADRs</text>
+
+            <line x1="182" y1="89" x2="205" y2="89" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+            <!-- Camada 2 -->
+            <rect x="207" y="28" width="152" height="122" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+            <rect x="219" y="40" width="26" height="22" rx="6" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1" />
+            <text x="232" y="55" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">2</text>
+            <text x="283" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Ferramentas</text>
+            <text x="283" y="99" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">&amp; MCP</text>
+            <text x="283" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="10.8" fill="var(--muted)">Testes · Logs · Docs</text>
+
+            <line x1="359" y1="89" x2="382" y2="89" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+            <!-- Camada 3 -->
+            <rect x="384" y="28" width="152" height="122" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+            <rect x="396" y="40" width="26" height="22" rx="6" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1" />
+            <text x="409" y="55" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">3</text>
+            <text x="460" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Restrições</text>
+            <text x="460" y="99" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">(Guardrails)</text>
+            <text x="460" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="10.8" fill="var(--muted)">Deps · Arq · Escopo</text>
+
+            <line x1="536" y1="89" x2="559" y2="89" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+            <!-- Camada 4 -->
+            <rect x="561" y="28" width="152" height="122" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+            <rect x="573" y="40" width="26" height="22" rx="6" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1" />
+            <text x="586" y="55" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">4</text>
+            <text x="637" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Validação</text>
+            <text x="637" y="99" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Determinística</text>
+            <text x="637" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="10.8" fill="var(--muted)">Unit · Types · Lint</text>
+
+            <line x1="713" y1="89" x2="736" y2="89" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+            <!-- Camada 5 -->
+            <rect x="738" y="28" width="152" height="122" rx="12" fill="var(--surface)" stroke="var(--ok)" stroke-width="2" />
+            <rect x="750" y="40" width="26" height="22" rx="6" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1" />
+            <text x="763" y="55" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--ok)">5</text>
+            <text x="814" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">Feedback Loop</text>
+            <text x="814" y="99" text-anchor="middle" font-family="var(--font-sans)" font-size="13" font-weight="700" fill="var(--text)">&amp; Quality Gate</text>
+            <text x="814" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="10.8" fill="var(--muted)">Análise · Revisão</text>
+
+            <!-- Seta para Decisão -->
+            <line x1="814" y1="150" x2="814" y2="196" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+            <!-- Decisão: Passou no Gate? -->
+            <rect x="738" y="198" width="152" height="56" rx="28" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="2" />
+            <text x="814" y="223" text-anchor="middle" font-family="var(--font-sans)" font-size="12.5" font-weight="700" fill="var(--text)">Passou no</text>
+            <text x="814" y="240" text-anchor="middle" font-family="var(--font-sans)" font-size="12.5" font-weight="700" fill="var(--text)">Quality Gate?</text>
+
+            <!-- Ramo 1: Sim -> Pull Request -->
+            <line x1="814" y1="254" x2="814" y2="310" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#arrow-ok)" />
+            <text x="824" y="286" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--ok)">Sim</text>
+            <rect x="706" y="312" width="184" height="76" rx="12" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="2" />
+            <text x="798" y="345" text-anchor="middle" font-family="var(--font-sans)" font-size="14" font-weight="800" fill="var(--text)">Pull Request</text>
+            <text x="798" y="366" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Revisão humana final</text>
+
+            <!-- Ramo 2: Não (falha pontual) -> Autocorreção -> Camada 4 -->
+            <line x1="738" y1="226" x2="662" y2="226" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+            <text x="700" y="218" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">Não</text>
+            <rect x="460" y="198" width="200" height="56" rx="11" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="560" y="222" text-anchor="middle" font-family="var(--font-sans)" font-size="12.8" font-weight="700" fill="var(--text)">Autocorreção do Agente</text>
+            <text x="560" y="240" text-anchor="middle" font-family="var(--font-mono)" font-size="10.8" fill="var(--muted)">Corrige dentro do limite</text>
+            <line x1="610" y1="198" x2="610" y2="152" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+            <text x="618" y="179" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--accent)">Revalida</text>
+
+            <!-- Ramo 3: Erro recorrente -> Volta para Corrigir o Harness -->
+            <polyline points="762,254 762,284 548,284 548,350 502,350" fill="none" stroke="var(--warn)" stroke-width="2.2" marker-end="url(#arrow-warn)" />
+            <text x="655" y="276" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--warn)">Erro recorrente</text>
+
+            <rect x="180" y="312" width="320" height="76" rx="12" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="2" />
+            <text x="340" y="345" text-anchor="middle" font-family="var(--font-sans)" font-size="13.5" font-weight="800" fill="var(--text)">Volta para Corrigir o Harness</text>
+            <text x="340" y="366" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Melhorar doc, ferramenta, regra ou teste</text>
+
+            <polyline points="180,350 106,350 106,152" fill="none" stroke="var(--warn)" stroke-width="2.2" marker-end="url(#arrow-warn)" />
+            <text x="118" y="232" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--warn)">Atualiza Camadas 1–4</text>
+          </svg>
+        </div>
+
+        <figure class="inline-frame">
+          <button class="frame-thumb-btn" type="button" data-frame-open="3" aria-label="Ampliar captura: As 5 camadas do Harness Engineering">
+            <img src="frames/04-harness-cinco-camadas.png" alt="As 5 camadas do Harness Engineering" loading="lazy" />
+            <span class="frame-zoom-pill">🔍 Ampliar</span>
+          </button>
+          <figcaption class="inline-frame-body">
+            <div class="inline-frame-top">
+              <span class="inline-frame-label">Slide do vídeo</span>
+              <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=325" target="_blank" rel="noopener noreferrer">⏱ 05:25</a>
+            </div>
+            <p class="inline-frame-title">As 5 camadas do Harness Engineering</p>
+            <p class="inline-frame-desc">Transição para a arquitetura em camadas: "gerar código ficou barato; garantir que funciona continua sendo engenharia".</p>
+          </figcaption>
+        </figure>
+
+        <div class="layers-layout">
+          <div class="layer-nav" role="tablist" aria-label="Cinco camadas do harness">
+            <button class="layer-btn active" type="button" data-layer="1">
+              <span class="layer-num">1</span>
+              <span class="layer-btn-label">Documentação e Contexto</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="2">
+              <span class="layer-num">2</span>
+              <span class="layer-btn-label">Ferramentas</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="3">
+              <span class="layer-num">3</span>
+              <span class="layer-btn-label">Restrições (Guardrails)</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="4">
+              <span class="layer-num">4</span>
+              <span class="layer-btn-label">Validação Determinística</span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="5">
+              <span class="layer-num">5</span>
+              <span class="layer-btn-label">Feedback Loops &amp; Gates</span>
+            </button>
+          </div>
+
+          <div class="layer-detail">
+            <div class="layer-pane active" data-layer-pane="1">
+              <h3>Camada 1 — Documentação e Contexto</h3>
+              <p>O agente precisa entender a arquitetura, regras de negócio e decisões técnicas existentes no projeto.</p>
+              <ul>
+                <li><code>AGENTS.md</code> / <code>CLAUDE.md</code>: um “README para agentes” curto (~100 linhas), funcionando como mapa com ponteiros para fontes mais profundas.</li>
+                <li><strong>Design Docs</strong> e <strong>ADRs</strong> (<em>Architecture Decision Records</em>).</li>
+                <li><strong>Documentação de domínio</strong> (ex.: invariantes de pagamento, estados de transação).</li>
+              </ul>
+              <div class="quote source">
+                “Think of AGENTS.md as a README for agents: a dedicated, predictable place to provide the context and instructions to help AI coding agents work on your project.”
+                <span class="quote-cite">— agents.md · +60k projetos open-source</span>
+              </div>
+              <figure class="inline-frame">
+                <button class="frame-thumb-btn" type="button" data-frame-open="4" aria-label="Ampliar captura: AGENTS.md e CLAUDE.md como mapa do repositório">
+                  <img src="frames/05-agents-md-claude-md.png" alt="AGENTS.md e CLAUDE.md como mapa do repositório" loading="lazy" />
+                  <span class="frame-zoom-pill">🔍 Ampliar</span>
+                </button>
+                <figcaption class="inline-frame-body">
+                  <div class="inline-frame-top">
+                    <span class="inline-frame-label">Slide do vídeo</span>
+                    <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=362" target="_blank" rel="noopener noreferrer">⏱ 06:02</a>
+                  </div>
+                  <p class="inline-frame-title">AGENTS.md e CLAUDE.md como mapa do repositório</p>
+                  <p class="inline-frame-desc">Especificação aberta <code>agents.md</code> adotada como ponto de entrada previsível para agentes.</p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="2">
+              <h3>Camada 2 — Ferramentas</h3>
+              <p>O agente não deve trabalhar “às cegas”. Ele precisa de acesso controlado às operações do ambiente:</p>
+              <ul>
+                <li>Executar suítes de testes;</li>
+                <li>Consultar documentação técnica;</li>
+                <li>Analisar logs de execução e erros;</li>
+                <li>Interagir com o ambiente de desenvolvimento local;</li>
+                <li>Conectar-se a ferramentas e fontes externas via <strong>MCP (Model Context Protocol)</strong> quando necessário.</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="3">
+              <h3>Camada 3 — Restrições (Guardrails)</h3>
+              <p>Delimitar o que o agente <strong>pode e não pode fazer</strong> reduz drasticamente regressões e desvios arquiteturais:</p>
+              <ul>
+                <li>Quais dependências podem ser instaladas ou utilizadas;</li>
+                <li>Quais arquivos ou módulos podem ser modificados;</li>
+                <li>Quais ambientes (dev, staging, prod) podem ser acessados;</li>
+                <li>Quais padrões arquiteturais e <em>“taste invariants”</em> devem ser respeitados.</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="4">
+              <h3>Camada 4 — Validação Determinística</h3>
+              <p><strong>Regra:</strong> não pergunte ao agente <em>“o código está certo?”</em> — verifique por meios determinísticos:</p>
+              <ul>
+                <li>Testes unitários e testes de integração;</li>
+                <li>Type checking (checagem estática de tipos);</li>
+                <li>Linting (incluindo linters customizados do projeto);</li>
+                <li>Verificações automatizadas de segurança;</li>
+                <li>Validações arquiteturais / testes estruturais.</li>
+              </ul>
+            </div>
+
+            <div class="layer-pane" data-layer-pane="5">
+              <h3>Camada 5 — Feedback Loops e Quality Gates</h3>
+              <p>Em vez de supervisionar cada linha escrita, você cria mecanismos de <strong>autocorreção</strong> com limites claros:</p>
+              <ol>
+                <li>O agente implementa a funcionalidade;</li>
+                <li>Executa o conjunto de validações determinísticas;</li>
+                <li>Se um teste falha, lê o erro, analisa, corrige e reexecuta dentro do limite configurado;</li>
+                <li>Passa pelo <strong>Quality Gate</strong> e revisa a própria entrega antes de abrir o PR.</li>
+              </ol>
+              <figure class="inline-frame">
+                <button class="frame-thumb-btn" type="button" data-frame-open="5" aria-label="Ampliar captura: Autocorreção e menos supervisão linha a linha">
+                  <img src="frames/06-autocorrecao-feedback-loop.png" alt="Autocorreção: menos supervisão linha a linha" loading="lazy" />
+                  <span class="frame-zoom-pill">🔍 Ampliar</span>
+                </button>
+                <figcaption class="inline-frame-body">
+                  <div class="inline-frame-top">
+                    <span class="inline-frame-label">Slide do vídeo</span>
+                    <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=445" target="_blank" rel="noopener noreferrer">⏱ 07:25</a>
+                  </div>
+                  <p class="inline-frame-title">Autocorreção: menos supervisão linha a linha</p>
+                  <p class="inline-frame-desc">Mecanismos determinísticos permitem que o próprio agente encontre e corrija falhas com segurança.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8 -->
+      <section class="card" id="mentalidade">
+        <div class="section-head">
+          <h2 class="section-title">8. Mudança de Mentalidade: Corrigir o Sistema, Não o Output</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=468" target="_blank" rel="noopener noreferrer">⏱ 07:48 – 08:53</a>
+        </div>
+        <p>
+          Se você corrige apenas o código gerado errado, resolve <strong>aquele caso específico</strong>. Se você melhora o <strong>harness</strong>, evita que <strong>toda a categoria daquele erro</strong> volte a acontecer repetidamente.
+        </p>
+
+        <h3>Diagnóstico interativo: Erro recorrente? Pergunte ao Harness</h3>
+        <div class="diag-grid">
+          <details class="diag" open>
+            <summary>1. Faltou contexto?</summary>
+            <p>Adicione o ponteiro certo no <code>AGENTS.md</code> ou garanta que a regra de negócio esteja acessível no repositório.</p>
+          </details>
+          <details class="diag">
+            <summary>2. Faltou documentação?</summary>
+            <p>Registre a decisão em uma ADR, Design Doc ou doc de domínio versionada junto com o código.</p>
+          </details>
+          <details class="diag">
+            <summary>3. Faltou uma ferramenta?</summary>
+            <p>Dê ao agente um comando reproduzível, acesso a logs ou integração via MCP para inspecionar o estado real.</p>
+          </details>
+          <details class="diag">
+            <summary>4. Faltou um teste?</summary>
+            <p>Crie um teste unitário, de integração ou de contrato que falhe deterministicamente diante daquela regressão.</p>
+          </details>
+          <details class="diag">
+            <summary>5. Falta restrição automatizada?</summary>
+            <p>Transforme a regra arquitetural ou de estilo em um linter customizado ou teste estrutural rodando no gate.</p>
+          </details>
+          <details class="diag">
+            <summary>6. Deveria pedir aprovação humana?</summary>
+            <p>Inclua um checkpoint explícito (<em>human-in-the-loop</em>) para alterações destrutivas, migrações ou decisões ambíguas.</p>
+          </details>
+        </div>
+
+        <div class="quote source">
+          “What's become clear: building software still demands discipline, but the discipline shows up more in the scaffolding rather than the code. The tooling, abstractions, and feedback loops that keep the codebase coherent are increasingly important.”
+          <span class="quote-cite">— OpenAI · Harness engineering: leveraging Codex in an agent-first world (11 fev 2026)</span>
+        </div>
+
+        <figure class="inline-frame">
+          <button class="frame-thumb-btn" type="button" data-frame-open="6" aria-label="Ampliar captura: A disciplina está no scaffolding">
+            <img src="frames/07-openai-discipline-scaffolding.png" alt="A disciplina está no scaffolding, não no código manual" loading="lazy" />
+            <span class="frame-zoom-pill">🔍 Ampliar</span>
+          </button>
+          <figcaption class="inline-frame-body">
+            <div class="inline-frame-top">
+              <span class="inline-frame-label">Slide do vídeo</span>
+              <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=522" target="_blank" rel="noopener noreferrer">⏱ 08:42</a>
+            </div>
+            <p class="inline-frame-title">A disciplina está no scaffolding, não no código manual</p>
+            <p class="inline-frame-desc">Trecho do artigo da OpenAI destacando ferramentas, abstrações e loops de feedback como novo centro da disciplina.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SEÇÃO 9 -->
+      <section class="card" id="papel-engenheiro">
+        <div class="section-head">
+          <h2 class="section-title">9. O Novo Papel do Engenheiro e Bastidores do Livro</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=533" target="_blank" rel="noopener noreferrer">⏱ 08:53 – 10:50</a>
+        </div>
+        <ul>
+          <li><strong>Origem do livro (<code>devsmafia.com/livro</code>):</strong> Lucas conta que, durante uma entrevista para uma empresa citada como <em>Aftercare / Afterquery</em>, precisou resolver um coding challenge com Harness Engineering sem conhecer o conceito antes. As anotações acumuladas viraram o livro <em>“Construir com ela”</em>, focado na construção passo a passo de um <strong>AI Interviewer</strong> com Harness Engineering.</li>
+          <li><strong>Discutir vs. Aprender:</strong> enquanto parte dos devs debate se usar IA é “trapaça”, outra parte está aprendendo a estruturar agentes para multiplicar sua capacidade operacional.</li>
+          <li><strong>O engenheiro continua no centro:</strong> alguém que nunca programou fica preso no Vibe Coding e não consegue escalar um sistema seguro; já o engenheiro experiente possui a base necessária — só precisa aprender a projetar o harness.</li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 10 -->
+      <section class="card" id="roadmap-2027">
+        <div class="section-head">
+          <h2 class="section-title">10. O Que Estudar para 2027 &amp; Conclusão</h2>
+          <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=650" target="_blank" rel="noopener noreferrer">⏱ 10:50 – 12:54</a>
+        </div>
+        <p>
+          O vídeo elenca <strong>9 competências essenciais</strong> para se destacar no mercado em 2027 (marque o que você já domina — salvo automaticamente no navegador):
+        </p>
+
+        <ul class="checklist" data-group="roadmap">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-context" />
+              <span>
+                <span class="check-title">1. Context Engineering</span>
+                <span class="check-desc">Estruturar contexto de alto sinal e baixo ruído (<code>AGENTS.md</code>, docs, memória, recuperação).</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-agent-arch" />
+              <span>
+                <span class="check-title">2. Agent Architecture</span>
+                <span class="check-desc">Loops de execução, uso de ferramentas, memória, limites de iteração e delegação.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-mcp" />
+              <span>
+                <span class="check-title">3. MCP (Model Context Protocol)</span>
+                <span class="check-desc">Padrão aberto (“porta USB-C para aplicações de IA”) conectando agentes a dados e sistemas externos.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-testing" />
+              <span>
+                <span class="check-title">4. Automated Testing</span>
+                <span class="check-desc">Testes unitários, integração, contrato e E2E confiáveis como base da validação determinística.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-evals" />
+              <span>
+                <span class="check-title">5. Evals</span>
+                <span class="check-desc">Avaliação sistemática e mensurável da qualidade e regressão de fluxos e agentes de IA.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-guardrails" />
+              <span>
+                <span class="check-title">6. Guardrails</span>
+                <span class="check-desc">Linters customizados, testes estruturais, permissões restritas e <em>taste invariants</em>.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-cicd" />
+              <span>
+                <span class="check-title">7. CI/CD</span>
+                <span class="check-desc">Esteiras automatizadas com quality gates obrigatórios antes de merge e deploy.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-obs" />
+              <span>
+                <span class="check-title">8. Observabilidade (de sistemas e de agentes)</span>
+                <span class="check-desc">Logs estruturados, métricas e traces para auditar execuções de software e agentes.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="study-sysdesign" />
+              <span>
+                <span class="check-title">9. System Design (e System Design para IA)</span>
+                <span class="check-desc">Confiabilidade, idempotência, concorrência, segurança e arquitetura de sistemas com agentes.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+
+        <div class="quote source">
+          “In practice, we enforce these rules with custom linters and structural tests, plus a small set of ‘taste invariants’.”
+          <span class="quote-cite">— OpenAI (exibido em 11:20) · complementado pela doc oficial em modelcontextprotocol.io</span>
+        </div>
+
+        <p>
+          <strong>Conclusão do autor:</strong> o futuro não está em digitar código manualmente nem em pedir tudo magicamente para uma IA, mas em <strong>transformar IA em capacidade de engenharia</strong> (<code>IA → Engenharia</code>).
+        </p>
+
+        <figure class="inline-frame">
+          <button class="frame-thumb-btn" type="button" data-frame-open="7" aria-label="Ampliar captura: MCP e Guardrails na prática">
+            <img src="frames/08-mcp-e-guardrails.png" alt="MCP (Model Context Protocol) e Guardrails na prática" loading="lazy" />
+            <span class="frame-zoom-pill">🔍 Ampliar</span>
+          </button>
+          <figcaption class="inline-frame-body">
+            <div class="inline-frame-top">
+              <span class="inline-frame-label">Slide do vídeo</span>
+              <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=682" target="_blank" rel="noopener noreferrer">⏱ 11:22</a>
+            </div>
+            <p class="inline-frame-title">MCP (Model Context Protocol) e Guardrails na prática</p>
+            <p class="inline-frame-desc">Documentação oficial do MCP apresentada como padrão aberto para conectar agentes a ferramentas e dados externos.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SEÇÃO 11 -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">11. Checklist Prático de Implementação em um Repositório</h2>
+          <span class="ts-badge">🛠 Guia de Execução</span>
+        </div>
+
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 16 itens concluídos</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar marcações</button>
+        </div>
+
+        <ul class="checklist" data-group="practice">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prac-agentsmd" />
+              <span>
+                <span class="check-title">Criar <code>AGENTS.md</code> enxuto (~100 linhas) como mapa</span>
+                <span class="check-desc">Incluir comandos exatos de setup/test/lint e ponteiros para docs de arquitetura e domínio.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prac-domain" />
+              <span>
+                <span class="check-title">Versionar regras críticas de domínio no repositório</span>
+                <span class="check-desc">Documentar invariantes (idempotência, auth, estados, filas) em ADRs ou Design Docs.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prac-tools" />
+              <span>
+                <span class="check-title">Padronizar ferramentas executáveis pelo agente</span>
+                <span class="check-desc">Scripts reproduzíveis para testes, type check, lint, build e leitura de logs; MCP com escopo mínimo.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prac-guardrails" />
+              <span>
+                <span class="check-title">Definir restrições e fronteiras arquiteturais</span>
+                <span class="check-desc">Dependências permitidas, camadas isoladas e arquivos sensíveis sujeitos à aprovação humana.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prac-deterministic" />
+              <span>
+                <span class="check-title">Ativar validação determinística obrigatória</span>
+                <span class="check-desc">Testes unitários/integração, tipagem estrita, linter, checagem de segurança e testes estruturais.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prac-loop" />
+              <span>
+                <span class="check-title">Fechar o feedback loop com Quality Gate antes do PR</span>
+                <span class="check-desc">Limite claro de tentativas de autocorreção + revisão humana focada em contratos e testes.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="prac-system" />
+              <span>
+                <span class="check-title">Retroalimentar o harness a cada erro recorrente</span>
+                <span class="check-desc">Converter falhas repetidas em nova doc, regra de lint ou teste — e podar instruções obsoletas.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SEÇÃO 12 -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">12. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+        <p>
+          Uma leitura técnica independente do vídeo, separando o que gera valor real do que exige cautela:
+        </p>
+
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Excelente síntese conceitual:</strong> traduz com clareza para o público BR o framework <em>Prompt → Context → Harness</em> baseado no artigo da OpenAI (fev/2026).</li>
+              <li><strong>Valorização dos fundamentos:</strong> prova, com o caso da Stripe, que arquitetura, idempotência, concorrência, segurança e testes ficaram <em>mais</em> importantes.</li>
+              <li><strong>Alta alavancagem prática:</strong> os princípios de <em>validação determinística</em> e <em>corrigir o sistema, não o output</em> são diretamente aplicáveis.</li>
+              <li><strong>Fontes primárias visíveis:</strong> citações reais da OpenAI, Stripe Docs, <code>agents.md</code> e MCP.</li>
+            </ul>
+          </div>
+
+          <div class="crit-box cons">
+            <h3>Lacunas, Viés e Trade-offs</h3>
+            <ul>
+              <li><strong>Quase 0% prática ao vivo:</strong> não exibe um repo real, um <code>AGENTS.md</code> completo, um linter estrutural nem uma suíte de evals — o prático é direcionado ao livro e à mentoria.</li>
+              <li><strong>Hipérboles de mercado (“bolha SF”):</strong> dizer que “codar manualmente acabou” ou que “passa vergonha em entrevista” generaliza startups AI-native para toda a indústria.</li>
+              <li><strong>Greenfield vs. Brownfield:</strong> o caso da OpenAI nasceu do zero para agentes; em legados acoplados sem testes, montar o harness exige refatoração pesada.</li>
+              <li><strong>Riscos do próprio harness:</strong> <em>context rot</em> (docs desatualizadas), <em>reward hacking</em> (agente alterando testes para passar no gate) e custo/latência de loops longos.</li>
+              <li><strong>Bloco final apressado:</strong> <em>Evals</em> e <em>Observabilidade de agentes</em> são citados no roadmap, mas não explicados.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>Veredito:</strong> Ótimo vídeo introdutório e de alinhamento mental (13 min) para superar o <em>Vibe Coding</em>. Para sair da teoria, o próximo passo é ler a fonte primária da OpenAI na íntegra e implementar um harness real com validações determinísticas.
+        </div>
+      </section>
+
+      <!-- SEÇÃO 13 -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">13. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/Z84nvb_ucKk" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>Esqueça Vibe Coding. Aprenda Harness Engineering. — Lucas Albuquerque</span>
+          </a>
+          <a class="ref-card" href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">
+            <strong>OpenAI — Harness Engineering</strong>
+            <span>Ryan Lopopolo (11 fev 2026) · Leveraging Codex in an agent-first world</span>
+          </a>
+          <a class="ref-card" href="https://agents.md/" target="_blank" rel="noopener noreferrer">
+            <strong>AGENTS.md</strong>
+            <span>Formato aberto de “README para agentes” usado em +60k projetos</span>
+          </a>
+          <a class="ref-card" href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">
+            <strong>Stripe Docs — Idempotent Requests</strong>
+            <span>Referência exibida no vídeo sobre Idempotency-Key e confiabilidade</span>
+          </a>
+          <a class="ref-card" href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">
+            <strong>Model Context Protocol (MCP)</strong>
+            <span>Documentação introdutória exibida no slide de ferramentas/guardrails</span>
+          </a>
+          <a class="ref-card" href="https://devsmafia.com/livro" target="_blank" rel="noopener noreferrer">
+            <strong>Livro &amp; Mentoria (Devs Mafia)</strong>
+            <span>Material comercial mencionado pelo autor: devsmafia.com/livro e /mentoria</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 14 -->
+      <section class="card" id="capturas-video">
+        <div class="section-head">
+          <h2 class="section-title">14. Capturas Visuais Reais do Vídeo</h2>
+          <span class="ts-badge">🖼 8 Frames · Lightbox</span>
+        </div>
+        <p>
+          Galeria completa dos slides e referências capturados diretamente do vídeo. Clique em qualquer miniatura para abrir em tela ampliada (navegação via <code>←</code> / <code>→</code> e fechamento com <code>Esc</code>) ou use o badge de timestamp para ir direto ao minuto no YouTube.
+        </p>
+
+        <div class="gallery-grid" id="framesGallery">
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="0" aria-label="Ampliar frame 1: Artigo base da OpenAI Harness engineering">
+              <img src="frames/01-openai-harness-engineering.png" alt="Artigo base da OpenAI: Harness engineering (11 fev 2026)" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 01 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=162" target="_blank" rel="noopener noreferrer">⏱ 02:42</a>
+              </div>
+              <h3 class="frame-card-title">Artigo base da OpenAI: Harness engineering (11 fev 2026)</h3>
+              <p class="frame-card-desc">Artigo de Ryan Lopopolo sobre o experimento com Codex sem código escrito manualmente.</p>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="1" aria-label="Ampliar frame 2: Pedir uma feature vs construir o ambiente">
+              <img src="frames/02-pedir-vs-construir-ambiente.png" alt="Pedir uma feature vs construir o ambiente para o agente" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 02 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=242" target="_blank" rel="noopener noreferrer">⏱ 04:02</a>
+              </div>
+              <h3 class="frame-card-title">Pedir uma feature vs. construir o ambiente para o agente</h3>
+              <p class="frame-card-desc">Separação entre dar um comando isolado e projetar o ambiente de execução do agente.</p>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="2" aria-label="Ampliar frame 3: Caso Stripe idempotência">
+              <img src="frames/03-stripe-idempotent-requests.png" alt="Caso Stripe: idempotência e problemas reais de engenharia" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 03 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=300" target="_blank" rel="noopener noreferrer">⏱ 05:00</a>
+              </div>
+              <h3 class="frame-card-title">Caso Stripe: idempotência e problemas reais de engenharia</h3>
+              <p class="frame-card-desc">Referência oficial de <code>Idempotency-Key</code> ilustrando falhas reais fora do caminho feliz.</p>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="3" aria-label="Ampliar frame 4: As 5 camadas do Harness Engineering">
+              <img src="frames/04-harness-cinco-camadas.png" alt="As 5 camadas do Harness Engineering" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 04 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=325" target="_blank" rel="noopener noreferrer">⏱ 05:25</a>
+              </div>
+              <h3 class="frame-card-title">As 5 camadas do Harness Engineering</h3>
+              <p class="frame-card-desc">Introdução às 5 camadas: gerar código ficou barato; garantir que funciona é engenharia.</p>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="4" aria-label="Ampliar frame 5: AGENTS.md e CLAUDE.md como mapa">
+              <img src="frames/05-agents-md-claude-md.png" alt="AGENTS.md e CLAUDE.md como mapa do repositório" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 05 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=362" target="_blank" rel="noopener noreferrer">⏱ 06:02</a>
+              </div>
+              <h3 class="frame-card-title">AGENTS.md e CLAUDE.md como mapa do repositório</h3>
+              <p class="frame-card-desc">Formato aberto usado como “README para agentes” em mais de 60 mil repositórios.</p>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="5" aria-label="Ampliar frame 6: Autocorreção e feedback loop">
+              <img src="frames/06-autocorrecao-feedback-loop.png" alt="Autocorreção: menos supervisão linha a linha" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 06 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=445" target="_blank" rel="noopener noreferrer">⏱ 07:25</a>
+              </div>
+              <h3 class="frame-card-title">Autocorreção: menos supervisão linha a linha</h3>
+              <p class="frame-card-desc">Mecanismos para o agente detectar, analisar e corrigir parte dos próprios erros.</p>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="6" aria-label="Ampliar frame 7: Disciplina no scaffolding">
+              <img src="frames/07-openai-discipline-scaffolding.png" alt="A disciplina está no scaffolding, não no código manual" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 07 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=522" target="_blank" rel="noopener noreferrer">⏱ 08:42</a>
+              </div>
+              <h3 class="frame-card-title">A disciplina está no scaffolding, não no código manual</h3>
+              <p class="frame-card-desc">Citação final da OpenAI sobre tooling, abstrações e loops que mantêm o codebase coerente.</p>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-open="7" aria-label="Ampliar frame 8: MCP e Guardrails na prática">
+              <img src="frames/08-mcp-e-guardrails.png" alt="MCP (Model Context Protocol) e Guardrails na prática" loading="lazy" />
+              <span class="frame-zoom-pill">🔍 Ampliar</span>
+            </button>
+            <div class="frame-card-body">
+              <div class="frame-card-head">
+                <span class="frame-idx">FRAME 08 / 08</span>
+                <a class="ts-badge" href="https://youtu.be/Z84nvb_ucKk?t=682" target="_blank" rel="noopener noreferrer">⏱ 11:22</a>
+              </div>
+              <h3 class="frame-card-title">MCP (Model Context Protocol) e Guardrails na prática</h3>
+              <p class="frame-card-desc">Documentação introdutória do MCP como padrão para conectar agentes a sistemas externos.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="frameLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lbCounter">1 / 8</span>
+        <div class="lightbox-actions">
+          <button class="lb-btn" type="button" id="lbPrev" aria-label="Captura anterior">← Anterior</button>
+          <button class="lb-btn" type="button" id="lbNext" aria-label="Próxima captura">Próximo →</button>
+          <button class="lb-btn" type="button" id="lbClose" aria-label="Fechar visualização">× Fechar</button>
+        </div>
+      </div>
+      <div class="lightbox-media">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <div class="lightbox-meta">
+          <h3 id="lbTitle"></h3>
+          <p id="lbDesc"></p>
+        </div>
+        <a class="ts-badge" id="lbYtLink" href="https://youtu.be/Z84nvb_ucKk" target="_blank" rel="noopener noreferrer">▶ Abrir no YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição e análise visual de todos os slides do vídeo.</span>
+    <span>Arquivo complementar: <code>harness-engineering.md</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "harness_engineering_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Triad Interactive Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", String(b.dataset.tab === target));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.panel === target);
+          });
+        });
+      });
+
+      // 5. 5-Layer Harness Interactive Explorer
+      var layerBtns = document.querySelectorAll(".layer-btn");
+      var layerPanes = document.querySelectorAll(".layer-pane");
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.layer;
+          layerBtns.forEach(function (b) {
+            b.classList.toggle("active", b.dataset.layer === id);
+          });
+          layerPanes.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.layerPane === id);
+          });
+        });
+      });
+
+      // 6. Persistent Checklists (Roadmap 2027 + Implementation Checklist)
+      var CHECK_KEY = "harness_engineering_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+
+      // 7. Frames Gallery Lightbox
+      var FRAMES = [
+        {
+          src: "frames/01-openai-harness-engineering.png",
+          ts: "02:42",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=162",
+          title: "Artigo base da OpenAI: Harness engineering (11 fev 2026)",
+          desc: "Publicação de Ryan Lopopolo relatando a construção de produto interno com 0 linhas de código escritas manualmente via Codex."
+        },
+        {
+          src: "frames/02-pedir-vs-construir-ambiente.png",
+          ts: "04:02",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=242",
+          title: "Pedir uma feature vs. construir o ambiente para o agente",
+          desc: "Diferença central entre pedir uma funcionalidade via prompt e estruturar um ambiente onde a IA testa, valida e corrige."
+        },
+        {
+          src: "frames/03-stripe-idempotent-requests.png",
+          ts: "05:00",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=300",
+          title: "Caso Stripe: idempotência e problemas reais de engenharia",
+          desc: "Trecho da documentação oficial da Stripe (Idempotency-Key) ilustrando requisitos de produção além do caminho feliz."
+        },
+        {
+          src: "frames/04-harness-cinco-camadas.png",
+          ts: "05:25",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=325",
+          title: "As 5 camadas do Harness Engineering",
+          desc: "Transição para o modelo em 5 camadas: gerar código ficou barato; garantir que funciona continua sendo engenharia."
+        },
+        {
+          src: "frames/05-agents-md-claude-md.png",
+          ts: "06:02",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=362",
+          title: "AGENTS.md e CLAUDE.md como mapa do repositório",
+          desc: "Especificação aberta agents.md exibida como um README previsível para agentes em mais de 60 mil projetos."
+        },
+        {
+          src: "frames/06-autocorrecao-feedback-loop.png",
+          ts: "07:25",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=445",
+          title: "Autocorreção: menos supervisão linha a linha",
+          desc: "Camada 5 em ação: mecanismos determinísticos para o agente detectar, analisar e corrigir parte dos próprios erros."
+        },
+        {
+          src: "frames/07-openai-discipline-scaffolding.png",
+          ts: "08:42",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=522",
+          title: "A disciplina está no scaffolding, não no código manual",
+          desc: "Citação final da OpenAI mostrando que a disciplina de engenharia aparece nas ferramentas, abstrações e loops de feedback."
+        },
+        {
+          src: "frames/08-mcp-e-guardrails.png",
+          ts: "11:22",
+          yt: "https://youtu.be/Z84nvb_ucKk?t=682",
+          title: "MCP (Model Context Protocol) e Guardrails na prática",
+          desc: "Recomendação prática de estudo com a documentação introdutória do MCP como padrão para integrar agentes a sistemas externos."
+        }
+      ];
+
+      var lightbox = document.getElementById("frameLightbox");
+      var lbImg = document.getElementById("lbImg");
+      var lbTitle = document.getElementById("lbTitle");
+      var lbDesc = document.getElementById("lbDesc");
+      var lbCounter = document.getElementById("lbCounter");
+      var lbYtLink = document.getElementById("lbYtLink");
+      var lbClose = document.getElementById("lbClose");
+      var lbPrev = document.getElementById("lbPrev");
+      var lbNext = document.getElementById("lbNext");
+      var activeFrameIdx = 0;
+      var lastTriggerEl = null;
+
+      function renderLightbox(idx) {
+        var total = FRAMES.length;
+        activeFrameIdx = ((idx % total) + total) % total;
+        var item = FRAMES[activeFrameIdx];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbTitle.textContent = item.title;
+        lbDesc.textContent = item.desc;
+        lbCounter.textContent = (activeFrameIdx + 1) + " / " + total;
+        lbYtLink.href = item.yt;
+        lbYtLink.textContent = "▶ Assistir em " + item.ts + " no YouTube";
+      }
+
+      function openLightbox(idx, trigger) {
+        if (!lightbox) return;
+        lastTriggerEl = trigger || document.activeElement;
+        renderLightbox(idx);
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (lbClose) lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = "";
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+        }
+        lastTriggerEl = null;
+      }
+
+      document.querySelectorAll("[data-frame-open]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-frame-open"), 10);
+          if (!isNaN(idx)) openLightbox(idx, btn);
+        });
+      });
+
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbPrev) lbPrev.addEventListener("click", function () { renderLightbox(activeFrameIdx - 1); });
+      if (lbNext) lbNext.addEventListener("click", function () { renderLightbox(activeFrameIdx + 1); });
+
+      if (lightbox) {
+        lightbox.addEventListener("click", function (ev) {
+          if (ev.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener("keydown", function (ev) {
+        if (!lightbox || lightbox.hidden) return;
+        if (ev.key === "Escape") {
+          ev.preventDefault();
+          closeLightbox();
+        } else if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          renderLightbox(activeFrameIdx - 1);
+        } else if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          renderLightbox(activeFrameIdx + 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

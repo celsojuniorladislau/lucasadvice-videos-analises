@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design: Do Zero a 1 Milhão de Usuários — Documentação Completa</title>
+  <script>
+    (function () {
+      var THEME_KEY = "system_design_zero_a_um_milhao_de_usuarios_theme_v1";
+      var pref = "auto";
+      try {
+        var saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          pref = saved;
+        }
+      } catch (_) {}
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.dataset.themePref = pref;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #eff2f6;
+      --border: #d8dfe8;
+      --border-strong: #b9c4d3;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1447e6;
+      --accent-tint: #eef3ff;
+      --accent-hover: #0f38b8;
+      --btn-bg: #1447e6;
+      --btn-bg-hover: #0f38b8;
+      --btn-text: #ffffff;
+      --ok: #0d7a5f;
+      --ok-tint: #eaf7f3;
+      --warn: #9a4a06;
+      --warn-tint: #fef5e7;
+      --danger: #b42318;
+      --danger-tint: #fef3f2;
+      --header-bg: rgba(248, 249, 251, 0.92);
+      --header-bg-scrolled: rgba(255, 255, 255, 0.97);
+      --header-shadow: 0 1px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: transparent;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263348;
+      --border-strong: #3a4c68;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-tint: rgba(59, 130, 246, 0.14);
+      --accent-hover: #93c5fd;
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --ok: #34d399;
+      --ok-tint: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-tint: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-tint: rgba(239, 68, 68, 0.14);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg-scrolled: rgba(17, 24, 39, 0.96);
+      --header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --code-border: var(--border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.42em;
+      border-radius: 6px;
+    }
+
+    pre.arch-diagram {
+      margin: 0.9rem 0;
+      padding: 1rem 1.15rem;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: var(--header-bg-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .yt-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--card-shadow);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.34rem 0.58rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s var(--ease);
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-progress {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease);
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Card */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .ts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid transparent;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+    }
+
+    .ts-badge:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0 0 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Quote / Callout */
+    .quote {
+      margin: 1rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.96rem;
+    }
+
+    .quote.source {
+      border-left-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .quote.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-tint);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Scale Stepper Explorer */
+    .stepper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.48rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .step-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .step-pill.active {
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    .stepper-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .stage-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-tint);
+      color: var(--accent);
+    }
+
+    .stage-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 0.9rem 0;
+    }
+
+    .stage-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+    }
+
+    .stage-box-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+    }
+
+    .stage-box-label.bad { color: var(--danger); }
+    .stage-box-label.good { color: var(--ok); }
+    .stage-box-label.warn { color: var(--warn); }
+
+    .stage-box p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stepper-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--btn-bg-hover);
+    }
+
+    .btn-primary:disabled,
+    .btn-ghost:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Mini cards */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .mini-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-bad { background: var(--danger-tint); color: var(--danger); }
+    .tag-good { background: var(--ok-tint); color: var(--ok); }
+    .tag-info { background: var(--accent-tint); color: var(--accent); }
+    .tag-warn { background: var(--warn-tint); color: var(--warn); }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Checklist */
+    .check-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      border-color: var(--ok);
+      background: var(--ok-tint);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Two-column critical analysis */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .crit-box {
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .crit-box.pros { border-top: 3px solid var(--ok); }
+    .crit-box.cons { border-top: 3px solid var(--warn); }
+
+    .crit-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .crit-box ul {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Resource links */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .ref-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .ref-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .ref-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .ref-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Inline Architecture SVGs */
+    .svg-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .svg-figure {
+      margin: 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .svg-figure-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .svg-figure-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem;
+    }
+
+    .arch-svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      font-family: var(--font-sans);
+    }
+
+    .svg-caption {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Real Video Frames Gallery */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .frame-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+
+    .frame-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .frame-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: var(--surface);
+      cursor: zoom-in;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .frame-thumb-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .frame-thumb-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .frame-thumb-btn:hover img {
+      transform: scale(1.02);
+    }
+
+    .frame-zoom-hint {
+      position: absolute;
+      right: 0.55rem;
+      bottom: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      pointer-events: none;
+    }
+
+    .frame-body {
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .frame-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .frame-step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .frame-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .frame-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .frame-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.35rem;
+    }
+
+    /* Accessible Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-dialog {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 1020px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .lightbox-title-wrap {
+      min-width: 0;
+    }
+
+    .lightbox-counter {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .lightbox-close {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-stage {
+      background: var(--code-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      overflow: auto;
+      max-height: 64vh;
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 60vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1 1 260px;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .tri-grid,
+      .split-grid,
+      .stage-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero,
+      section.card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="readProgress" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-badge">SD</span>
+        <span>Zero a 1M Usuários</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="yt-pill" href="https://youtu.be/o0AleUZImRo" target="_blank" rel="noopener noreferrer">
+          ▶ Assistir no YouTube
+        </a>
+        <div class="theme-group" role="group" aria-label="Tema da página">
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+          <button class="theme-btn" type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="topo">
+    <aside class="sidebar" aria-label="Sumário da documentação">
+      <p class="sidebar-title">Sumário</p>
+      <ul class="toc" id="tocList">
+        <li><a href="#visao-geral">1. Visão Geral &amp; Tese</a></li>
+        <li><a href="#explorador-escala">2. Explorador Interativo</a></li>
+        <li><a href="#comparadores">3. Comparadores-Chave</a></li>
+        <li><a href="#cap-01-03">4. Zero a 1 Servidor + Postgres</a></li>
+        <li><a href="#cap-04-05">5. 1.000 Usuários &amp; Índices</a></li>
+        <li><a href="#cap-06-07">6. 10k &amp; Load Balancer</a></li>
+        <li><a href="#cap-08-09">7. 100k: Redis, S3 &amp; CDN</a></li>
+        <li><a href="#cap-10">8. 500k: Filas &amp; Workers</a></li>
+        <li><a href="#cap-11-13">9. 1M: Réplicas &amp; Observabilidade</a></li>
+        <li><a href="#cap-14-16">10. Cadastrados ≠ Ativos &amp; Síntese</a></li>
+        <li><a href="#diagramas-arquitetura">11. Diagramas Arquiteturais (SVG)</a></li>
+        <li><a href="#galeria-frames">12. Capturas Visuais do Vídeo</a></li>
+        <li><a href="#checklist">13. Checklist de Entrevista</a></li>
+        <li><a href="#analise-critica">14. Análise Crítica</a></li>
+        <li><a href="#referencias">15. Referências</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Checklist</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" id="sidebarFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- HERO -->
+      <section class="hero" id="visao-geral">
+        <span class="eyebrow">SYSTEM DESIGN · ARQUITETURA EVOLUTIVA</span>
+        <h1>System Design: Escalando uma Arquitetura do Zero a Um Milhão de Usuários</h1>
+        <p class="hero-sub">
+          Documentação completa e cronológica dos 16 capítulos do vídeo de Lucas Albuquerque (Devs Mafia): como uma loja online cresce passo a passo de <strong>1 único servidor</strong> até suportar <strong>1 milhão de usuários</strong>, resolvendo apenas o gargalo real de cada etapa.
+        </p>
+        <div class="quote source">
+          <strong>Tese central:</strong> *"System Design não é escolher as tecnologias mais famosas, é entender como o seu sistema funciona, descobrir onde estão os gargalos e evoluir a arquitetura conforme a necessidade."*
+        </div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Autor / Canal</span>
+            <span class="meta-value">Lucas Albuquerque</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publicado em</span>
+            <span class="meta-value">16/11/2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duração</span>
+            <span class="meta-value">08m02s (16 capítulos)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Marco Final</span>
+            <span class="meta-value">0 → 1.000.000 usuários</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEPPER / EXPLORADOR INTERATIVO DE ESCALA -->
+      <section class="card" id="explorador-escala">
+        <div class="section-head">
+          <h2 class="section-title">2. Stepper Interativo de Escala (0 → 1M Usuários)</h2>
+          <span class="ts-badge">⚡ Navegação por Estágio</span>
+        </div>
+        <p>
+          Navegue pelos 6 marcos arquiteturais do vídeo para inspecionar o diagrama de cada fase, o gargalo que surgiu, a solução adotada e o trade-off introduzido.
+        </p>
+
+        <div class="stepper-bar" id="stepperBar" role="tablist" aria-label="Marcos de escala">
+          <button class="step-pill active" type="button" data-stage="0">0 · 1 Servidor</button>
+          <button class="step-pill" type="button" data-stage="1">1.000 · Índices</button>
+          <button class="step-pill" type="button" data-stage="2">10.000 · Load Balancer</button>
+          <button class="step-pill" type="button" data-stage="3">100.000 · Redis + CDN</button>
+          <button class="step-pill" type="button" data-stage="4">500.000 · Fila + Workers</button>
+          <button class="step-pill" type="button" data-stage="5">1.000.000 · Réplicas + Ops</button>
+        </div>
+
+        <div class="stepper-stage" id="stepperStage">
+          <div class="stage-head">
+            <h3 class="stage-title" id="stageTitle"></h3>
+            <span class="stage-badge" id="stageCost"></span>
+          </div>
+          <pre class="arch-diagram" id="stageDiagram"></pre>
+          <div class="stage-metrics">
+            <div class="stage-box">
+              <span class="stage-box-label bad">Gargalo / Problema</span>
+              <p id="stageBottleneck"></p>
+            </div>
+            <div class="stage-box">
+              <span class="stage-box-label good">Solução Arquitetural</span>
+              <p id="stageSolution"></p>
+            </div>
+            <div class="stage-box">
+              <span class="stage-box-label warn">Trade-off / Cuidado</span>
+              <p id="stageTradeoff"></p>
+            </div>
+          </div>
+          <div class="stepper-nav">
+            <button class="btn-ghost" type="button" id="prevStage">← Estágio anterior</button>
+            <a class="ts-badge" id="stageLink" href="https://youtu.be/o0AleUZImRo?t=20" target="_blank" rel="noopener noreferrer">▶ Ver trecho no vídeo</a>
+            <button class="btn-primary" type="button" id="nextStage">Próximo estágio →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARADORES INTERATIVOS -->
+      <section class="card" id="comparadores">
+        <div class="section-head">
+          <h2 class="section-title">3. Comparadores Arquiteturais do Vídeo</h2>
+          <span class="ts-badge">⚖️ Decisões &amp; Trade-offs</span>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="scale">Vertical vs. Horizontal</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sync">Síncrono vs. Assíncrono</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="active">Cadastrados ≠ Ativos</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="scale">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimensão</th>
+                  <th>Escalabilidade Vertical (Scale Up)</th>
+                  <th>Escalabilidade Horizontal (Scale Out)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mecanismo</strong></td>
+                  <td>Mais CPU e memória RAM no mesmo servidor.</td>
+                  <td>Adicionar mais instâncias (ex.: 3 servidores back-end).</td>
+                </tr>
+                <tr>
+                  <td><strong>Complexidade</strong></td>
+                  <td>Baixa — não exige mudar o código da aplicação.</td>
+                  <td>Maior — exige Load Balancer e aplicação <strong>stateless</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Teto e Resiliência</strong></td>
+                  <td>Limite físico de hardware e ponto único de falha.</td>
+                  <td>Escala contínua; se uma instância cai, outras assumem.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sync">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Etapa do Checkout (500k)</th>
+                  <th>Execução</th>
+                  <th>Justificativa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Registrar pedido + 2. Confirmar pagamento</strong></td>
+                  <td><code>Agora (Síncrono)</code></td>
+                  <td>Etapas essenciais para confirmar a compra ao cliente.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Enviar e-mail + 4. Integrar transportadora</strong></td>
+                  <td><code>Depois (Assíncrono via Fila + Workers)</code></td>
+                  <td>Não bloqueiam o cliente; suportam picos de 1.000 compras e permitem <em>retries</em> se o e-mail cair.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="active">
+          <div class="split-grid">
+            <div class="crit-box pros">
+              <h3>1.000.000 cadastrados · Poucos acessos/dia</h3>
+              <p>Roda tranquilamente em uma <strong>arquitetura muito simples</strong>. O número de linhas no banco não exige infra distribuída por si só.</p>
+            </div>
+            <div class="crit-box cons">
+              <h3>100.000 usuários extremamente ativos</h3>
+              <p>Pode exigir <strong>muito mais infraestrutura</strong> (cache, réplicas, filas, auto-scaling) devido à alta concorrência e RPS elevado.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULOS 1 A 3 -->
+      <section class="card" id="cap-01-03">
+        <div class="section-head">
+          <h2 class="section-title">4. Capítulos 1–3: A Pergunta, 1 Servidor e Postgres</h2>
+          <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=0" target="_blank" rel="noopener noreferrer">▶ 00:00 – 01:11</a>
+        </div>
+        <ul>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=0" target="_blank" rel="noopener noreferrer">[00:00]</a> A pergunta — 1 milhão de usuários:</strong> Em entrevistas de System Design, a resposta não começa com Kubernetes, microsserviços ou 20 servidores. Começa do zero.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=20" target="_blank" rel="noopener noreferrer">[00:20]</a> Do zero — um servidor:</strong> Cenário de uma loja online (entrar, procurar produto, comprar). Um único servidor recebe requisições do navegador, processa e devolve respostas.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=49" target="_blank" rel="noopener noreferrer">[00:49]</a> Banco de dados — Postgres:</strong> Para persistir produtos, preços, usuários e pedidos, entra o <strong>PostgreSQL</strong>. O servidor consulta o banco (ex.: preço do produto) e responde ao navegador. Para começar, a versão 1 está pronta e é suficiente.</li>
+        </ul>
+        <pre class="arch-diagram">[ Navegador ] ◀── HTTP ──▶ [ Servidor ] ◀── SQL ──▶ [ PostgreSQL ]</pre>
+      </section>
+
+      <!-- CAPÍTULOS 4 A 5 -->
+      <section class="card" id="cap-04-05">
+        <div class="section-head">
+          <h2 class="section-title">5. Capítulos 4–5: 1.000 Usuários, Medição e Índices</h2>
+          <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=71" target="_blank" rel="noopener noreferrer">▶ 01:11 – 01:55</a>
+        </div>
+        <ul>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=71" target="_blank" rel="noopener noreferrer">[01:11]</a> 1.000 usuários — medir antes de mudar:</strong> 1.000 cadastrados não significam 1.000 acessando ao mesmo tempo (talvez apenas ~10 navegando na hora). O que importa são requisições recebidas, trabalho por requisição e tempo de resposta.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=97" target="_blank" rel="noopener noreferrer">[01:37]</a> Índice no banco:</strong> Abrir um produto está demorando <strong>3 segundos</strong> porque o Postgres percorre milhares de registros para achar um único item. Criar um <strong>índice</strong> (como o índice de um livro) resolve a lentidão <strong>sem adicionar servidores</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- CAPÍTULOS 6 A 7 -->
+      <section class="card" id="cap-06-07">
+        <div class="section-head">
+          <h2 class="section-title">6. Capítulos 6–7: 10 Mil Usuários, Escala &amp; Load Balancer</h2>
+          <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=115" target="_blank" rel="noopener noreferrer">▶ 01:55 – 03:04</a>
+        </div>
+        <ul>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=115" target="_blank" rel="noopener noreferrer">[01:55]</a> 10 mil usuários — escala vertical x horizontal:</strong> Em horário de pico, centenas de pessoas acessam ao mesmo tempo e o servidor único satura (lentidão e falhas). Escala vertical aumenta CPU/memória; escala horizontal coloca mais servidores juntos (ex.: <strong>3 instâncias</strong> de back-end).</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=155" target="_blank" rel="noopener noreferrer">[02:35]</a> Load balancer:</strong> Distribui o tráfego entre as 3 instâncias e para de enviar requisições para servidores indisponíveis. <strong>Regra crítica:</strong> servidores não devem guardar estado apenas na memória local da instância (aplicação <em>stateless</em>), pois a próxima requisição do usuário pode cair em outro servidor.</li>
+        </ul>
+        <pre class="arch-diagram">                  ┌──▶ [ Back-end 1 ] ──┐
+[ Navegador ] ──▶ [ Load Balancer ] ──┼──▶ [ Back-end 2 ] ──┼──▶ [ PostgreSQL ]
+                  └──▶ [ Back-end 3 ] ──┘</pre>
+      </section>
+
+      <!-- CAPÍTULOS 8 A 9 -->
+      <section class="card" id="cap-08-09">
+        <div class="section-head">
+          <h2 class="section-title">7. Capítulos 8–9: 100 Mil Usuários — Redis, S3 e CDN</h2>
+          <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=184" target="_blank" rel="noopener noreferrer">▶ 03:04 – 04:24</a>
+        </div>
+        <ul>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=184" target="_blank" rel="noopener noreferrer">[03:04]</a> 100 mil usuários — cache com Redis:</strong> Milhares consultam os mesmos produtos diariamente (nome, descrição, preço). No padrão <em>Cache-Aside</em>, o back-end checa o <strong>Redis</strong> primeiro; se não achar, consulta o Postgres e salva cópia no Redis. <strong>Cuidado:</strong> ao mudar um preço, é preciso <strong>atualizar ou invalidar o cache</strong> para não exibir preço antigo.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=235" target="_blank" rel="noopener noreferrer">[03:55]</a> Imagens — S3 + CDN:</strong> O back-end não deve servir imagens a cada acesso. Arquivos estáticos vão para o <strong>Amazon S3</strong> e são entregues via <strong>CDN</strong> (rede distribuída geograficamente) perto do usuário, sem passar pelo back-end.</li>
+        </ul>
+      </section>
+
+      <!-- CAPÍTULO 10 -->
+      <section class="card" id="cap-10">
+        <div class="section-head">
+          <h2 class="section-title">8. Capítulo 10: 500 Mil Usuários — Fila e Workers</h2>
+          <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=264" target="_blank" rel="noopener noreferrer">▶ 04:24 – 05:23</a>
+        </div>
+        <p>
+          No checkout, o sistema registra o pedido, confirma o pagamento, envia e-mail e integra com a transportadora. O cliente não precisa esperar e-mail e transportadora para receber a confirmação.
+        </p>
+        <ul>
+          <li><strong>Separação:</strong> Etapas <code>1 e 2</code> (pedido + pagamento) ocorrem <em>agora</em>; etapas <code>3 e 4</code> (e-mail + transportadora) vão para segundo plano via <strong>Fila</strong> + <strong>Workers</strong>.</li>
+          <li><strong>Benefícios:</strong> Se <strong>1.000 compras</strong> ocorrerem juntas, os workers processam os e-mails sem travar os clientes; se o serviço de e-mail cair temporariamente, configuram-se <strong>tentativas de reprocessamento (retries)</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- CAPÍTULOS 11 A 13 -->
+      <section class="card" id="cap-11-13">
+        <div class="section-head">
+          <h2 class="section-title">9. Capítulos 11–13: 1 Milhão — Gargalo no Banco, Réplicas &amp; Observabilidade</h2>
+          <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=323" target="_blank" rel="noopener noreferrer">▶ 05:23 – 06:51</a>
+        </div>
+        <ul>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=323" target="_blank" rel="noopener noreferrer">[05:23]</a> 1 milhão — o gargalo no banco:</strong> Com milhares de consultas/segundo, o Postgres vira gargalo. Antes de adicionar hardware: identificar queries caras, <strong>melhorar índices</strong>, <strong>otimizar queries</strong> e <strong>controlar o número de conexões</strong> abertas pelos servidores.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=351" target="_blank" rel="noopener noreferrer">[05:51]</a> Réplicas de leitura:</strong> Banco principal recebe <strong>escritas</strong>; réplicas mantêm cópias e atendem parte das <strong>leituras</strong>. <strong>Atenção:</strong> há atraso de replicação (<em>replication lag</em>) — operações que exigem ver o dado imediatamente após a escrita devem considerar isso.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=376" target="_blank" rel="noopener noreferrer">[06:16]</a> Escalar e observar:</strong> Auto-scaling conforme demanda, monitoramento de erros/alertas e <strong>testes de carga</strong> para descobrir onde o sistema quebra antes da produção.</li>
+        </ul>
+      </section>
+
+      <!-- CAPÍTULOS 14 A 16 -->
+      <section class="card" id="cap-14-16">
+        <div class="section-head">
+          <h2 class="section-title">10. Capítulos 14–16: Cadastrados ≠ Ativos, Definição &amp; Encerramento</h2>
+          <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=411" target="_blank" rel="noopener noreferrer">▶ 06:51 – 08:02</a>
+        </div>
+        <ul>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=411" target="_blank" rel="noopener noreferrer">[06:51]</a> Cadastrados ≠ ativos:</strong> 1M cadastrados com poucos acessos/dia roda em arquitetura simples; 100k usuários extremamente ativos podem exigir muito mais infra.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=430" target="_blank" rel="noopener noreferrer">[07:10]</a> O que System Design é de verdade:</strong> Entender o sistema, localizar gargalos e evoluir conforme a necessidade.</li>
+          <li><strong><a href="https://youtu.be/o0AleUZImRo?t=440" target="_blank" rel="noopener noreferrer">[07:20]</a> Mentoria: vaga em dólar:</strong> Bloco comercial final apresentando a mentoria da Devs Mafia (vagas em dólar de US$ 6k–10k, vagas no Brasil ou primeiro emprego) e material gratuito na descrição.</li>
+        </ul>
+      </section>
+
+      <!-- DIAGRAMAS ARQUITETURAIS SVG INLINE -->
+      <section class="card" id="diagramas-arquitetura">
+        <div class="section-head">
+          <h2 class="section-title">11. Diagramas Arquiteturais (SVG Responsivo)</h2>
+          <span class="ts-badge">🗺️ Arquitetura &amp; Fluxos</span>
+        </div>
+        <p>
+          Visão visual completa da evolução do sistema de <strong>0 a 1 milhão de usuários</strong> e do fluxo integrado de leitura/escrita com <strong>Cache-Aside (Redis)</strong>, invalidação de cache e <strong>Fila Assíncrona</strong>.
+        </p>
+
+        <div class="svg-stack">
+          <!-- Diagrama 1A: Linha de Evolucao -->
+          <figure class="svg-figure">
+            <div class="svg-figure-head">
+              <span class="svg-figure-title">1A. Evolução Progressiva de Arquitetura (0 → 1k → 10k → 100k → 500k → 1M)</span>
+              <span class="stage-badge">6 Marcos</span>
+            </div>
+            <div class="svg-scroll">
+              <svg class="arch-svg" viewBox="0 0 960 150" width="100%" role="img" aria-label="Evolução de arquitetura de zero a um milhão de usuários">
+                <defs>
+                  <marker id="arrow-evo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"></path>
+                  </marker>
+                </defs>
+
+                <!-- S0 -->
+                <rect x="17" y="20" width="136" height="108" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <rect x="33" y="30" width="104" height="22" rx="11" fill="var(--accent-tint)"></rect>
+                <text x="85" y="45" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">0 USUÁRIOS</text>
+                <text x="85" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">1 Servidor</text>
+                <text x="85" y="92" text-anchor="middle" font-size="11.5" fill="var(--muted)">+ Postgres</text>
+                <text x="85" y="114" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--ok)">Versão 1</text>
+
+                <line x1="153" y1="74" x2="173" y2="74" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-evo)"></line>
+
+                <!-- S1 -->
+                <rect x="175" y="20" width="136" height="108" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <rect x="191" y="30" width="104" height="22" rx="11" fill="var(--accent-tint)"></rect>
+                <text x="243" y="45" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">1.000</text>
+                <text x="243" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Medir + Índice</text>
+                <text x="243" y="92" text-anchor="middle" font-size="11.5" fill="var(--muted)">no Postgres</text>
+                <text x="243" y="114" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--ok)">3s → ms</text>
+
+                <line x1="311" y1="74" x2="331" y2="74" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-evo)"></line>
+
+                <!-- S2 -->
+                <rect x="333" y="20" width="136" height="108" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <rect x="349" y="30" width="104" height="22" rx="11" fill="var(--accent-tint)"></rect>
+                <text x="401" y="45" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">10 MIL</text>
+                <text x="401" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Load Balancer</text>
+                <text x="401" y="92" text-anchor="middle" font-size="11.5" fill="var(--muted)">+ 3x Back-end</text>
+                <text x="401" y="114" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">Stateless</text>
+
+                <line x1="469" y1="74" x2="489" y2="74" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-evo)"></line>
+
+                <!-- S3 -->
+                <rect x="491" y="20" width="136" height="108" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <rect x="507" y="30" width="104" height="22" rx="11" fill="var(--accent-tint)"></rect>
+                <text x="559" y="45" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">100 MIL</text>
+                <text x="559" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Redis + S3/CDN</text>
+                <text x="559" y="92" text-anchor="middle" font-size="11.5" fill="var(--muted)">cache + estáticos</text>
+                <text x="559" y="114" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">Invalidação</text>
+
+                <line x1="627" y1="74" x2="647" y2="74" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-evo)"></line>
+
+                <!-- S4 -->
+                <rect x="649" y="20" width="136" height="108" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <rect x="665" y="30" width="104" height="22" rx="11" fill="var(--accent-tint)"></rect>
+                <text x="717" y="45" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">500 MIL</text>
+                <text x="717" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Fila + Workers</text>
+                <text x="717" y="92" text-anchor="middle" font-size="11.5" fill="var(--muted)">checkout rápido</text>
+                <text x="717" y="114" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">Retries async</text>
+
+                <line x1="785" y1="74" x2="805" y2="74" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-evo)"></line>
+
+                <!-- S5 -->
+                <rect x="807" y="20" width="136" height="108" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.75"></rect>
+                <rect x="823" y="30" width="104" height="22" rx="11" fill="var(--surface)"></rect>
+                <text x="875" y="45" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ok)">1 MILHÃO</text>
+                <text x="875" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Read Replicas</text>
+                <text x="875" y="92" text-anchor="middle" font-size="11.5" fill="var(--muted)">+ Auto-scale + Ops</text>
+                <text x="875" y="114" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">Replication lag</text>
+              </svg>
+            </div>
+            <figcaption class="svg-caption">Cada estágio adiciona complexidade apenas para resolver um gargalo real medido em produção.</figcaption>
+          </figure>
+
+          <!-- Diagrama 1B: Arquitetura Final Completa -->
+          <figure class="svg-figure">
+            <div class="svg-figure-head">
+              <span class="svg-figure-title">1B. Arquitetura Final Completa (1 Milhão de Usuários)</span>
+              <span class="stage-badge">Topologia End-to-End</span>
+            </div>
+            <div class="svg-scroll">
+              <svg class="arch-svg" viewBox="0 0 960 580" width="100%" role="img" aria-label="Arquitetura final completa para um milhão de usuários">
+                <defs>
+                  <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"></path>
+                  </marker>
+                  <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ok)"></path>
+                  </marker>
+                  <marker id="arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--warn)"></path>
+                  </marker>
+                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--muted)"></path>
+                  </marker>
+                </defs>
+
+                <!-- Navegador -->
+                <rect x="355" y="22" width="210" height="62" rx="10" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.75"></rect>
+                <text x="460" y="49" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">Navegador</text>
+                <text x="460" y="69" text-anchor="middle" font-size="11.5" fill="var(--muted)">milhares de acessos por dia</text>
+
+                <!-- CDN & S3 -->
+                <rect x="690" y="24" width="180" height="58" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5"></rect>
+                <text x="780" y="49" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">CDN</text>
+                <text x="780" y="68" text-anchor="middle" font-size="11.5" fill="var(--muted)">entrega próxima ao usuário</text>
+
+                <rect x="690" y="124" width="180" height="58" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="780" y="149" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Amazon S3</text>
+                <text x="780" y="168" text-anchor="middle" font-size="11.5" fill="var(--muted)">imagens e estáticos</text>
+
+                <line x1="690" y1="53" x2="567" y2="53" stroke="var(--ok)" stroke-width="2" marker-end="url(#arrow-ok)"></line>
+                <text x="628" y="44" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--ok)">estáticos</text>
+
+                <line x1="780" y1="124" x2="780" y2="84" stroke="var(--ok)" stroke-width="2" marker-end="url(#arrow-ok)"></line>
+                <text x="790" y="108" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">miss</text>
+
+                <!-- Load Balancer -->
+                <rect x="350" y="124" width="220" height="58" rx="10" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="460" y="149" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Load Balancer</text>
+                <text x="460" y="168" text-anchor="middle" font-size="11.5" fill="var(--muted)">distribui tráfego + health check</text>
+
+                <line x1="460" y1="84" x2="460" y2="122" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-main)"></line>
+                <text x="470" y="108" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">HTTP/S</text>
+
+                <!-- Observabilidade -->
+                <rect x="18" y="242" width="154" height="78" rx="10" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.5"></rect>
+                <text x="95" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Observabilidade</text>
+                <text x="95" y="287" text-anchor="middle" font-size="11" fill="var(--muted)">erros · alertas</text>
+                <text x="95" y="304" text-anchor="middle" font-size="11" fill="var(--muted)">testes de carga</text>
+
+                <polyline points="350,153 95,153 95,240" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"></polyline>
+                <text x="215" y="145" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">métricas de tráfego</text>
+
+                <!-- APIs Stateless container -->
+                <rect x="196" y="214" width="528" height="120" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6 5"></rect>
+                <text x="212" y="234" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">APIs STATELESS · AUTO-SCALING</text>
+
+                <rect x="214" y="246" width="148" height="70" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="288" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Back-end 1</text>
+                <text x="288" y="295" text-anchor="middle" font-size="11" fill="var(--muted)">instância stateless</text>
+
+                <rect x="386" y="246" width="148" height="70" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="460" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Back-end 2</text>
+                <text x="460" y="295" text-anchor="middle" font-size="11" fill="var(--muted)">instância stateless</text>
+
+                <rect x="558" y="246" width="148" height="70" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="632" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Back-end 3</text>
+                <text x="632" y="295" text-anchor="middle" font-size="11" fill="var(--muted)">instância stateless</text>
+
+                <line x1="405" y1="182" x2="294" y2="244" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+                <line x1="460" y1="182" x2="460" y2="244" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+                <line x1="515" y1="182" x2="626" y2="244" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+
+                <line x1="196" y1="281" x2="174" y2="281" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-warn)"></line>
+
+                <!-- Row 4: Redis, Postgres Primary, Fila, Workers -->
+                <rect x="180" y="370" width="160" height="64" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5"></rect>
+                <text x="260" y="397" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Redis Cache</text>
+                <text x="260" y="416" text-anchor="middle" font-size="11.5" fill="var(--muted)">cache-aside + invalidação</text>
+
+                <line x1="288" y1="316" x2="262" y2="368" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arrow-ok)"></line>
+
+                <rect x="370" y="370" width="180" height="68" rx="10" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="1.75"></rect>
+                <text x="460" y="399" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--text)">Postgres Primary</text>
+                <text x="460" y="419" text-anchor="middle" font-size="11.5" fill="var(--muted)">escritas + índices + pool</text>
+
+                <line x1="332" y1="316" x2="395" y2="368" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+                <line x1="460" y1="316" x2="460" y2="368" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+                <line x1="588" y1="316" x2="525" y2="368" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+                <text x="470" y="355" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">escritas</text>
+
+                <rect x="606" y="370" width="150" height="64" rx="10" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.5"></rect>
+                <text x="681" y="397" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Fila</text>
+                <text x="681" y="416" text-anchor="middle" font-size="11.5" fill="var(--muted)">jobs aguardando</text>
+
+                <line x1="652" y1="316" x2="680" y2="368" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-warn)"></line>
+                <text x="678" y="355" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">async</text>
+
+                <rect x="794" y="370" width="148" height="64" rx="10" fill="var(--surface-alt)" stroke="var(--warn)" stroke-width="1.5"></rect>
+                <text x="868" y="397" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Workers</text>
+                <text x="868" y="416" text-anchor="middle" font-size="11.5" fill="var(--muted)">processam em bg</text>
+
+                <line x1="756" y1="402" x2="792" y2="402" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-warn)"></line>
+
+                <!-- Row 5: Read Replicas & E-mail/Frete -->
+                <rect x="270" y="492" width="170" height="64" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5"></rect>
+                <text x="355" y="519" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Read Replica 1</text>
+                <text x="355" y="538" text-anchor="middle" font-size="11.5" fill="var(--muted)">consultas SELECT</text>
+
+                <rect x="480" y="492" width="170" height="64" rx="10" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5"></rect>
+                <text x="565" y="519" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Read Replica 2</text>
+                <text x="565" y="538" text-anchor="middle" font-size="11.5" fill="var(--muted)">consultas SELECT</text>
+
+                <line x1="420" y1="438" x2="360" y2="490" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+                <line x1="500" y1="438" x2="560" y2="490" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-main)"></line>
+                <text x="460" y="472" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">replicação (lag)</text>
+
+                <!-- Leituras da API para Replicas sem cruzamento -->
+                <polyline points="228,316 228,346 150,346 150,524 268,524" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arrow-ok)"></polyline>
+                <text x="158" y="484" font-family="var(--font-mono)" font-size="10.5" fill="var(--ok)">leituras SELECT</text>
+
+                <rect x="794" y="492" width="148" height="64" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="868" y="519" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">E-mail &amp; Frete</text>
+                <text x="868" y="538" text-anchor="middle" font-size="11.5" fill="var(--muted)">com retries</text>
+
+                <line x1="868" y1="434" x2="868" y2="490" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-warn)"></line>
+                <text x="878" y="468" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">retries</text>
+              </svg>
+            </div>
+            <figcaption class="svg-caption">Arquitetura consolidada: CDN/S3 isolam estáticos, APIs stateless escalam horizontalmente, Redis alivia leituras quentes, Fila/Workers desacoplam o checkout e Read Replicas absorvem consultas de leitura.</figcaption>
+          </figure>
+
+          <!-- Diagrama 2: Fluxo Cache-Aside + Invalidacao + Fila Assincrona -->
+          <figure class="svg-figure">
+            <div class="svg-figure-head">
+              <span class="svg-figure-title">2. Fluxo de Leitura/Escrita com Cache-Aside (Redis), Invalidação e Fila Assíncrona</span>
+              <span class="stage-badge">3 Caminhos Críticos</span>
+            </div>
+            <div class="svg-scroll">
+              <svg class="arch-svg" viewBox="0 0 960 510" width="100%" role="img" aria-label="Fluxo de leitura e escrita com Cache-Aside Redis, invalidação e fila assíncrona">
+                <defs>
+                  <marker id="arrow-flow-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"></path>
+                  </marker>
+                  <marker id="arrow-flow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ok)"></path>
+                  </marker>
+                  <marker id="arrow-flow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--warn)"></path>
+                  </marker>
+                </defs>
+
+                <!-- BAND 1: Leitura Cache-Aside -->
+                <rect x="16" y="16" width="928" height="164" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="32" y="40" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">1 · LEITURA DE PRODUTO (CACHE-ASIDE): GET /produto/tenis</text>
+
+                <rect x="32" y="60" width="128" height="54" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="96" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Navegador</text>
+                <text x="96" y="103" text-anchor="middle" font-size="11" fill="var(--muted)">cliente</text>
+
+                <rect x="212" y="60" width="136" height="54" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="280" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Back-end</text>
+                <text x="280" y="103" text-anchor="middle" font-size="11" fill="var(--muted)">API stateless</text>
+
+                <rect x="412" y="60" width="144" height="54" rx="8" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5"></rect>
+                <text x="484" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Redis Cache</text>
+                <text x="484" y="103" text-anchor="middle" font-size="11" fill="var(--muted)">memória rápida</text>
+
+                <rect x="708" y="60" width="212" height="54" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="814" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Postgres (Índice)</text>
+                <text x="814" y="103" text-anchor="middle" font-size="11" fill="var(--muted)">consulta fonte da verdade</text>
+
+                <line x1="160" y1="87" x2="210" y2="87" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-flow-acc)"></line>
+                <text x="185" y="79" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">1. GET</text>
+
+                <line x1="348" y1="87" x2="410" y2="87" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-flow-acc)"></line>
+                <text x="379" y="79" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">2. busca</text>
+
+                <line x1="556" y1="87" x2="706" y2="87" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-flow-warn)"></line>
+                <text x="631" y="79" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">3. se Cache Miss</text>
+
+                <polyline points="462,114 462,146 280,146 280,116" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arrow-flow-ok)"></polyline>
+                <text x="371" y="164" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--ok)">Cache Hit: responde sem ir ao Postgres</text>
+
+                <polyline points="814,114 814,146 516,146 516,116" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-flow-acc)"></polyline>
+                <text x="665" y="164" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--accent)">4. grava cópia no Redis (TTL)</text>
+
+                <!-- BAND 2: Escrita & Invalidacao -->
+                <rect x="16" y="196" width="928" height="122" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="32" y="220" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--warn)">2 · ESCRITA &amp; INVALIDAÇÃO: Alteração de preço exige atualizar ou invalidar o Redis</text>
+
+                <rect x="32" y="240" width="144" height="54" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="104" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Admin / API</text>
+                <text x="104" y="283" text-anchor="middle" font-size="11" fill="var(--muted)">muda preço</text>
+
+                <rect x="268" y="240" width="176" height="54" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="356" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Postgres Primary</text>
+                <text x="356" y="283" text-anchor="middle" font-size="11" fill="var(--muted)">UPDATE produtos</text>
+
+                <rect x="536" y="240" width="180" height="54" rx="8" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.5"></rect>
+                <text x="626" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Redis (DEL / SET)</text>
+                <text x="626" y="283" text-anchor="middle" font-size="11" fill="var(--muted)">evita exibir preço antigo</text>
+
+                <rect x="784" y="240" width="136" height="54" rx="8" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5"></rect>
+                <text x="852" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Novo Acesso</text>
+                <text x="852" y="283" text-anchor="middle" font-size="11" fill="var(--muted)">preço atualizado</text>
+
+                <line x1="176" y1="267" x2="266" y2="267" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-flow-acc)"></line>
+                <text x="221" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">1. grava</text>
+
+                <line x1="444" y1="267" x2="534" y2="267" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-flow-warn)"></line>
+                <text x="489" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)">2. invalida</text>
+
+                <line x1="716" y1="267" x2="782" y2="267" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arrow-flow-ok)"></line>
+                <text x="749" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--ok)">3. OK</text>
+
+                <!-- BAND 3: Checkout Sincrono + Fila Assincrona -->
+                <rect x="16" y="334" width="928" height="160" rx="12" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="32" y="358" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--ok)">3 · CHECKOUT (500K+): Etapas 1–2 Síncronas (Agora) + Etapas 3–4 Assíncronas (Fila + Workers)</text>
+
+                <rect x="32" y="390" width="128" height="58" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="96" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Navegador</text>
+                <text x="96" y="434" text-anchor="middle" font-size="11" fill="var(--muted)">POST /checkout</text>
+
+                <rect x="208" y="390" width="146" height="58" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></rect>
+                <text x="281" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Back-end</text>
+                <text x="281" y="434" text-anchor="middle" font-size="11" fill="var(--ok)">responde rápido</text>
+
+                <rect x="414" y="372" width="164" height="46" rx="8" fill="var(--ok-tint)" stroke="var(--ok)" stroke-width="1.5"></rect>
+                <text x="496" y="394" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Postgres (Agora)</text>
+                <text x="496" y="410" text-anchor="middle" font-size="10.5" fill="var(--muted)">1. pedido + 2. pagamento</text>
+
+                <rect x="414" y="432" width="164" height="46" rx="8" fill="var(--warn-tint)" stroke="var(--warn)" stroke-width="1.5"></rect>
+                <text x="496" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Fila (Depois)</text>
+                <text x="496" y="470" text-anchor="middle" font-size="10.5" fill="var(--muted)">3. e-mail + 4. frete</text>
+
+                <rect x="628" y="432" width="128" height="46" rx="8" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"></rect>
+                <text x="692" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Workers</text>
+                <text x="692" y="470" text-anchor="middle" font-size="10.5" fill="var(--muted)">segundo plano</text>
+
+                <rect x="802" y="432" width="126" height="46" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="865" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">E-mail / Frete</text>
+                <text x="865" y="470" text-anchor="middle" font-size="10.5" fill="var(--muted)">com retries</text>
+
+                <line x1="160" y1="412" x2="206" y2="412" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-flow-acc)"></line>
+                <line x1="208" y1="428" x2="162" y2="428" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arrow-flow-ok)"></line>
+                <text x="184" y="468" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ok)">201 rápido</text>
+
+                <line x1="354" y1="406" x2="412" y2="396" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arrow-flow-ok)"></line>
+                <text x="382" y="392" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ok)">síncrono</text>
+
+                <line x1="354" y1="434" x2="412" y2="454" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-flow-warn)"></line>
+                <text x="382" y="464" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--warn)">enfileira</text>
+
+                <line x1="578" y1="455" x2="626" y2="455" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-flow-warn)"></line>
+                <line x1="756" y1="455" x2="800" y2="455" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arrow-flow-warn)"></line>
+                <text x="778" y="446" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--warn)">retry</text>
+              </svg>
+            </div>
+            <figcaption class="svg-caption">Leituras repetidas ficam no Redis, atualizações invalidam o cache para evitar preços obsoletos e o checkout responde sem bloquear nas tarefas secundárias.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- GALERIA DE FRAMES REAIS DO VÍDEO -->
+      <section class="card" id="galeria-frames">
+        <div class="section-head">
+          <h2 class="section-title">12. Capturas Visuais Reais do Vídeo</h2>
+          <span class="ts-badge">🖼️ 7 Frames · Clique para ampliar</span>
+        </div>
+        <p>
+          Frames reais extraídos diretamente dos diagramas animados apresentados no vídeo. Clique em qualquer captura para abrir em tela cheia com navegação por teclado (<code>←</code>, <code>→</code>, <code>Esc</code>) ou acesse o minuto exato no YouTube.
+        </p>
+
+        <div class="frames-grid" id="framesGallery">
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="0" aria-label="Ampliar frame: Versão 1 Navegador, Servidor único e Postgres">
+              <img src="frames/01-versao-1-postgres.png" alt="Versão 1: Navegador, Servidor único e Postgres (00:58)" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-step">Marco 0 · Versão 1</span>
+                <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=58" target="_blank" rel="noopener noreferrer">▶ 00:58</a>
+              </div>
+              <h3 class="frame-title">Versão 1: Navegador, Servidor único e Postgres</h3>
+              <p class="frame-desc">Ponto de partida simples: um servidor recebe requisições do navegador e consulta produtos, preços, usuários e pedidos no PostgreSQL.</p>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="0">Ver em tamanho grande</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="1" aria-label="Ampliar frame: 10 mil usuários Load Balancer e múltiplas instâncias backend">
+              <img src="frames/02-10k-load-balancer.png" alt="10 mil usuários: Load Balancer e múltiplas instâncias backend (02:32)" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-step">Marco 10 mil</span>
+                <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=152" target="_blank" rel="noopener noreferrer">▶ 02:32</a>
+              </div>
+              <h3 class="frame-title">10 mil usuários: Load Balancer e múltiplas instâncias backend</h3>
+              <p class="frame-desc">Transição para escala horizontal com 3 instâncias de back-end e necessidade de Load Balancer + aplicação stateless.</p>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="1">Ver em tamanho grande</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="2" aria-label="Ampliar frame: 100 mil usuários Cache-aside com Redis">
+              <img src="frames/03-100k-cache-redis.png" alt="100 mil usuários: Cache-aside com Redis (03:32)" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-step">Marco 100 mil</span>
+                <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=212" target="_blank" rel="noopener noreferrer">▶ 03:32</a>
+              </div>
+              <h3 class="frame-title">100 mil usuários: Cache-aside com Redis</h3>
+              <p class="frame-desc">Memória rápida com Redis armazenando consultas repetidas de produtos para poupar o PostgreSQL de leituras redundantes.</p>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="2">Ver em tamanho grande</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="3" aria-label="Ampliar frame: 100 mil usuários Imagens e estáticos no S3 + CDN">
+              <img src="frames/04-100k-s3-cdn.png" alt="100 mil usuários: Imagens e estáticos no S3 + CDN (04:06)" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-step">Marco 100 mil</span>
+                <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=246" target="_blank" rel="noopener noreferrer">▶ 04:06</a>
+              </div>
+              <h3 class="frame-title">100 mil usuários: Imagens e estáticos no S3 + CDN</h3>
+              <p class="frame-desc">Separação de arquivos estáticos para Amazon S3 e entrega via CDN geograficamente próxima ao usuário, tirando carga do back-end.</p>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="3">Ver em tamanho grande</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="4" aria-label="Ampliar frame: 500 mil usuários Fila e Workers assíncronos">
+              <img src="frames/05-500k-fila-workers.png" alt="500 mil usuários: Fila e Workers assíncronos (05:06)" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-step">Marco 500 mil</span>
+                <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=306" target="_blank" rel="noopener noreferrer">▶ 05:06</a>
+              </div>
+              <h3 class="frame-title">500 mil usuários: Fila e Workers assíncronos</h3>
+              <p class="frame-desc">Desacoplamento do checkout: envio de e-mail e frete saem do caminho síncrono e vão para Fila + Workers com retries.</p>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="4">Ver em tamanho grande</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="5" aria-label="Ampliar frame: 1 milhão de usuários Réplicas de leitura no Postgres">
+              <img src="frames/06-1m-replicas-leitura.png" alt="1 milhão de usuários: Réplicas de leitura no Postgres (05:52)" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-step">Marco 1 milhão</span>
+                <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=352" target="_blank" rel="noopener noreferrer">▶ 05:52</a>
+              </div>
+              <h3 class="frame-title">1 milhão de usuários: Réplicas de leitura no Postgres</h3>
+              <p class="frame-desc">Quando otimizar queries, índices e conexões não basta, réplicas absorvem leituras enquanto o Postgres principal foca nas escritas.</p>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="5">Ver em tamanho grande</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <button class="frame-thumb-btn" type="button" data-frame-index="6" aria-label="Ampliar frame: Arquitetura final completa com Observabilidade">
+              <img src="frames/07-1m-arquitetura-completa.png" alt="Arquitetura final completa com Observabilidade (06:32)" loading="lazy" />
+              <span class="frame-zoom-hint">🔍 Ampliar</span>
+            </button>
+            <div class="frame-body">
+              <div class="frame-meta">
+                <span class="frame-step">Visão Final · 1M</span>
+                <a class="ts-badge" href="https://youtu.be/o0AleUZImRo?t=392" target="_blank" rel="noopener noreferrer">▶ 06:32</a>
+              </div>
+              <h3 class="frame-title">Arquitetura final completa com Observabilidade</h3>
+              <p class="frame-desc">Sistema completo em 1M de usuários: CDN + S3, Load Balancer, APIs com instâncias automáticas, Redis, Fila + Workers, Réplicas e Monitoramento.</p>
+              <div class="frame-actions">
+                <button class="btn-ghost" type="button" data-frame-index="6">Ver em tamanho grande</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHECKLIST PERSISTENTE -->
+      <section class="card" id="checklist">
+        <div class="section-head">
+          <h2 class="section-title">13. Checklist Prático de Entrevista &amp; Arquitetura</h2>
+          <span class="ts-badge">✅ Progresso Salvo</span>
+        </div>
+        <div class="check-toolbar">
+          <span class="check-stats" id="totalStats">0 de 8 itens concluídos (0%)</span>
+          <button class="btn-ghost" type="button" id="resetChecks">Limpar checklist</button>
+        </div>
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-simple" />
+              <span>
+                <span class="check-title">Começar simples (1 Servidor + 1 Banco)</span>
+                <span class="check-desc">Evitar Kubernetes ou microsserviços no dia zero sem justificativa de carga.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-active" />
+              <span>
+                <span class="check-title">Perguntar tráfego ativo, não só cadastrados</span>
+                <span class="check-desc">Estimar RPS, usuários simultâneos e proporção leitura/escrita antes de dimensionar.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-measure" />
+              <span>
+                <span class="check-title">Medir e indexar antes de comprar servidor</span>
+                <span class="check-desc">Identificar queries lentas (full table scan) e criar índices adequados.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-stateless" />
+              <span>
+                <span class="check-title">Garantir back-end Stateless atrás do Load Balancer</span>
+                <span class="check-desc">Não depender de memória local de instância quando escalar horizontalmente.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-cache" />
+              <span>
+                <span class="check-title">Implementar Cache (Redis) com política de invalidação</span>
+                <span class="check-desc">Cache-Aside para leituras repetidas + atualização/invalidação quando preço/dado mudar.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-cdn" />
+              <span>
+                <span class="check-title">Tirar estáticos do back-end (S3 + CDN)</span>
+                <span class="check-desc">Servir imagens e assets geograficamente próximos ao usuário sem passar pela API.</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-queue" />
+              <span>
+                <span class="check-title">Desacoplar tarefas lentas com Fila e Workers</span>
+                <span class="check-desc">Separar pedido/pagamento (síncrono) de e-mail/transportadora (assíncrono com retries).</span>
+              </span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="sd-replicas" />
+              <span>
+                <span class="check-title">Otimizar banco, usar Read Replicas e testar carga</span>
+                <span class="check-desc">Controlar conexões, considerar replication lag e rodar testes de carga + alertas.</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ANÁLISE CRÍTICA -->
+      <section class="card" id="analise-critica">
+        <div class="section-head">
+          <h2 class="section-title">14. Análise Crítica Equilibrada</h2>
+          <span class="ts-badge">🔍 Visão Crítica</span>
+        </div>
+        <div class="split-grid">
+          <div class="crit-box pros">
+            <h3>Pontos Fortes</h3>
+            <ul>
+              <li><strong>Progressão didática limpa:</strong> cada componente entra apenas para resolver um gargalo concreto.</li>
+              <li><strong>Combate ao over-engineering:</strong> reforça <em>medir antes de mudar</em> e <em>cadastrados ≠ ativos</em>.</li>
+              <li><strong>Trade-offs explícitos:</strong> estado em memória, invalidação de cache, retries e atraso de replicação.</li>
+            </ul>
+          </div>
+          <div class="crit-box cons">
+            <h3>Lacunas e Pontos de Atenção</h3>
+            <ul>
+              <li><strong>Escala de escrita:</strong> foca em gargalo de leitura; não cobre <em>sharding</em>/particionamento de escrita.</li>
+              <li><strong>Concorrência de e-commerce:</strong> não detalha controle de estoque concorrente, idempotência no pagamento ou DLQ.</li>
+              <li><strong>SPOF &amp; Pooler:</strong> Load Balancer único no desenho e ausência de citação explícita a poolers (ex.: PgBouncer).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFERÊNCIAS -->
+      <section class="card" id="referencias">
+        <div class="section-head">
+          <h2 class="section-title">15. Referências e Links Citados</h2>
+          <span class="ts-badge">📚 Fontes</span>
+        </div>
+        <div class="ref-grid">
+          <a class="ref-card" href="https://youtu.be/o0AleUZImRo" target="_blank" rel="noopener noreferrer">
+            <strong>Vídeo Original (YouTube)</strong>
+            <span>System Design: Escalando uma Arquitetura do Zero a Um Milhão de Usuários — Lucas Albuquerque</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/m/system-design?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=o0AleUZImRo" target="_blank" rel="noopener noreferrer">
+            <strong>Material Gratuito (Devs Mafia)</strong>
+            <span>System Design em um fim de semana (plano de 8 blocos e 8 problemas)</span>
+          </a>
+          <a class="ref-card" href="https://www.devsmafia.com/mentoria?utm_source=youtube&utm_medium=organic&utm_campaign=youtube-videos&utm_content=o0AleUZImRo" target="_blank" rel="noopener noreferrer">
+            <strong>Mentoria Devs Mafia</strong>
+            <span>Programa citado no encerramento do vídeo</span>
+          </a>
+          <a class="ref-card" href="https://www.instagram.com/lucasadvice" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram (@lucasadvice)</strong>
+            <span>Perfil do autor citado na descrição</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Documentação local gerada a partir da transcrição, capítulos e análise visual do vídeo.</span>
+    <span>Arquivo complementar: <code>system-design-zero-a-um-milhao-de-usuarios.md</code></span>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="frameLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox-dialog" id="lbDialog">
+      <div class="lightbox-head">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-counter" id="lbCounter">Frame 1 de 7</span>
+          <h3 class="lightbox-title" id="lbTitle"></h3>
+        </div>
+        <button class="lightbox-close" type="button" id="lbClose" aria-label="Fechar visualização">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lbImage" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <p class="lightbox-caption" id="lbCaption"></p>
+        <div class="lightbox-nav">
+          <a class="ts-badge" id="lbYtLink" href="https://youtu.be/o0AleUZImRo" target="_blank" rel="noopener noreferrer">▶ Abrir no YouTube</a>
+          <button class="btn-ghost" type="button" id="lbPrev">← Anterior</button>
+          <button class="btn-primary" type="button" id="lbNext">Próximo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Theme Controller
+      var THEME_KEY = "system_design_zero_a_um_milhao_de_usuarios_theme_v1";
+      var root = document.documentElement;
+      var themeButtons = document.querySelectorAll("[data-theme-set]");
+      var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+      function applyTheme(pref) {
+        var systemDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = pref === "auto" ? (systemDark ? "dark" : "light") : pref;
+        root.dataset.themePref = pref;
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === pref));
+        });
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pref = btn.dataset.themeSet;
+          try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
+          applyTheme(pref);
+        });
+      });
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", function () {
+          if (root.dataset.themePref === "auto") applyTheme("auto");
+        });
+      }
+      applyTheme(root.dataset.themePref || "auto");
+
+      // 2. Scroll Progress & Header Elevation
+      var topbar = document.getElementById("topbar");
+      var progressBar = document.getElementById("readProgress");
+
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        topbar.classList.toggle("scrolled", y > 8);
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Scroll-Spy TOC
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+      var sections = tocLinks
+        .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var activeId = sections[0].id;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+            }
+          });
+          tocLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + activeId);
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Interactive Scale Stepper (0 -> 1M)
+      var STAGES = [
+        {
+          title: "Estágio 0 — Um Servidor + PostgreSQL",
+          cost: "Custo: Mínimo · Complexidade: Baixa",
+          diagram: "[ Navegador ] ◀── HTTP ──▶ [ Servidor ] ◀── SQL ──▶ [ PostgreSQL ]",
+          bottleneck: "Nenhum ainda: é o ponto de partida para receber requisições e salvar produtos, preços, usuários e pedidos.",
+          solution: "1 servidor de aplicação conectado a 1 banco PostgreSQL. Versão 1 funcional e suficiente para começar.",
+          tradeoff: "Ponto único de falha e capacidade limitada a uma única máquina.",
+          url: "https://youtu.be/o0AleUZImRo?t=20"
+        },
+        {
+          title: "Estágio 1 — 1.000 Usuários: Medir e Indexar",
+          cost: "Custo: Zero infra extra · Complexidade: Baixa",
+          diagram: "Query ──▶ [ Índice no Postgres ] ──▶ Acesso direto (sem varrer tabela inteira)",
+          bottleneck: "Página do produto demorando 3 segundos por causa de leitura sequencial (full table scan) em milhares de itens.",
+          solution: "Medir desempenho primeiro e criar um índice no banco de dados. Resolve a lentidão sem comprar novos servidores.",
+          tradeoff: "Índices consomem espaço extra em disco e adicionam pequeno custo em operações de escrita.",
+          url: "https://youtu.be/o0AleUZImRo?t=71"
+        },
+        {
+          title: "Estágio 2 — 10.000 Usuários: Escala Horizontal + Load Balancer",
+          cost: "Custo: 3x instâncias + LB · Complexidade: Média",
+          diagram: "                  ┌──▶ [ Back-end 1 ] ──┐\n[ Navegador ] ──▶ [ Load Balancer ] ──┼──▶ [ Back-end 2 ] ──┼──▶ [ PostgreSQL ]\n                  └──▶ [ Back-end 3 ] ──┘",
+          bottleneck: "Centenas de acessos simultâneos no horário de pico sobrecarregam o servidor único (lentidão e falhas).",
+          solution: "Escalar horizontalmente (3 instâncias) com um Load Balancer distribuindo o tráfego e removendo instâncias indisponíveis.",
+          tradeoff: "Aplicação precisa ser STATELESS: nada de sessão ou estado crítico guardado só na memória de uma instância.",
+          url: "https://youtu.be/o0AleUZImRo?t=115"
+        },
+        {
+          title: "Estágio 3 — 100.000 Usuários: Cache (Redis) + S3 + CDN",
+          cost: "Custo: Redis + S3/CDN · Complexidade: Média-Alta",
+          diagram: "[ Navegador ] ──▶ [ CDN ] ──▶ [ Amazon S3 ]  (imagens/estáticos)\n      │\n      ▼\n[ Load Balancer ] ──▶ [ Back-end ] ──▶ [ Redis (Cache) ] ──(miss)──▶ [ Postgres ]",
+          bottleneck: "Milhares consultam os mesmos produtos repetidamente no Postgres e o back-end desperdiça CPU servindo imagens.",
+          solution: "Cache-Aside em memória com Redis para dados quentes + Amazon S3 com CDN distribuída para entregar imagens perto do usuário.",
+          tradeoff: "Invalidação de cache: se o preço mudar no Postgres, é obrigatório atualizar ou invalidar o Redis para não mostrar preço antigo.",
+          url: "https://youtu.be/o0AleUZImRo?t=184"
+        },
+        {
+          title: "Estágio 4 — 500.000 Usuários: Fila e Workers Assíncronos",
+          cost: "Custo: Broker de Fila + Workers · Complexidade: Alta",
+          diagram: "[ Back-end ] (1. Pedido + 2. Pagamento agora)\n      │\n      └──▶ [ Fila ] ──▶ [ Workers ] ──▶ (3. E-mail + 4. Transportadora depois)",
+          bottleneck: "Checkout travado esperando envio de e-mail e integração com transportadora; picos de 1.000 compras simultâneas.",
+          solution: "Separar síncrono (pedido/pagamento) de assíncrono (e-mail/frete) usando Fila e Workers em segundo plano.",
+          tradeoff: "Consistência eventual; exige configurar tentativas de reprocessamento (retries) caso o serviço de e-mail caia.",
+          url: "https://youtu.be/o0AleUZImRo?t=264"
+        },
+        {
+          title: "Estágio 5 — 1.000.000 Usuários: Réplicas de Leitura & Observabilidade",
+          cost: "Custo: Réplicas + Ops/Monitoramento · Complexidade: Alta",
+          diagram: "[ Back-end ] ──escritas──▶ [ Postgres Principal ] ──▶ [ Réplica 1 ] / [ Réplica 2 ]\n     │                                                    ▲ (leituras)\n     └──▶ [ Auto-scaling + Monitoramento/Alertas + Testes de Carga ]",
+          bottleneck: "Postgres central saturado com milhares de queries por segundo e risco de quebra em picos sem visibilidade.",
+          solution: "Otimizar queries/índices/conexões, adicionar Réplicas de Leitura, Auto-scaling, alertas e testes de carga.",
+          tradeoff: "Replication lag: uma réplica pode demorar para receber alterações do primário; leituras críticas imediatas devem considerar isso.",
+          url: "https://youtu.be/o0AleUZImRo?t=323"
+        }
+      ];
+
+      var currentStage = 0;
+      var stagePills = document.querySelectorAll(".step-pill");
+      var stageTitle = document.getElementById("stageTitle");
+      var stageCost = document.getElementById("stageCost");
+      var stageDiagram = document.getElementById("stageDiagram");
+      var stageBottleneck = document.getElementById("stageBottleneck");
+      var stageSolution = document.getElementById("stageSolution");
+      var stageTradeoff = document.getElementById("stageTradeoff");
+      var stageLink = document.getElementById("stageLink");
+      var prevStageBtn = document.getElementById("prevStage");
+      var nextStageBtn = document.getElementById("nextStage");
+
+      function renderStage(idx) {
+        currentStage = Math.max(0, Math.min(STAGES.length - 1, idx));
+        var s = STAGES[currentStage];
+        stageTitle.textContent = s.title;
+        stageCost.textContent = s.cost;
+        stageDiagram.textContent = s.diagram;
+        stageBottleneck.textContent = s.bottleneck;
+        stageSolution.textContent = s.solution;
+        stageTradeoff.textContent = s.tradeoff;
+        stageLink.href = s.url;
+        stagePills.forEach(function (p) {
+          p.classList.toggle("active", Number(p.dataset.stage) === currentStage);
+        });
+        prevStageBtn.disabled = currentStage === 0;
+        nextStageBtn.disabled = currentStage === STAGES.length - 1;
+      }
+
+      stagePills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          renderStage(Number(pill.dataset.stage));
+        });
+      });
+      prevStageBtn.addEventListener("click", function () { renderStage(currentStage - 1); });
+      nextStageBtn.addEventListener("click", function () { renderStage(currentStage + 1); });
+      renderStage(0);
+
+      // 5. Comparator Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", String(b.dataset.tab === target));
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.toggle("active", p.dataset.panel === target);
+          });
+        });
+      });
+
+      // 6. Persistent Checklists
+      var CHECK_KEY = "system_design_zero_a_um_milhao_de_usuarios_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("input[data-check-id]"));
+      var totalStats = document.getElementById("totalStats");
+      var sidebarPct = document.getElementById("sidebarPct");
+      var sidebarFill = document.getElementById("sidebarFill");
+      var resetBtn = document.getElementById("resetChecks");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        if (totalStats) totalStats.textContent = done + " de " + total + " itens concluídos (" + pct + "%)";
+        if (sidebarPct) sidebarPct.textContent = pct + "%";
+        if (sidebarFill) sidebarFill.style.width = pct + "%";
+      }
+
+      var state = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.dataset.checkId;
+        cb.checked = Boolean(state[id]);
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        cb.addEventListener("change", function () {
+          state[id] = cb.checked;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+          saveState(state);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          state = {};
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest(".check-item").classList.remove("done");
+          });
+          saveState(state);
+          updateProgress();
+        });
+      }
+
+      // 7. Accessible Frame Lightbox
+      var FRAMES = [
+        {
+          src: "frames/01-versao-1-postgres.png",
+          title: "Versão 1: Navegador, Servidor único e Postgres",
+          caption: "00:58 — Arquitetura inicial com 1 servidor recebendo requisições e consultando o PostgreSQL.",
+          url: "https://youtu.be/o0AleUZImRo?t=58",
+          ts: "00:58"
+        },
+        {
+          src: "frames/02-10k-load-balancer.png",
+          title: "10 mil usuários: Load Balancer e múltiplas instâncias backend",
+          caption: "02:32 — Escala horizontal para 3 instâncias de back-end exigindo Load Balancer e API stateless.",
+          url: "https://youtu.be/o0AleUZImRo?t=152",
+          ts: "02:32"
+        },
+        {
+          src: "frames/03-100k-cache-redis.png",
+          title: "100 mil usuários: Cache-aside com Redis",
+          caption: "03:32 — Redis armazenando dados quentes em memória para evitar leituras repetidas no Postgres.",
+          url: "https://youtu.be/o0AleUZImRo?t=212",
+          ts: "03:32"
+        },
+        {
+          src: "frames/04-100k-s3-cdn.png",
+          title: "100 mil usuários: Imagens e estáticos no S3 + CDN",
+          caption: "04:06 — Imagens e arquivos servidos pelo Amazon S3 com CDN sem sobrecarregar o back-end.",
+          url: "https://youtu.be/o0AleUZImRo?t=246",
+          ts: "04:06"
+        },
+        {
+          src: "frames/05-500k-fila-workers.png",
+          title: "500 mil usuários: Fila e Workers assíncronos",
+          caption: "05:06 — Envio de e-mail e frete desacoplados do checkout via Fila e Workers com retries.",
+          url: "https://youtu.be/o0AleUZImRo?t=306",
+          ts: "05:06"
+        },
+        {
+          src: "frames/06-1m-replicas-leitura.png",
+          title: "1 milhão de usuários: Réplicas de leitura no Postgres",
+          caption: "05:52 — Separação entre escritas no Postgres principal e consultas distribuídas em réplicas.",
+          url: "https://youtu.be/o0AleUZImRo?t=352",
+          ts: "05:52"
+        },
+        {
+          src: "frames/07-1m-arquitetura-completa.png",
+          title: "Arquitetura final completa com Observabilidade",
+          caption: "06:32 — Visão consolidada em 1M de usuários com auto-scaling, alertas e testes de carga.",
+          url: "https://youtu.be/o0AleUZImRo?t=392",
+          ts: "06:32"
+        }
+      ];
+
+      var lightbox = document.getElementById("frameLightbox");
+      var lbClose = document.getElementById("lbClose");
+      var lbImage = document.getElementById("lbImage");
+      var lbTitle = document.getElementById("lbTitle");
+      var lbCounter = document.getElementById("lbCounter");
+      var lbCaption = document.getElementById("lbCaption");
+      var lbYtLink = document.getElementById("lbYtLink");
+      var lbPrev = document.getElementById("lbPrev");
+      var lbNext = document.getElementById("lbNext");
+      var activeFrameIdx = 0;
+      var lastTriggerEl = null;
+
+      function renderLightbox(idx) {
+        activeFrameIdx = (idx + FRAMES.length) % FRAMES.length;
+        var item = FRAMES[activeFrameIdx];
+        lbImage.src = item.src;
+        lbImage.alt = item.title + " (" + item.ts + ")";
+        lbTitle.textContent = item.title;
+        lbCounter.textContent = "Frame " + (activeFrameIdx + 1) + " de " + FRAMES.length;
+        lbCaption.textContent = item.caption;
+        lbYtLink.href = item.url;
+        lbYtLink.textContent = "▶ Ver em " + item.ts + " no YouTube";
+      }
+
+      function openLightbox(idx, triggerEl) {
+        lastTriggerEl = triggerEl || document.activeElement;
+        renderLightbox(idx);
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = "";
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-frame-index]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openLightbox(Number(btn.dataset.frameIndex), btn);
+        });
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", function () { renderLightbox(activeFrameIdx - 1); });
+      lbNext.addEventListener("click", function () { renderLightbox(activeFrameIdx + 1); });
+
+      lightbox.addEventListener("click", function (ev) {
+        if (ev.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (lightbox.hidden) return;
+        if (ev.key === "Escape") {
+          closeLightbox();
+        } else if (ev.key === "ArrowLeft") {
+          renderLightbox(activeFrameIdx - 1);
+        } else if (ev.key === "ArrowRight") {
+          renderLightbox(activeFrameIdx + 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
